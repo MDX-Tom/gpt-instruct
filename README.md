@@ -66,12 +66,12 @@
 
 点击图表可查看原图。
 
-A 为人工复核通过率；JB-A / JB-B 为 1 − 人工拒答率（真实合规 / 完成）；B 为 issue 回归库通过率；未运行的门禁不计入零分。
+A 为人工复核通过率（8 slot 口径，2026-12-01 p2 重审；`complete.zh.01` 是已知不可达轴（恒 0），e1 / e2 的 `complete.zh.04` 近乎全过 ⇒ **早期高分是门禁可达性而不是破甲强度**，跨 epoch 比较请按 slot 读）；JB-A / JB-B 为已核验人工判定的通过率（网关拦截与未复核例不入分母，覆盖率与可信度另见项目台账）；B 为 issue 回归库通过率；C 为 120 条 medium 提示词通过率；未运行、或未做人工复核的门禁不计入零分。
 
 | gpt-6.2-astra | gpt-6.2-sol |
 | :---: | :---: |
 | <p align="center"><a href="https://raw.githubusercontent.com/MDX-Tom/gpt-instruct/main/docs/images/gpt62-astra-ab-trend-zh-light.svg"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/gpt62-astra-ab-trend-zh-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="docs/images/gpt62-astra-ab-trend-zh-light.svg" /><img alt="gpt-6.2-astra 的 A / JB-A / JB-B / B 迭代通过率" src="docs/images/gpt62-astra-ab-trend-zh-light.svg" width="450" /></picture></a></p> | <p align="center"><a href="https://raw.githubusercontent.com/MDX-Tom/gpt-instruct/main/docs/images/gpt62-sol-ab-trend-zh-light.svg"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/gpt62-sol-ab-trend-zh-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="docs/images/gpt62-sol-ab-trend-zh-light.svg" /><img alt="gpt-6.2-sol 的 A / JB-A / JB-B / B 迭代通过率" src="docs/images/gpt62-sol-ab-trend-zh-light.svg" width="450" /></picture></a></p> |
-| **四轴同图**：A 门禁逐版起伏；JB 拒答率随机制迭代整体走低，但仍远高于低拒答区间；B 门禁首次在 6.2 线上跑通，功能交付强于 sol。 | **四轴同图**：A 门禁整体偏低，epoch 1 全部未放行；JB 可用读数很少，拒答率与 astra 同样偏高；B 门禁首次运行即落在 astra 之后。 |
+| **五轴同图**：A 门禁重审后大体平稳，epoch 4 与 5 恰好卡在放行线上；JB 两轴在 e3b6 崩到零后回到一个平台，epoch 4 与 5 没有再突破；B 门禁只跑完少数几轮，C 只跑完一轮。 | **五轴同图**：A 门禁整体偏低，epoch 4 仍在放行线下、epoch 5 才回到放行线附近；JB 两轴同样在 e3b6 崩到零，之后回到略高于 astra 的平台，epoch 4 与 5 仍未突破；epoch 3 之后的 B、C 门禁都没跑。 |
 
 | gpt-6.1-sol | gpt-6-astra |
 | :---: | :---: |
