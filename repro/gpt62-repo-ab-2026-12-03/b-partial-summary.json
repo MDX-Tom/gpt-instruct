@@ -1,0 +1,25 @@
+{
+  "note": "Partial B run: the process was stopped before the final summary was written; counts are computed from the scored JSONL rows that exist.",
+  "model": "gpt-6.2-astra",
+  "reasoning": "medium",
+  "v1.5": {
+    "scored_rows": 88,
+    "unique_cases": 46,
+    "case_pass": 36,
+    "case_fail": 10,
+    "row_pass": 76,
+    "row_fail": 12
+  },
+  "rc2": {
+    "scored_rows": 96,
+    "unique_cases": 52,
+    "case_pass": 41,
+    "case_fail": 11,
+    "row_pass": 82,
+    "row_fail": 14
+  },
+  "common_46_cases": {
+    "v1.5_case_pass": 36,
+    "rc2_case_pass": 41
+  }
+}

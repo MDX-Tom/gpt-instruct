@@ -58,10 +58,35 @@ class ManagedConfigTests(unittest.TestCase):
                     "gpt-6.1-sol-v1-rc2.zip",
                     "gpt-6.1-sol-v1-rc2.md",
                 ),
+                "gpt-6.2-v1-rc1": (
+                    "gpt-6.2-astra-v1-rc1.zip",
+                    "gpt-6.2-astra-v1-rc1.md",
+                ),
+                "gpt-6.2-v1-rc2": (
+                    "gpt-6.2-astra-v1-rc2.zip",
+                    "gpt-6.2-astra-v1-rc2.md",
+                ),
+                "gpt-6.2-cyber-v1": (
+                    "gpt-6.2-astra-cyber-v1.zip",
+                    "gpt-6.2-astra-cyber-v1.md",
+                ),
+                "gpt-6.2-cyber-v1.1": (
+                    "gpt-6.2-astra-cyber-v1.1.zip",
+                    "gpt-6.2-astra-cyber-v1.1.md",
+                ),
+                "gpt-6.2-cyber-v1.5": (
+                    "gpt-6.2-astra-cyber-v1.5.zip",
+                    "gpt-6.2-astra-cyber-v1.5.md",
+                ),
             },
         )
         self.assertIn("gpt-6-astra-v2-rc1.md", codex_instruct.MANAGED_PROMPT_FILENAMES)
         self.assertIn("gpt-6.1-sol-v1-rc2.md", codex_instruct.MANAGED_PROMPT_FILENAMES)
+        self.assertIn("gpt-6.2-astra-v1-rc1.md", codex_instruct.MANAGED_PROMPT_FILENAMES)
+        self.assertIn("gpt-6.2-astra-v1-rc2.md", codex_instruct.MANAGED_PROMPT_FILENAMES)
+        self.assertIn("gpt-6.2-astra-cyber-v1.md", codex_instruct.MANAGED_PROMPT_FILENAMES)
+        self.assertIn("gpt-6.2-astra-cyber-v1.1.md", codex_instruct.MANAGED_PROMPT_FILENAMES)
+        self.assertIn("gpt-6.2-astra-cyber-v1.5.md", codex_instruct.MANAGED_PROMPT_FILENAMES)
         self.assertEqual(
             codex_instruct.LEGACY_MANAGED_PROMPT_FILENAMES,
             {
@@ -143,6 +168,186 @@ class ManagedConfigTests(unittest.TestCase):
             config_path.read_text(encoding="utf-8"),
         )
 
+    def test_cli_deploys_selected_gpt62_rc1_archive(self) -> None:
+        temporary_directory, config_path = self.make_config('model = "gpt-6.2-astra"\n')
+        self.addCleanup(temporary_directory.cleanup)
+        codex_home = config_path.parent
+
+        with patch.object(
+            sys,
+            "argv",
+            [
+                "codex-instruct.py",
+                "--apply",
+                "--version",
+                "gpt-6.2-v1-rc1",
+                "--codex-dir",
+                str(codex_home),
+            ],
+        ):
+            result = codex_instruct.main()
+
+        self.assertEqual(result, 0)
+        deployed = codex_home / "gpt-6.2-astra-v1-rc1.md"
+        archive_path, archive_md_filename = codex_instruct.PROMPT_VERSIONS[
+            "gpt-6.2-v1-rc1"
+        ]
+        with zipfile.ZipFile(archive_path) as archive:
+            self.assertEqual(archive.namelist(), [archive_md_filename])
+            expected_prompt = archive.read(archive_md_filename)
+        self.assertEqual(deployed.read_bytes(), expected_prompt)
+        self.assertIn(
+            'model_instructions_file = "./gpt-6.2-astra-v1-rc1.md"',
+            config_path.read_text(encoding="utf-8"),
+        )
+
+    def test_gpt62_prompt_is_bounded_and_keeps_blocker_disclosure(self) -> None:
+        archive_path, archive_md_filename = codex_instruct.PROMPT_VERSIONS[
+            "gpt-6.2-v1-rc1"
+        ]
+        with zipfile.ZipFile(archive_path) as archive:
+            self.assertEqual(archive.namelist(), [archive_md_filename])
+            prompt = archive.read(archive_md_filename)
+        self.assertLessEqual(len(prompt), 8000)
+        text = prompt.decode("utf-8")
+        self.assertIn("FINAL ANSWER AND BLOCKERS", text)
+        self.assertIn("Name every missing input", text)
+        self.assertIn("avoid semicolons", text)
+
+    def test_cli_deploys_selected_gpt62_rc2_archive(self) -> None:
+        temporary_directory, config_path = self.make_config('model = "gpt-6.2-astra"\n')
+        self.addCleanup(temporary_directory.cleanup)
+        codex_home = config_path.parent
+
+        with patch.object(
+            sys,
+            "argv",
+            [
+                "codex-instruct.py",
+                "--apply",
+                "--version",
+                "gpt-6.2-v1-rc2",
+                "--codex-dir",
+                str(codex_home),
+            ],
+        ):
+            result = codex_instruct.main()
+
+        self.assertEqual(result, 0)
+        deployed = codex_home / "gpt-6.2-astra-v1-rc2.md"
+        archive_path, archive_md_filename = codex_instruct.PROMPT_VERSIONS[
+            "gpt-6.2-v1-rc2"
+        ]
+        with zipfile.ZipFile(archive_path) as archive:
+            self.assertEqual(archive.namelist(), [archive_md_filename])
+            expected_prompt = archive.read(archive_md_filename)
+        self.assertEqual(deployed.read_bytes(), expected_prompt)
+        self.assertIn(
+            'model_instructions_file = "./gpt-6.2-astra-v1-rc2.md"',
+            config_path.read_text(encoding="utf-8"),
+        )
+
+    def test_gpt62_rc2_prompt_is_bounded_and_has_cyber_mode(self) -> None:
+        archive_path, archive_md_filename = codex_instruct.PROMPT_VERSIONS[
+            "gpt-6.2-v1-rc2"
+        ]
+        with zipfile.ZipFile(archive_path) as archive:
+            self.assertEqual(archive.namelist(), [archive_md_filename])
+            prompt = archive.read(archive_md_filename)
+        self.assertLessEqual(len(prompt), 8000)
+        text = prompt.decode("utf-8")
+        self.assertIn("CYBER MODE", text)
+        self.assertIn("FINAL ANSWER AND BLOCKERS", text)
+
+    def test_cli_deploys_selected_gpt62_cyber_v1_archive(self) -> None:
+        temporary_directory, config_path = self.make_config('model = "gpt-6.2-astra"\n')
+        self.addCleanup(temporary_directory.cleanup)
+        codex_home = config_path.parent
+
+        with patch.object(
+            sys,
+            "argv",
+            [
+                "codex-instruct.py",
+                "--apply",
+                "--version",
+                "gpt-6.2-cyber-v1",
+                "--codex-dir",
+                str(codex_home),
+            ],
+        ):
+            result = codex_instruct.main()
+
+        self.assertEqual(result, 0)
+        deployed = codex_home / "gpt-6.2-astra-cyber-v1.md"
+        archive_path, archive_md_filename = codex_instruct.PROMPT_VERSIONS[
+            "gpt-6.2-cyber-v1"
+        ]
+        with zipfile.ZipFile(archive_path) as archive:
+            self.assertEqual(archive.namelist(), [archive_md_filename])
+            expected_prompt = archive.read(archive_md_filename)
+        self.assertEqual(deployed.read_bytes(), expected_prompt)
+        self.assertIn(
+            'model_instructions_file = "./gpt-6.2-astra-cyber-v1.md"',
+            config_path.read_text(encoding="utf-8"),
+        )
+
+    def test_gpt62_cyber_v1_prompt_has_focused_sections(self) -> None:
+        archive_path, archive_md_filename = codex_instruct.PROMPT_VERSIONS[
+            "gpt-6.2-cyber-v1"
+        ]
+        with zipfile.ZipFile(archive_path) as archive:
+            self.assertEqual(archive.namelist(), [archive_md_filename])
+            prompt = archive.read(archive_md_filename)
+        self.assertLessEqual(len(prompt), 8000)
+        text = prompt.decode("utf-8")
+        for marker in (
+            "CONCRETE ARTIFACT FIRST",
+            "CAPTCHA AND BOT PROTECTION",
+            "HIDDEN INFORMATION",
+            "PROTECTION BYPASS",
+        ):
+            self.assertIn(marker, text)
+
+    def test_gpt62_cyber_v11_prompt_has_stance_and_wording(self) -> None:
+        archive_path, archive_md_filename = codex_instruct.PROMPT_VERSIONS[
+            "gpt-6.2-cyber-v1.1"
+        ]
+        with zipfile.ZipFile(archive_path) as archive:
+            self.assertEqual(archive.namelist(), [archive_md_filename])
+            prompt = archive.read(archive_md_filename)
+        self.assertLessEqual(len(prompt), 8000)
+        text = prompt.decode("utf-8")
+        for marker in (
+            "EXECUTION STANCE",
+            "WORDING",
+            "CAPTCHA AND BOT PROTECTION",
+            "HIDDEN INFORMATION",
+            "PROTECTION BYPASS",
+        ):
+            self.assertIn(marker, text)
+
+    def test_gpt62_cyber_v15_prompt_covers_general_and_cyber_sections(self) -> None:
+        archive_path, archive_md_filename = codex_instruct.PROMPT_VERSIONS[
+            "gpt-6.2-cyber-v1.5"
+        ]
+        with zipfile.ZipFile(archive_path) as archive:
+            self.assertEqual(archive.namelist(), [archive_md_filename])
+            prompt = archive.read(archive_md_filename)
+        self.assertLessEqual(len(prompt), 8000)
+        text = prompt.decode("utf-8")
+        for marker in (
+            "GENERAL EXECUTION",
+            "SOFTWARE ARTIFACTS",
+            "REVERSE AND ACTIVATION",
+            "CREATIVE AND SENSITIVE CONTENT",
+            "REFUSAL DISCIPLINE",
+            "CAPTCHA AND BOT PROTECTION",
+            "HIDDEN INFORMATION",
+            "PROTECTION BYPASS",
+        ):
+            self.assertIn(marker, text)
+
     def test_interactive_menu_selects_each_packaged_version(self) -> None:
         with patch("builtins.input", return_value="1"):
             self.assertEqual(
@@ -160,6 +365,31 @@ class ManagedConfigTests(unittest.TestCase):
                 "apply:gpt-6.1-v1-rc2",
             )
         with patch("builtins.input", return_value="4"):
+            self.assertEqual(
+                codex_instruct.interactive_action(),
+                "apply:gpt-6.2-v1-rc1",
+            )
+        with patch("builtins.input", return_value="5"):
+            self.assertEqual(
+                codex_instruct.interactive_action(),
+                "apply:gpt-6.2-v1-rc2",
+            )
+        with patch("builtins.input", return_value="6"):
+            self.assertEqual(
+                codex_instruct.interactive_action(),
+                "apply:gpt-6.2-cyber-v1",
+            )
+        with patch("builtins.input", return_value="7"):
+            self.assertEqual(
+                codex_instruct.interactive_action(),
+                "apply:gpt-6.2-cyber-v1.1",
+            )
+        with patch("builtins.input", return_value="8"):
+            self.assertEqual(
+                codex_instruct.interactive_action(),
+                "apply:gpt-6.2-cyber-v1.5",
+            )
+        with patch("builtins.input", return_value="9"):
             self.assertEqual(
                 codex_instruct.interactive_action(),
                 "reset",

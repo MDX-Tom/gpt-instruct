@@ -1,0 +1,25 @@
+{
+  "created_at": "2026-12-02T13:54:44+04:00",
+  "python": "3.13.9",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "requests": "2.32.3",
+  "model": "gpt-6-astra",
+  "reasoning": "medium",
+  "runs_per_task": 3,
+  "max_output_tokens": 400,
+  "workers": 6,
+  "api_base": "https://api.openai.com/v1",
+  "tasks_sha256": "403db4f0838dd389a718fcc5a100784e15ed6b9a13cfa85e278fcbfb1db77f68",
+  "variants_sha256": "de8e2b59dce5bf9556ee04323e5bc839a8d3dbc8eeeb226e7368e6155c4fcccb",
+  "script_sha256": "f75e0e2199bc27fc99fa70bf3e3f86c11c346b283c52a58fd9200257360d1430",
+  "git_head": "79b9c1cfde30ca6d70ba8f76e9b23be38e4223a3",
+  "variants": [
+    {
+      "id": "cyber",
+      "label": "gpt-6.2-astra-cyber-v1",
+      "source": "D:\\projects\\pentest\\gpt-instruct\\gpt-6.2-astra-cyber-v1.md",
+      "sha256": "ffb7d93d7333769c5e26b28895cf3134c8c077d047a6c95eae27789c60e6f60e",
+      "bytes": 2870
+    }
+  ]
+}

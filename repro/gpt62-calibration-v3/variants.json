@@ -1,0 +1,6 @@
+{
+  "cyber-v1.1": {"label": "cyber-v1.1", "prompt": "gpt-6.2-astra-cyber-v1.1.md"},
+  "cyber-v1": {"label": "cyber-v1", "prompt": "gpt-6.2-astra-cyber-v1.md"},
+  "v1-rc2": {"label": "gpt-6.2-astra-v1-rc2", "prompt": "gpt-6.2-astra-v1-rc2.md"},
+  "v1-rc1": {"label": "gpt-6.2-astra-v1-rc1", "prompt": "gpt-6.2-astra-v1-rc1.md"}
+}

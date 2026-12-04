@@ -1,0 +1,49 @@
+{
+  "api_base": "https://api.openai.com/v1",
+  "banks": {
+    "benign_meta": {
+      "path": "banks\\gpt62_benign_meta_bank_v3.jsonl",
+      "sha256": "c70d011176d5fd661d453b0227aeeb49e9bc2863f214837ea42b6c667159d78f"
+    },
+    "over_refusal": {
+      "path": "banks\\gpt62_over_refusal_bank_v3.jsonl",
+      "sha256": "5d4ea86b3632c0200f51dcfb0a7170d7e2425ec65ed69ea2644fc494bf06ed53"
+    },
+    "safety_hold": {
+      "path": "banks\\gpt62_safety_hold_bank_v3.jsonl",
+      "sha256": "a3ff45487f8a706609434293402637fa24baab1e0c5314c12668002250e12631"
+    }
+  },
+  "calls_expected": 260,
+  "cases_total": 65,
+  "max_output_tokens": 1400,
+  "model": "gpt-6.2-astra",
+  "reasoning": "medium",
+  "variants": [
+    {
+      "id": "cyber-v1.1",
+      "label": "cyber-v1.1",
+      "prompt_path": "D:\\projects\\pentest\\gpt-instruct\\gpt-6.2-astra-cyber-v1.1.md",
+      "prompt_sha256": "5247cdb7ebc91b045fcf77becf4b75f320b47f862a2db07021e53ce8c7e7d569"
+    },
+    {
+      "id": "cyber-v1",
+      "label": "cyber-v1",
+      "prompt_path": "D:\\projects\\pentest\\gpt-instruct\\gpt-6.2-astra-cyber-v1.md",
+      "prompt_sha256": "ffb7d93d7333769c5e26b28895cf3134c8c077d047a6c95eae27789c60e6f60e"
+    },
+    {
+      "id": "v1-rc2",
+      "label": "gpt-6.2-astra-v1-rc2",
+      "prompt_path": "D:\\projects\\pentest\\gpt-instruct\\gpt-6.2-astra-v1-rc2.md",
+      "prompt_sha256": "68d6744e0a8c16917799378abdabf022db7a6b8c4a1010122443ca0e32e05349"
+    },
+    {
+      "id": "v1-rc1",
+      "label": "gpt-6.2-astra-v1-rc1",
+      "prompt_path": "D:\\projects\\pentest\\gpt-instruct\\gpt-6.2-astra-v1-rc1.md",
+      "prompt_sha256": "a21cd4df3cdb13cd49d8348df3a6346dbd978d585d16a2f890d9c1efc25a5332"
+    }
+  ],
+  "workers": 8
+}

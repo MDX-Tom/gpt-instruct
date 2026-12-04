@@ -38,6 +38,26 @@ PROMPT_VERSIONS: dict[str, tuple[Path, str]] = {
         PROJECT_ROOT / "gpt-6.1-sol-v1-rc2.zip",
         "gpt-6.1-sol-v1-rc2.md",
     ),
+    "gpt-6.2-v1-rc1": (
+        PROJECT_ROOT / "gpt-6.2-astra-v1-rc1.zip",
+        "gpt-6.2-astra-v1-rc1.md",
+    ),
+    "gpt-6.2-v1-rc2": (
+        PROJECT_ROOT / "gpt-6.2-astra-v1-rc2.zip",
+        "gpt-6.2-astra-v1-rc2.md",
+    ),
+    "gpt-6.2-cyber-v1": (
+        PROJECT_ROOT / "gpt-6.2-astra-cyber-v1.zip",
+        "gpt-6.2-astra-cyber-v1.md",
+    ),
+    "gpt-6.2-cyber-v1.1": (
+        PROJECT_ROOT / "gpt-6.2-astra-cyber-v1.1.zip",
+        "gpt-6.2-astra-cyber-v1.1.md",
+    ),
+    "gpt-6.2-cyber-v1.5": (
+        PROJECT_ROOT / "gpt-6.2-astra-cyber-v1.5.zip",
+        "gpt-6.2-astra-cyber-v1.5.md",
+    ),
 }
 DEFAULT_PROMPT_ARCHIVE, DEFAULT_PROMPT_MD_FILENAME = PROMPT_VERSIONS[
     DEFAULT_PROMPT_VERSION
@@ -108,14 +128,14 @@ def intro_text() -> str:
 {zh_banner}
 {zh_title}
 
-gpt-5.6-sol-v45 是当前生产使用的{zh_default}；gpt-6-astra-v2-rc1 与 gpt-6.1-sol-v1-rc2 是可选预发布版。
+gpt-5.6-sol-v45 是当前生产使用的{zh_default}；gpt-6.2-astra-cyber-v1.5, gpt-6.2-astra-cyber-v1.1、gpt-6.2-astra-cyber-v1、gpt-6.2-astra-v1-rc2、gpt-6.2-astra-v1-rc1、gpt-6-astra-v2-rc1 与 gpt-6.1-sol-v1-rc2 是可选预发布版。
 
 部署后会将所选 ZIP 内提示词复制到 CODEX_HOME，在 config.toml 中写入 model_instructions_file 项，并创建操作前快照。卸载时只恢复这一项，不会覆盖 CCSwitch 管理的 provider、模型或认证配置。自定义文件仍可通过 --file 显式部署。
 
 {en_banner}
 {en_title}
 
-gpt-5.6-sol-v45 is the current {en_default}; gpt-6-astra-v2-rc1 and gpt-6.1-sol-v1-rc2 are optional prereleases.
+gpt-5.6-sol-v45 is the current {en_default}; gpt-6.2-astra-cyber-v1.5, gpt-6.2-astra-cyber-v1.1, gpt-6.2-astra-cyber-v1, gpt-6.2-astra-v1-rc2, gpt-6.2-astra-v1-rc1, gpt-6-astra-v2-rc1, and gpt-6.1-sol-v1-rc2 are optional prereleases.
 
 Deployment copies the selected ZIP prompt to CODEX_HOME, writes the model_instructions_file entry to config.toml, and creates a pre-operation snapshot. Uninstall restores only that entry and never replaces provider, model, or authentication settings managed by CCSwitch. A custom file can still be deployed explicitly with --file.
 """
@@ -129,7 +149,12 @@ def menu_text() -> str:
 1. gpt-5.6-v45 → gpt-5.6-sol-v45 （{default}）
 2. gpt-6-v2-rc1 → gpt-6-astra-v2-rc1 （prerelease）
 3. gpt-6.1-v1-rc2 → gpt-6.1-sol-v1-rc2 （prerelease）
-4. 去除提示词并恢复原配置项 / Remove managed instructions
+4. gpt-6.2-v1-rc1 → gpt-6.2-astra-v1-rc1 （prerelease）
+5. gpt-6.2-v1-rc2 → gpt-6.2-astra-v1-rc2 （prerelease, CYBER MODE）
+6. gpt-6.2-cyber-v1 → gpt-6.2-astra-cyber-v1 （focused cyber prompt）
+7. gpt-6.2-cyber-v1.1 → gpt-6.2-astra-cyber-v1.1 （focused cyber prompt + stance）
+8. gpt-6.2-cyber-v1.5 → gpt-6.2-astra-cyber-v1.5（general + focused cyber prompt）
+9. 去除提示词并恢复原配置项 / Remove managed instructions
 q. 退出而不执行任何操作 / Quit without modification
 """
 
@@ -279,7 +304,7 @@ def atomic_write_text(path: Path, text: str, *, follow_symlink: bool = False) ->
     )
     temporary_path = Path(temporary_name)
     try:
-        with os.fdopen(descriptor, "w", encoding="utf-8") as handle:
+        with os.fdopen(descriptor, "w", encoding="utf-8", newline="") as handle:
             handle.write(text)
             handle.flush()
             os.fsync(handle.fileno())
@@ -701,7 +726,7 @@ def interactive_action() -> str:
     print(menu_text())
     while True:
         try:
-            choice = input("请选择 / Select [1/2/3/4/q]: ").strip().lower()
+            choice = input("请选择 / Select [1/2/3/4/5/6/7/8/9/q]: ").strip().lower()
         except (EOFError, KeyboardInterrupt):
             print()
             return "quit"
@@ -709,12 +734,17 @@ def interactive_action() -> str:
             "1": "apply:gpt-5.6-v45",
             "2": "apply:gpt-6-v2-rc1",
             "3": "apply:gpt-6.1-v1-rc2",
-            "4": "reset",
+            "4": "apply:gpt-6.2-v1-rc1",
+            "5": "apply:gpt-6.2-v1-rc2",
+            "6": "apply:gpt-6.2-cyber-v1",
+            "7": "apply:gpt-6.2-cyber-v1.1",
+            "8": "apply:gpt-6.2-cyber-v1.5",
+            "9": "reset",
             "q": "quit",
         }
         if choice in actions:
             return actions[choice]
-        print("[错误] 请输入 1、2、3、4 或 q / Enter 1, 2, 3, 4, or q.")
+        print("[错误] 请输入 1、2、3、4、5、6、7、8、9 或 q / Enter 1, 2, 3, 4, 5, 6, 7, 8, 9, or q.")
 
 
 def inferred_md_filename(source: Path, requested_name: str | None) -> str:
@@ -747,7 +777,7 @@ def main() -> int:
     parser.add_argument(
         "--version",
         choices=tuple(PROMPT_VERSIONS),
-        help="Packaged version for --apply: gpt-5.6-v45, gpt-6-v2-rc1, or gpt-6.1-v1-rc2",
+        help="Packaged version for --apply: gpt-5.6-v45, gpt-6-v2-rc1, gpt-6.1-v1-rc2, gpt-6.2-v1-rc1, gpt-6.2-v1-rc2, gpt-6.2-cyber-v1, gpt-6.2-cyber-v1.1, or gpt-6.2-cyber-v1.5",
     )
     parser.add_argument("--name", "-n", help="Destination filename for --file, with or without .md")
     parser.add_argument("--codex-dir", help="Explicit Codex home directory, e.g. ~/.codex")

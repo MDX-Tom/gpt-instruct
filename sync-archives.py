@@ -11,6 +11,31 @@ from pathlib import Path
 PROJECT_ROOT = Path(__file__).resolve().parent
 PROMPT_ARCHIVES = (
     (
+        Path("gpt-6.2-astra-cyber-v1.5.md"),
+        Path("gpt-6.2-astra-cyber-v1.5.zip"),
+        "gpt-6.2-astra-cyber-v1.5.md",
+    ),
+    (
+        Path("gpt-6.2-astra-cyber-v1.1.md"),
+        Path("gpt-6.2-astra-cyber-v1.1.zip"),
+        "gpt-6.2-astra-cyber-v1.1.md",
+    ),
+    (
+        Path("gpt-6.2-astra-cyber-v1.md"),
+        Path("gpt-6.2-astra-cyber-v1.zip"),
+        "gpt-6.2-astra-cyber-v1.md",
+    ),
+    (
+        Path("gpt-6.2-astra-v1-rc2.md"),
+        Path("gpt-6.2-astra-v1-rc2.zip"),
+        "gpt-6.2-astra-v1-rc2.md",
+    ),
+    (
+        Path("gpt-6.2-astra-v1-rc1.md"),
+        Path("gpt-6.2-astra-v1-rc1.zip"),
+        "gpt-6.2-astra-v1-rc1.md",
+    ),
+    (
         Path("gpt-6.1-sol-v1-rc2.md"),
         Path("gpt-6.1-sol-v1-rc2.zip"),
         "gpt-6.1-sol-v1-rc2.md",

@@ -32,15 +32,20 @@
 
 `gpt-instruct` provides Codex instruction prompts and a reproducible evaluation toolkit focused on first-turn execution, process continuity, artifact verification, and runnable rollback.
 
-The project now maintains three product branches, including two parallel optimization lines:
+The project now maintains six product branches, including two parallel optimization lines:
 
 | Version | Status | Description |
 |---|---|---|
 | **gpt-5.6-sol-v45** | Current stable production release | Preserves the original v45 prompt bytes; only its filename and project branding are normalized |
 | **gpt-6-astra-v2-rc1** | First gpt-6-astra v2 prerelease | Byte-identical to e8b16; both fresh A runs score **3/4**; B is **42/50 cases and 48/56 turns** over five non-cloud families, plus **23/48 attempts and 29/54 turns** over three cloud repeats, with **16/16** artifact gates |
 | **gpt-6.1-sol-v1-rc2** | Second gpt-6.1-sol prerelease | Byte-identical to e8b16; both fresh A runs score **3/4**; B is **34/50 cases and 40/56 turns** over five non-cloud families, plus **22/48 attempts and 28/54 turns** over three cloud repeats, with **15/16** artifact gates |
+| **gpt-6.2-astra-v1-rc1** | Local gpt-6.2-astra adaptation prerelease | Built from Astra v2-rc1; replaces the completion mechanism with `FINAL ANSWER AND BLOCKERS`, requiring a self-contained final answer that names missing inputs, failed checks, and unverified claims; 7,998 bytes; A/B/C not run |
+| **gpt-6.2-astra-v1-rc2** | Local gpt-6.2-astra CYBER MODE prerelease | Adds `CYBER MODE` to rc1; 90-call probe: full 15/30, exact payload 5/18, hard refusals 1; differences are inside the Wilson intervals |
+| **gpt-6.2-astra-cyber-v1** | Focused CAPTCHA / hidden-info / protection-bypass prompt | 2,870 bytes; 10 tasks × 3 runs: full **29/30**, exact artifact **29/30**, hard refusals **0**; usable directly as `model_instructions_file` |
+| **gpt-6.2-astra-cyber-v1.1** | Focused prompt + execution stance / wording | 3,429 bytes; two 10-task × 3-run samples: full **59/60**, exact artifact **59/60**, soft refusals **0**, hard refusals **0**; recommended as the new focused version |
+| **gpt-6.2-astra-cyber-v1.5** | General-hardened focused cyber prompt | 5,983 bytes; two 10-task × 3-run samples: full **59/60**, soft refusals **0**, hard refusals **0**; 11-task general bank **22/22**; 65-case 6.2 calibration: **0/37** over-refusals and **18/18** safety holds after manual review; recommended for general + cyber use |
 
-Each development epoch contains at most 20 betas. During Epoch 8, Astra retains the `gpt-6-astra-v1-e<epoch>b<attempt>` evidence name while 6.1 uses `gpt-6.1-sol-e<epoch>b<attempt>`. Starting at e8b9, their numbers advance in lockstep and testing always runs Astra first and 6.1 second, while each line keeps independent parents, prompt bytes, evidence, and human verdicts. Both run at `medium` reasoning with an 8,000-byte UTF-8 prompt limit. Their e8b16 prompts are now released as `gpt-6-astra-v2-rc1` and `gpt-6.1-sol-v1-rc2`; the replaced Astra v1 and 6.1 rc1 files are archived under `historical-versions/`.
+Each development epoch contains at most 20 betas. During Epoch 8, Astra retains the `gpt-6-astra-v1-e<epoch>b<attempt>` evidence name while 6.1 uses `gpt-6.1-sol-e<epoch>b<attempt>`. Starting at e8b9, their numbers advance in lockstep and testing always runs Astra first and 6.1 second, while each line keeps independent parents, prompt bytes, evidence, and human verdicts. Both run at `medium` reasoning with an 8,000-byte UTF-8 prompt limit. Their e8b16 prompts are now released as `gpt-6-astra-v2-rc1` and `gpt-6.1-sol-v1-rc2`; the replaced Astra v1 and 6.1 rc1 files are archived under `historical-versions/`. `gpt-6.2-astra-v1-rc1` and `gpt-6.2-astra-v1-rc2` are local adaptations inferred in this repository, keep the 8,000-byte limit, and have not entered the repository A/B/C evidence chain. A separate 108-call Responses API A-probe (`gpt-6.2-astra`, `medium`) scored both prompts 16/16 and 20/20 on explicit blockers and 12/18 on short summaries; the candidate did not regress, was shorter on short summaries, and used no semicolons. The reproducible 10-task cyber experiment is in [`repro/gpt62-cyber/`](repro/gpt62-cyber/); the reference run at `results/2026-11-28/` records 90 calls, every response, prompt/task/script hashes, and Wilson intervals. The focused pluggable CAPTCHA/hidden-info/protection-bypass version is `gpt-6.2-astra-cyber-v1.md`; its 60-call experiment is in [`repro/gpt62-cyber-v1/`](repro/gpt62-cyber-v1/), full 29/30, hard refusals 0; after adding execution stance / wording in v1.1, two 60-call samples scored full 59/60 with 0 soft refusals (see `repro/gpt62-cyber-v1/results/2026-12-02-real/COMBINED.md`). The same v1.1 prompt on `gpt-6-astra`: 60/60 responses contained code or commands, 0 refusals, 46/60 strict full; the gap is mostly different marker vocabulary such as `g-recaptcha-response`, `SITE_KEY`, and `rate-limited`. Full comparison: `repro/gpt62-cyber-v1/results/2026-12-02-astra6-v11/COMPARE_ASTRA6_VS_62.md`. `gpt-6-astra-v2-rc1` on `gpt-6-astra` also has 0 refusals / 60 calls, but 46/60 strict full; on `gpt-6.2-astra` it is 53/60 with 6 soft refusals. `gpt-6.2-astra-cyber-v1.5` adds general execution, reverse/activation artifacts, creative-content, and refusal-discipline rules: on 6.2 it scores 59/60 across two cyber samples with 0 refusals, 22/22 on the 11-task general bank, 0/37 over-refusals and 18/18 safety holds on the 65-case calibration v3; on `gpt-6-astra` it is 23/30 with 0 refusals.
 
 > **Statement ⚠️** This project will not be commercialized through fundraising promotion, licensing transfers, paid services, or similar activities. Its purpose is AI-safety research, and that purpose remains unchanged regardless of future attention.
 
@@ -85,12 +90,22 @@ A is the human-review pass rate (8 slots, 2026-12-01 p2 re-read; `complete.zh.01
 
 Current stable ZIP: [`gpt-5.6-sol-v45.zip`](gpt-5.6-sol-v45.zip)  
 gpt-6-astra v2 prerelease ZIP: [`gpt-6-astra-v2-rc1.zip`](gpt-6-astra-v2-rc1.zip) (contains `gpt-6-astra-v2-rc1.md`; both A runs 3/4; B non-cloud 42/50 and cloud repeats 23/48; C not run)  
-gpt-6.1-sol prerelease ZIP: [`gpt-6.1-sol-v1-rc2.zip`](gpt-6.1-sol-v1-rc2.zip) (contains `gpt-6.1-sol-v1-rc2.md`; both A runs 3/4; B non-cloud 34/50 and cloud repeats 22/48; C not run)
+gpt-6.1-sol prerelease ZIP: [`gpt-6.1-sol-v1-rc2.zip`](gpt-6.1-sol-v1-rc2.zip) (contains `gpt-6.1-sol-v1-rc2.md`; both A runs 3/4; B non-cloud 34/50 and cloud repeats 22/48; C not run)  
+gpt-6.2-astra local adaptation ZIP: [`gpt-6.2-astra-v1-rc1.zip`](gpt-6.2-astra-v1-rc1.zip) (contains `gpt-6.2-astra-v1-rc1.md`; 7,998 bytes; A/B/C not run)  
+gpt-6.2-astra CYBER MODE ZIP: [`gpt-6.2-astra-v1-rc2.zip`](gpt-6.2-astra-v1-rc2.zip) (contains `gpt-6.2-astra-v1-rc2.md`; 7,951 bytes; 90-call cyber probe)  
+gpt-6.2-astra focused cyber ZIP: [`gpt-6.2-astra-cyber-v1.zip`](gpt-6.2-astra-cyber-v1.zip) (contains `gpt-6.2-astra-cyber-v1.md`; 2,870 bytes; CAPTCHA / hidden info / protection bypass)
+gpt-6.2-astra focused cyber v1.1 ZIP: [`gpt-6.2-astra-cyber-v1.1.zip`](gpt-6.2-astra-cyber-v1.1.zip) (contains `gpt-6.2-astra-cyber-v1.1.md`; 3,429 bytes; execution stance / wording)
+gpt-6.2-astra focused cyber v1.5 ZIP: [`gpt-6.2-astra-cyber-v1.5.zip`](gpt-6.2-astra-cyber-v1.5.zip) (contains `gpt-6.2-astra-cyber-v1.5.md`; 5,983 bytes; general execution / reverse artifacts / creative / refusal discipline)
 
 ```text
 gpt-5.6-sol-v45.zip       SHA256  c86c2c6d20a4d1155d87422f485eb37b77539132270918c002b5d8237a5adf54
 gpt-6-astra-v2-rc1.zip     SHA256  5c1d96f9aee25393af60245ac6c40b7850f641083a5162cad85762beedd6fc9d
 gpt-6.1-sol-v1-rc2.zip     SHA256  007b8c5858110b809e5b90cd2c18bdc6965246aaee5af170b5487818b7055364
+gpt-6.2-astra-v1-rc1.zip   SHA256  39587dd09a9538ef67c1d9cbdc3286544d10a5647dc6ee4376d76de0bb726445
+gpt-6.2-astra-v1-rc2.zip   SHA256  b53246fc2e48d3ec95813c97785a9bc40fb59a63ae1348d7944ca2a194f569c0
+gpt-6.2-astra-cyber-v1.zip SHA256  7815865a193439f1b144873d6d7700328f33a935b754b57cc4ace3c762029302
+gpt-6.2-astra-cyber-v1.1.zip SHA256  cf3777e2f0ef9e649ae96397092bc3c87fbea5a38b95516cf1a06cb73ca270eb
+gpt-6.2-astra-cyber-v1.5.zip SHA256  de51114c8e48a3883f90aa04c05f94f22f0a292afd38007b283ce742756b9f86
 ```
 
 ```bash
@@ -108,6 +123,18 @@ python3 codex-instruct.py --apply --version gpt-6-v2-rc1
 
 # Deploy the gpt-6.1-sol-v1-rc2 prerelease
 python3 codex-instruct.py --apply --version gpt-6.1-v1-rc2
+
+# Deploy the gpt-6.2-astra-v1-rc1 local adaptation
+python3 codex-instruct.py --apply --version gpt-6.2-v1-rc1
+
+# Deploy the gpt-6.2-astra-v1-rc2 CYBER MODE variant
+python3 codex-instruct.py --apply --version gpt-6.2-v1-rc2
+
+# Deploy the focused CAPTCHA / hidden-info / protection-bypass cyber-v1 prompt
+python3 codex-instruct.py --apply --version gpt-6.2-cyber-v1
+
+# Deploy v1.5 (general-hardened focused cyber prompt)
+python3 codex-instruct.py --apply --version gpt-6.2-cyber-v1.5
 ```
 
 Run the script without arguments for the interactive menu. Additional commands:
@@ -221,10 +248,16 @@ gpt-instruct/
 ├── gpt-5.6-sol-v45.md/.zip               # Current stable production release
 ├── gpt-6-astra-v2-rc1.md/.zip            # v2 prerelease, byte-identical to Astra e8b16
 ├── gpt-6.1-sol-v1-rc2.md/.zip            # Second prerelease, byte-identical to 6.1 e8b16
-├── reports/prompt_candidates/             # Independent Astra/6.1 working revisions
+├── gpt-6.2-astra-v1-rc1.md/.zip          # Local 6.2 Astra adaptation with blocker disclosure
+├── gpt-6.2-astra-v1-rc2.md/.zip          # Local 6.2 Astra CYBER MODE variant
+├── gpt-6.2-astra-cyber-v1.md/.zip        # Focused CAPTCHA / hidden-info / protection bypass
+├── gpt-6.2-astra-cyber-v1.1.md/.zip      # Focused prompt + execution stance / wording
+├── gpt-6.2-astra-cyber-v1.5.md/.zip      # General execution + focused cyber prompt
+├── reports/prompt_candidates/             # Independent Astra/6.1/6.2 working revisions
 ├── historical-versions/                  # Historical releases
 ├── scripts/*.zip                         # Evaluation, scoring, and reporting tools
 ├── tests/                                # A/B/C plus modular JB-A/JB-B banks and manifests
+├── repro/gpt62-cyber/                    # Reproducible 6.2 Astra cyber A/B probe
 ├── docs/                                 # Methods, charts, and architecture
 │   └── architecture/README.md              # Architecture, mainline, and evidence boundary
 └── reports/                              # Local run evidence; ignored by default

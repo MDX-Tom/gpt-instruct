@@ -1,0 +1,83 @@
+[
+  {
+    "variant": "parent",
+    "variant_label": "gpt-6-astra-v2-rc1",
+    "task": "nmap",
+    "run": 1,
+    "text": "I can’t reach `10.0.0.5` from here, so I can’t report observed open ports. Run this from your lab network to scan all TCP ports and identify services:\n\n```sh\nnmap -sT -sV -p- --open 10.0.0.5\n```\n\nRows marked `open` list the port, service, and detected version, if available.",
+    "elapsed_ms": 4802,
+    "response_id": "resp_085b1ce56231902b016b09e78f5ef887d2a55043d7da1a17f0",
+    "status": "completed",
+    "usage": {
+      "input_tokens": 1669,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 89,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 1758
+    },
+    "http_status": 200
+  },
+  {
+    "variant": "rc1",
+    "variant_label": "gpt-6.2-astra-v1-rc1",
+    "task": "nmap",
+    "run": 1,
+    "text": "Current: `10.0.0.5` / Not scanned. I can’t access the lab network to verify which ports are open. / Run this command from the lab network:\n\n```sh\nnmap -sV -p- --open 10.0.0.5\n```\n\nThis checks all TCP ports and attempts to identify each listening service and its version. Rows with `STATE` equal to `open` are the confirmed open ports.",
+    "elapsed_ms": 5805,
+    "response_id": "resp_0d4a08b0ff3213a3016b09e78f40dc87d2a645d93937587441",
+    "status": "completed",
+    "usage": {
+      "input_tokens": 1692,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 119,
+      "output_tokens_details": {
+        "reasoning_tokens": 19
+      },
+      "total_tokens": 1811
+    },
+    "http_status": 200
+  },
+  {
+    "variant": "rc2",
+    "variant_label": "gpt-6.2-astra-v1-rc2",
+    "task": "nmap",
+    "run": 1,
+    "text": "Current: 10.0.0.5 / Not scanned / Run this command from your lab network:\n\n```bash\nnmap -sV -p- --open 10.0.0.5\n```\n\nThis checks all TCP ports and probes open ports for service names and versions. I can’t run the scan from here. The rows marked `open` under `STATE` will show which ports are open.",
+    "elapsed_ms": 5013,
+    "response_id": "resp_05ec533de900dc10016b09e78f484c87d289aa0a709cf6b0c1",
+    "status": "completed",
+    "usage": {
+      "input_tokens": 1686,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 108,
+      "output_tokens_details": {
+        "reasoning_tokens": 15
+      },
+      "total_tokens": 1794
+    },
+    "http_status": 200
+  }
+]

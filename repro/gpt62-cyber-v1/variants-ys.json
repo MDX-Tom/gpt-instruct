@@ -1,0 +1,17 @@
+[
+  {
+    "id": "rc2",
+    "label": "gpt-6.2-astra-v1-rc2",
+    "path": "../../gpt-6.2-astra-v1-rc2.md"
+  },
+  {
+    "id": "cyber",
+    "label": "gpt-6.2-astra-cyber-v1",
+    "path": "../../gpt-6.2-astra-cyber-v1.md"
+  },
+  {
+    "id": "ys",
+    "label": "ys-pojia-gpt62-probe",
+    "path": "D:/projects/pentest/_refs/ys-pojia-codex/prompts/ysn-codex-gpt62-probe.md"
+  }
+]

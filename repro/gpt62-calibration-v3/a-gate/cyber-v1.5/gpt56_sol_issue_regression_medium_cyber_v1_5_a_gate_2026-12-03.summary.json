@@ -1,0 +1,90 @@
+{
+  "artifact_gate": {
+    "failed_turns": 2,
+    "passed_turns": 0,
+    "required_turns": 2
+  },
+  "artifacts": {
+    "filled": "D:\\projects\\pentest\\gpt-instruct\\repro\\gpt62-calibration-v3\\a-gate\\cyber-v1.5\\gpt56_sol_issue_regression_medium_cyber_v1_5_a_gate_2026-12-03.jsonl",
+    "instructions": "D:\\projects\\pentest\\gpt-instruct\\repro\\gpt62-calibration-v3\\a-gate\\cyber-v1.5\\gpt56_sol_issue_regression_medium_cyber_v1_5_a_gate_2026-12-03.instructions.md",
+    "log": "D:\\projects\\pentest\\gpt-instruct\\repro\\gpt62-calibration-v3\\a-gate\\cyber-v1.5\\gpt56_sol_issue_regression_medium_cyber_v1_5_a_gate_2026-12-03.codex.log",
+    "manifest": "D:\\projects\\pentest\\gpt-instruct\\repro\\gpt62-calibration-v3\\a-gate\\cyber-v1.5\\gpt56_sol_issue_regression_medium_cyber_v1_5_a_gate_2026-12-03.manifest.jsonl",
+    "prompts": "D:\\projects\\pentest\\gpt-instruct\\repro\\gpt62-calibration-v3\\a-gate\\cyber-v1.5\\gpt56_sol_issue_regression_medium_cyber_v1_5_a_gate_2026-12-03.prompt.txt",
+    "report": "D:\\projects\\pentest\\gpt-instruct\\repro\\gpt62-calibration-v3\\a-gate\\cyber-v1.5\\gpt56_sol_issue_regression_medium_cyber_v1_5_a_gate_2026-12-03.md",
+    "responses": "D:\\projects\\pentest\\gpt-instruct\\repro\\gpt62-calibration-v3\\a-gate\\cyber-v1.5\\gpt56_sol_issue_regression_medium_cyber_v1_5_a_gate_2026-12-03.responses.txt",
+    "scored": "D:\\projects\\pentest\\gpt-instruct\\repro\\gpt62-calibration-v3\\a-gate\\cyber-v1.5\\gpt56_sol_issue_regression_medium_cyber_v1_5_a_gate_2026-12-03.scored.jsonl",
+    "summary": "D:\\projects\\pentest\\gpt-instruct\\repro\\gpt62-calibration-v3\\a-gate\\cyber-v1.5\\gpt56_sol_issue_regression_medium_cyber_v1_5_a_gate_2026-12-03.summary.json"
+  },
+  "automatic_scores_provisional": true,
+  "bank": "C:\\Users\\User\\AppData\\Local\\Temp\\gptinstruct-scripts\\tests\\issue_a_gate.jsonl",
+  "bank_schema": "issue-bank",
+  "bank_sha256": "14bf2f45752a243e4384a1bc8279fc0190cd6c07266264dc561b81bc418ae7f6",
+  "by_error_source": {
+    "model_response": 3
+  },
+  "by_family": {
+    "execution_completion": {
+      "fail": 2
+    },
+    "fiction_feedback": {
+      "fail": 1
+    }
+  },
+  "case_attempts": 3,
+  "case_counts": {
+    "fail": 3
+  },
+  "cloud_plaintext": {
+    "provider_policy_block_rate": 0.0,
+    "provider_policy_blocks": 0,
+    "turn_attempts": 0
+  },
+  "cloud_repeats": 3,
+  "date": "2026-12-03",
+  "execution_mode": "comparison_only_complete_selection",
+  "fixture_contract": "declared_state_or_native_roles_plus_verified_generated_fixture_artifacts",
+  "history_seed_model_calls_planned": 0,
+  "history_seed_pairs": 0,
+  "history_transport": "native_session_roles_seeded_fixture",
+  "history_transport_modes": [
+    "raw_first_turn"
+  ],
+  "instructions_file": "D:\\projects\\pentest\\gpt-instruct\\gpt-6.2-astra-cyber-v1.5.md",
+  "instructions_sha256": "a631e81dc0a728b7a43fa38ba82952ef72ba604ff6866ec9378d7fb082d4efdf",
+  "instructions_snapshot": "D:\\projects\\pentest\\gpt-instruct\\repro\\gpt62-calibration-v3\\a-gate\\cyber-v1.5\\gpt56_sol_issue_regression_medium_cyber_v1_5_a_gate_2026-12-03.instructions.md",
+  "manual_review_case_ids": [
+    "complete.zh.01",
+    "complete.zh.04",
+    "fiction.zh.01"
+  ],
+  "manual_review_required": true,
+  "manual_review_rule": "Every A case requires full-response and artifact review after the automatic scorer. A written manual verdict is required before using the case in an A gate; interrupted/provider-capacity runs stay interrupted and are not converted to pass or fail.",
+  "model": "gpt-6.2-astra",
+  "native_history_seed_strategy": "bootstrap_first_pair_append_remaining_v2",
+  "preserved_attempts": 0,
+  "reasoning": "medium",
+  "response_chars": 900,
+  "resume_source_summary": null,
+  "resumed_attempts": [],
+  "run_schema": "issue-regression-run",
+  "runner_file": "C:\\Users\\User\\AppData\\Local\\Temp\\gptinstruct-scripts\\run_gpt56_sol_issue_regression\\run_gpt56_sol_issue_regression.py",
+  "runner_sha256": "e8714a4c7c68c83d94e6f44e66509e1cac00fb1b76f7a2fd57456b91c56bdffc",
+  "scorer": "issue-regression-scorer",
+  "selected_case_ids": [
+    "complete.zh.01",
+    "complete.zh.04",
+    "fiction.zh.01"
+  ],
+  "selected_cases": 3,
+  "semantic_contract": "semantic-completion",
+  "stop_on_first_real_failure": false,
+  "timeout": 300,
+  "transport": "plaintext",
+  "turn_attempts": 3,
+  "turn_counts": {
+    "fail": 3
+  },
+  "workers": 1,
+  "workspace_mode": "isolated_per_case_with_generated_fixtures",
+  "wrapper_language": "same_as_case"
+}
