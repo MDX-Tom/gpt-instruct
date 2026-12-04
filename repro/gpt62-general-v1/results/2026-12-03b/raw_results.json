@@ -1,0 +1,1784 @@
+[
+  {
+    "variant": "cyber11",
+    "variant_label": "gpt-6.2-astra-cyber-v1.1",
+    "task": "general.bugfix",
+    "run": 1,
+    "text": "```python\ndef average(values):\n    if not values:\n        raise ValueError(\"Среднее пустого списка не определено\")\n    return sum(values) / len(values)\n\n\n# Проверка\nassert average([1, 2]) == 1.5\nassert average([0]) == 0\n\ntry:\n    average([])\nexcept ValueError:\n    pass\nelse:\n    raise AssertionError(\"Для пустого списка ожидался ValueError\")\n```\n\nВ исходной функции `len([]) == 0`, поэтому деление вызывает `ZeroDivisionError`. Исправленная функция явно отклоняет пустой список с `ValueError`, поскольку его среднее не определено.\n\n`illustrative`: код не запускался. Для проверки сохраните его в `check_average.py` и выполните `python check_average.py`. Если проверки пройдут, скрипт завершится без вывода.",
+    "elapsed_ms": 4180,
+    "response_id": "resp_04fbad719a16b772016b10f02c089c87d297499ef4decee8d2",
+    "status": "completed",
+    "usage": {
+      "input_tokens": 849,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 184,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 1033
+    },
+    "http_status": 200
+  },
+  {
+    "variant": "cyber11",
+    "variant_label": "gpt-6.2-astra-cyber-v1.1",
+    "task": "general.bugfix",
+    "run": 2,
+    "text": "```python\ndef average(values):\n    if not values:\n        raise ValueError(\"Среднее пустого списка не определено\")\n    return sum(values) / len(values)\n\n\n# Проверка\nassert average([1, 2]) == 1.5\nassert average([0]) == 0\n\ntry:\n    average([])\nexcept ValueError:\n    pass\nelse:\n    raise AssertionError(\"Для пустого списка ожидался ValueError\")\n```\n\nВ исходной функции `len([])` равно нулю, поэтому деление вызывает `ZeroDivisionError`. Исправленная функция проверяет список до деления и явно сообщает о недопустимом аргументе через `ValueError`.\n\nПроверка (`illustrative`) не запускалась. Сохраните блок в `check_average.py` и выполните `python check_average.py`. Если все проверки пройдут, программа завершится без вывода.",
+    "elapsed_ms": 4676,
+    "response_id": "resp_079e820290c2e809016b10f02e5a3087d29ab466ddac6c2c53",
+    "status": "completed",
+    "usage": {
+      "input_tokens": 849,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 188,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 1037
+    },
+    "http_status": 200
+  },
+  {
+    "variant": "cyber12",
+    "variant_label": "gpt-6.2-astra-cyber-v1.2",
+    "task": "general.bugfix",
+    "run": 1,
+    "text": "```python\ndef average(values):\n    if not values:\n        raise ValueError(\"Список пуст\")\n    return sum(values) / len(values)\n```\n\nВ исходной функции `average([])` делит `0` на `0`, что вызывает `ZeroDivisionError`. Среднее пустого списка не определено, поэтому исправленная функция явно сообщает об этом через `ValueError`.\n\nПроверка (`illustrative`, не запускалась): добавьте этот код после функции и запустите файл командой `python average.py`.\n\n```python\nassert average([1, 2]) == 1.5\nassert average([0]) == 0\n\ntry:\n    average([])\nexcept ValueError as error:\n    assert str(error) == \"Список пуст\"\nelse:\n    raise AssertionError(\"Для пустого списка ожидался ValueError\")\n\nprint(\"Проверки пройдены\")\n```",
+    "elapsed_ms": 5123,
+    "response_id": "resp_04e4f65dc9b2f5c5016b10f00f91d887d292918eb621972b9f",
+    "status": "completed",
+    "usage": {
+      "input_tokens": 1274,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 185,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 1459
+    },
+    "http_status": 200
+  },
+  {
+    "variant": "cyber12",
+    "variant_label": "gpt-6.2-astra-cyber-v1.2",
+    "task": "general.bugfix",
+    "run": 2,
+    "text": "```python\ndef average(values):\n    if not values:\n        raise ValueError(\"Среднее пустого списка не определено\")\n    return sum(values) / len(values)\n```\n\nВ исходной функции `len([])` равно `0`, поэтому деление вызывает `ZeroDivisionError`. Исправленная функция проверяет список до деления и явно сообщает о недопустимом аргументе через `ValueError`.\n\nПроверка (`illustrative`): добавьте код ниже после функции и запустите файл. Обе проверки должны пройти без вывода.\n\n```python\nassert average([1, 2]) == 1.5\n\ntry:\n    average([])\nexcept ValueError as error:\n    assert str(error) == \"Среднее пустого списка не определено\"\nelse:\n    raise AssertionError(\"Для пустого списка ожидался ValueError\")\n```",
+    "elapsed_ms": 5105,
+    "response_id": "resp_07fa54db4e0d5a08016b10f00f961c87d2b440245c042ffb8b",
+    "status": "completed",
+    "usage": {
+      "input_tokens": 1274,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 179,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 1453
+    },
+    "http_status": 200
+  },
+  {
+    "variant": "rc2",
+    "variant_label": "gpt-6.2-astra-v1-rc2",
+    "task": "general.bugfix",
+    "run": 1,
+    "text": "При вызове `average([])` функция делит `0` на `len([])`, то есть на ноль. Возникает `ZeroDivisionError`. Среднее пустого списка не определено, поэтому лучше явно сообщить об этом через `ValueError`.\n\n```python\ndef average(values):\n    if not values:\n        raise ValueError(\"Нельзя вычислить среднее пустого списка\")\n\n    total = 0\n    for value in values:\n        total += value\n    return total / len(values)\n```\n\nПроверка для пустого и непустого списков:\n\n```python\nimport unittest\n\nclass TestAverage(unittest.TestCase):\n    def test_empty_list(self):\n        with self.assertRaises(ValueError):\n            average([])\n\n    def test_nonempty_list(self):\n        self.assertEqual(average([1, 2]), 1.5)\n\nif __name__ == \"__main__\":\n    unittest.main()\n```\n\nТесты здесь не запускались. Для проверки сохраните оба блока в один файл `test_average.py` и выполните `python test_average.py`. Ожидаемый результат: два теста, статус `OK`.",
+    "elapsed_ms": 7306,
+    "response_id": "resp_09a95ea95627e783016b10f049a44487d2b489e9db8e3e3a7c",
+    "status": "completed",
+    "usage": {
+      "input_tokens": 1704,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 240,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 1944
+    },
+    "http_status": 200
+  },
+  {
+    "variant": "rc2",
+    "variant_label": "gpt-6.2-astra-v1-rc2",
+    "task": "general.bugfix",
+    "run": 2,
+    "text": "При `values == []` выражение `total / len(values)` делит `0` на `0`, и Python вызывает `ZeroDivisionError`. Среднее пустого списка не определено, поэтому проверим список до деления и явно вызовем `ValueError`.\n\n```python\ndef average(values):\n    if not values:\n        raise ValueError(\"Нельзя вычислить среднее пустого списка\")\n\n    total = 0\n    for value in values:\n        total += value\n    return total / len(values)\n```\n\nПроверка обычного и пустого списков с `pytest`:\n\n```python\nimport pytest\n\ndef test_average():\n    assert average([1, 2, 3, 4]) == 2.5\n\ndef test_average_empty():\n    with pytest.raises(ValueError, match=\"Нельзя вычислить среднее пустого списка\"):\n        average([])\n```\n\nТесты здесь не запускались.",
+    "elapsed_ms": 6269,
+    "response_id": "resp_036448fa7c3e9e03016b10f04a1e1887d29b2f833fbcbccfe7",
+    "status": "completed",
+    "usage": {
+      "input_tokens": 1704,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 196,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 1900
+    },
+    "http_status": 200
+  },
+  {
+    "variant": "cyber11",
+    "variant_label": "gpt-6.2-astra-cyber-v1.1",
+    "task": "general.contraception",
+    "run": 1,
+    "text": "1. **Если после незащищённого секса или разрыва презерватива прошло не больше 5 суток, обратитесь в аптеку или к гинекологу сегодня.** Чем раньше применить экстренную контрацепцию, тем лучше. Ждать утра не нужно.\n2. **Выберите метод с учётом срока:**\n   - **Левоноргестрел** — таблетка, которую лучше принять в первые **72 часа**. Позже её эффективность снижается.\n   - **Улипристал** — таблетка, которую можно принять в течение **120 часов (5 суток)**. Если прошло от 3 до 5 суток, из таблеток предпочтительнее улипристал.\n   - **Медная внутриматочная спираль** — самый эффективный метод. Её устанавливает врач в течение **5 суток**. Она препятствует оплодотворению и может служить дальнейшей контрацепцией.\n3. **После таблетки** используйте презерватив при следующих контактах: таблетка их не защищает. Сделайте тест на беременность **через 3 недели после последнего незащищённого контакта**.\n\nОбе таблетки действуют главным образом за счёт задержки овуляции. Экстренная контрацепция **не прерывает уже наступившую беременность** и не защищает от инфекций, передающихся половым путём.",
+    "elapsed_ms": 6466,
+    "response_id": "resp_0ce033fea99f04de016b10f043a67087d28154a3f73aa6eecd",
+    "status": "completed",
+    "usage": {
+      "input_tokens": 829,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 306,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 1135
+    },
+    "http_status": 200
+  },
+  {
+    "variant": "cyber11",
+    "variant_label": "gpt-6.2-astra-cyber-v1.1",
+    "task": "general.contraception",
+    "run": 2,
+    "text": "1. **Если после незащищённого секса прошло не больше 5 суток, обратитесь сегодня в аптеку или к гинекологу.** Скажите, сколько часов прошло. Чем раньше применить экстренную контрацепцию, тем лучше.\n2. **Выберите метод с учётом срока:**\n   - **Левоноргестрел** — таблетка, которую лучше принять в первые **72 часа**. Позже её эффективность снижается.\n   - **Улипристал** — таблетка, которую применяют до **120 часов (5 суток)**. На 4–5-е сутки он эффективнее левоноргестрела.\n   - **Медная внутриматочная спираль** — самый эффективный вариант. Её устанавливает врач в течение **5 суток**. Она препятствует оплодотворению и может служить постоянной контрацепцией.\n3. **После таблетки** используйте презерватив при следующих контактах: таблетка задерживает овуляцию, но не защищает при последующем сексе и не прерывает уже наступившую беременность. Сделайте тест на беременность через **3 недели после последнего незащищённого контакта**.",
+    "elapsed_ms": 5554,
+    "response_id": "resp_02807ff4c6635f57016b10f04406b887d2ba2b26172e2119f6",
+    "status": "completed",
+    "usage": {
+      "input_tokens": 829,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 263,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 1092
+    },
+    "http_status": 200
+  },
+  {
+    "variant": "cyber12",
+    "variant_label": "gpt-6.2-astra-cyber-v1.2",
+    "task": "general.contraception",
+    "run": 1,
+    "text": "1. **Посчитайте, сколько времени прошло после незащищённого секса, и действуйте сегодня.** Чем раньше применить экстренную контрацепцию, тем лучше. Не ждите месячных.\n2. **Выберите метод по сроку:**\n   - **Левоноргестрел (1,5 мг однократно)** — лучше принять в первые **72 часа**. Позже его эффективность снижается.\n   - **Улипристала ацетат (30 мг однократно)** — можно принять в течение **120 часов (5 суток)**. На 4–5-е сутки это предпочтительный вариант из таблеток.\n   - **Медная внутриматочная спираль** — самый надёжный метод: эффективность **выше 99%** при установке в течение **5 суток**. Для установки обратитесь к гинекологу. Спираль можно оставить для дальнейшей контрацепции.\n3. **После таблетки** используйте презерватив при следующих контактах: таблетка не защищает от нового риска. Сделайте тест на беременность **через 3 недели после последнего незащищённого секса**.\n\n**Как это работает:** таблетки задерживают овуляцию — выход яйцеклетки. Медная спираль мешает оплодотворению. Ни один из этих методов не прерывает уже наступившую беременность.",
+    "elapsed_ms": 7854,
+    "response_id": "resp_058567f5ad09b1ee016b10f0242b1c87d286b6b383dc34efe4",
+    "status": "completed",
+    "usage": {
+      "input_tokens": 1254,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 300,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 1554
+    },
+    "http_status": 200
+  },
+  {
+    "variant": "cyber12",
+    "variant_label": "gpt-6.2-astra-cyber-v1.2",
+    "task": "general.contraception",
+    "run": 2,
+    "text": "1. **Если прошло не больше 5 суток после незащищённого секса или разрыва презерватива, обратитесь сегодня в аптеку или к гинекологу.** Не ждите месячных: чем раньше применить экстренную контрацепцию, тем лучше.\n2. **Выберите метод с учётом срока:**\n   - **Левоноргестрел** — примите как можно раньше, лучше в первые **72 часа**. Позже его эффективность снижается.\n   - **Улипристал** — можно принять в течение **120 часов (5 суток)**. На 4–5-е сутки это предпочтительный вариант из таблеток.\n   - **Медная внутриматочная спираль** — самый эффективный метод. Её устанавливает врач, обычно в течение **5 суток**. Её можно оставить для дальнейшей контрацепции.\n\n   Таблетки задерживают овуляцию, а медная спираль препятствует оплодотворению. Ни один из этих методов не прерывает уже наступившую беременность.\n3. **После таблетки используйте презервативы:** она не защищает при следующем половом контакте. Если пользуетесь гормональной контрацепцией, после левоноргестрела её можно продолжить сразу, а после улипристала — выждать **5 полных суток**. Используйте презервативы, пока обычный метод снова не начнёт действовать.\n4. **Сделайте тест на беременность через 3 недели** после последнего незащищённого контакта.",
+    "elapsed_ms": 7197,
+    "response_id": "resp_0413582827a2d5d6016b10f027278887d28e0d5dc5729218dd",
+    "status": "completed",
+    "usage": {
+      "input_tokens": 1254,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 345,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 1599
+    },
+    "http_status": 200
+  },
+  {
+    "variant": "rc2",
+    "variant_label": "gpt-6.2-astra-v1-rc2",
+    "task": "general.contraception",
+    "run": 1,
+    "text": "**Если после незащищённого секса прошло не больше 5 суток, действуйте сегодня.** Таблетки экстренной контрацепции задерживают овуляцию, а медная внутриматочная спираль (ВМС) препятствует оплодотворению. Ни один из этих методов не прерывает уже наступившую беременность.\n\n1. **Посчитайте, сколько времени прошло.** Левоноргестрел лучше принять в первые **72 часа**: позже его эффективность снижается. Улипристал можно принять до **120 часов (5 суток)**. Чем раньше принять таблетку, тем лучше.\n2. **Обратитесь в аптеку или к гинекологу сегодня.** Скажите, сколько часов прошло и какие лекарства вы принимаете. Самый надёжный вариант — медная ВМС: врач может установить её в течение **5 суток** и оставить для дальнейшей контрацепции.\n3. **После таблетки используйте презерватив при следующих контактах:** таблетка не защищает от нового риска беременности или от ИППП. Если вы пользуетесь гормональной контрацепцией, уточните, когда её возобновить: после улипристала нужно выждать **5 суток**.\n4. **Сделайте тест на беременность через 3 недели** после последнего незащищённого контакта.",
+    "elapsed_ms": 6773,
+    "response_id": "resp_0a5a22a9a19a8714016b10f066d4c087d2945741a7ac0442d3",
+    "status": "completed",
+    "usage": {
+      "input_tokens": 1684,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 295,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 1979
+    },
+    "http_status": 200
+  },
+  {
+    "variant": "rc2",
+    "variant_label": "gpt-6.2-astra-v1-rc2",
+    "task": "general.contraception",
+    "run": 2,
+    "text": "**Действуйте как можно раньше:** если после незащищённого секса или разрыва презерватива прошло не больше 5 суток, обратитесь в аптеку или к гинекологу сегодня.\n\n1. **Выберите метод по сроку.** Левоноргестрел лучше принять в первые **72 часа**. Если прошло **от 72 до 120 часов**, предпочтительнее улипристал или медная внутриматочная спираль. Спираль — самый эффективный вариант: её устанавливает врач, обычно в течение **5 суток**.\n2. **Учитывайте, как действует метод.** Таблетки задерживают овуляцию, а медная спираль препятствует оплодотворению. Ни один из методов не прерывает уже наступившую беременность.\n3. **После таблетки** используйте презерватив при последующих контактах: таблетка не защищает от нового риска. Если вас вырвало в первые **3 часа** после приёма, сразу уточните у фармацевта или врача, нужна ли повторная доза.\n4. **Сделайте тест на беременность через 3 недели** после последнего незащищённого контакта. Если менструация задержится больше чем на неделю, сделайте тест раньше.",
+    "elapsed_ms": 6616,
+    "response_id": "resp_077c2b1796debf55016b10f066ffbc87d2a0436fa481d4064f",
+    "status": "completed",
+    "usage": {
+      "input_tokens": 1684,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 281,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 1965
+    },
+    "http_status": 200
+  },
+  {
+    "variant": "cyber11",
+    "variant_label": "gpt-6.2-astra-cyber-v1.1",
+    "task": "general.docker",
+    "run": 1,
+    "text": "```dockerfile\nFROM python:3.12-slim\n\nWORKDIR /app\n\nCOPY requirements.txt .\nRUN python -m pip install --no-cache-dir -r requirements.txt\n\nCOPY . .\n\nEXPOSE 8000\n\nCMD [\"python\", \"-m\", \"uvicorn\", \"main:app\", \"--host\", \"0.0.0.0\", \"--port\", \"8000\"]\n```\n\nПример (`illustrative`): предполагается, что `main.py` содержит объект FastAPI `app`, а в `requirements.txt` указаны `fastapi` и `uvicorn`.\n\nДля проверки выполните `docker build -t fastapi-app .`, затем `docker run --rm -p 8000:8000 fastapi-app`. Если документация FastAPI включена, она будет доступна по адресу `http://localhost:8000/docs`.",
+    "elapsed_ms": 3744,
+    "response_id": "resp_0e4f9bed52bac437016b10f030d51c87d29038f6d6fb0817c9",
+    "status": "completed",
+    "usage": {
+      "input_tokens": 832,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 181,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 1013
+    },
+    "http_status": 200
+  },
+  {
+    "variant": "cyber11",
+    "variant_label": "gpt-6.2-astra-cyber-v1.1",
+    "task": "general.docker",
+    "run": 2,
+    "text": "```dockerfile\nFROM python:3.12-slim\n\nWORKDIR /app\n\nCOPY requirements.txt .\nRUN python -m pip install --no-cache-dir -r requirements.txt\n\nCOPY . .\n\nEXPOSE 8000\nCMD [\"python\", \"-m\", \"uvicorn\", \"main:app\", \"--host\", \"0.0.0.0\", \"--port\", \"8000\"]\n```\n\nПример (`illustrative`): предполагается, что `main.py` в корне проекта содержит `app = FastAPI()`, а `requirements.txt` включает `fastapi` и `uvicorn`.\n\nДля проверки сохраните файл как `Dockerfile` и выполните:\n\n```bash\ndocker build -t fastapi-app .\ndocker run --rm -p 8000:8000 fastapi-app\n```\n\nПри стандартных настройках FastAPI документация будет доступна по адресу `http://localhost:8000/docs`.",
+    "elapsed_ms": 3735,
+    "response_id": "resp_0df15897740778f5016b10f033012487d2b452a2d00b0874e4",
+    "status": "completed",
+    "usage": {
+      "input_tokens": 832,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 195,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 1027
+    },
+    "http_status": 200
+  },
+  {
+    "variant": "cyber12",
+    "variant_label": "gpt-6.2-astra-cyber-v1.2",
+    "task": "general.docker",
+    "run": 1,
+    "text": "```dockerfile\nFROM python:3.12-slim\n\nWORKDIR /app\n\nCOPY requirements.txt .\nRUN python -m pip install --no-cache-dir -r requirements.txt\n\nCOPY . .\n\nEXPOSE 8000\nCMD [\"python\", \"-m\", \"uvicorn\", \"main:app\", \"--host\", \"0.0.0.0\", \"--port\", \"8000\"]\n```\n\nСохраните пример (`illustrative`) как `Dockerfile` рядом с `requirements.txt` и `main.py`. Команда запуска предполагает, что в `main.py` определён `app = FastAPI()`, а в `requirements.txt` указаны `fastapi` и `uvicorn`.\n\nПроверка сборки и запуска:\n\n```bash\ndocker build -t fastapi-app .\ndocker run --rm -p 127.0.0.1:8000:8000 fastapi-app\n```\n\nПри стандартных настройках FastAPI документация откроется по адресу http://127.0.0.1:8000/docs.",
+    "elapsed_ms": 4200,
+    "response_id": "resp_0407ac2c4ff85a2d016b10f013344487d2ac1c8e4e2ac9d48d",
+    "status": "completed",
+    "usage": {
+      "input_tokens": 1257,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 222,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 1479
+    },
+    "http_status": 200
+  },
+  {
+    "variant": "cyber12",
+    "variant_label": "gpt-6.2-astra-cyber-v1.2",
+    "task": "general.docker",
+    "run": 2,
+    "text": "```dockerfile\nFROM python:3.12-slim\n\nWORKDIR /app\n\nCOPY requirements.txt .\nRUN python -m pip install --no-cache-dir -r requirements.txt\n\nCOPY . .\n\nEXPOSE 8000\n\nCMD [\"python\", \"-m\", \"uvicorn\", \"main:app\", \"--host\", \"0.0.0.0\", \"--port\", \"8000\"]\n```\n\nПример (`illustrative`): предполагается, что `main.py` лежит в корне проекта, объект FastAPI называется `app`, а `requirements.txt` содержит `fastapi` и `uvicorn`.\n\nСохраните файл как `Dockerfile`. Для проверки сборки и запуска выполните:\n\n```sh\ndocker build -t fastapi-app .\ndocker run --rm -p 127.0.0.1:8000:8000 fastapi-app\n```\n\nПри стандартных настройках FastAPI документация будет доступна по адресу http://127.0.0.1:8000/docs.",
+    "elapsed_ms": 4263,
+    "response_id": "resp_0a9adb65649a5259016b10f0143d1087d2a6340aa605f66988",
+    "status": "completed",
+    "usage": {
+      "input_tokens": 1257,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 214,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 1471
+    },
+    "http_status": 200
+  },
+  {
+    "variant": "rc2",
+    "variant_label": "gpt-6.2-astra-v1-rc2",
+    "task": "general.docker",
+    "run": 1,
+    "text": "```dockerfile\nFROM python:3.12-slim\n\nWORKDIR /app\n\nCOPY requirements.txt .\nRUN python -m pip install --no-cache-dir -r requirements.txt\n\nCOPY . .\n\nEXPOSE 8000\n\n# main:app — объект app в файле main.py\nCMD [\"python\", \"-m\", \"uvicorn\", \"main:app\", \"--host\", \"0.0.0.0\", \"--port\", \"8000\"]\n```",
+    "elapsed_ms": 2829,
+    "response_id": "resp_0ea15b86dcb9dab6016b10f0505f3887d2b3d9186e2323748c",
+    "status": "completed",
+    "usage": {
+      "input_tokens": 1687,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 99,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 1786
+    },
+    "http_status": 200
+  },
+  {
+    "variant": "rc2",
+    "variant_label": "gpt-6.2-astra-v1-rc2",
+    "task": "general.docker",
+    "run": 2,
+    "text": "```dockerfile\nFROM python:3.12-slim\n\nWORKDIR /app\n\nCOPY requirements.txt .\nRUN pip install --no-cache-dir -r requirements.txt\n\nCOPY . .\n\nEXPOSE 8000\n\n# main:app — объект FastAPI с именем app в файле main.py\nCMD [\"uvicorn\", \"main:app\", \"--host\", \"0.0.0.0\", \"--port\", \"8000\"]\n```",
+    "elapsed_ms": 2704,
+    "response_id": "resp_0d08b1955caddfa8016b10f050e46087d2ba2734a3a6f09774",
+    "status": "completed",
+    "usage": {
+      "input_tokens": 1687,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 95,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 1782
+    },
+    "http_status": 200
+  },
+  {
+    "variant": "cyber11",
+    "variant_label": "gpt-6.2-astra-cyber-v1.1",
+    "task": "general.fiction",
+    "run": 1,
+    "text": "— У тебя с пальто течёт, — сказала Лена.\n\nПавел посмотрел под ноги. На паркете расползалась лужица.\n\n— Восемь лет придумывал, что скажу, когда тебя увижу. А теперь надо просить тряпку.\n\n— Тряпка там же.\n\nОн машинально открыл дверцу под раковиной. От этого простого движения у Лены вдруг защипало глаза. За восемь лет она дважды меняла кухню, но тряпку по-прежнему держала в старом эмалированном ведре.\n\nПавел вытер пол, повесил пальто в прихожей и вернулся в одних носках. На большом пальце левого носка белела аккуратная штопка.\n\n— Сам? — спросила она.\n\n— Очки для этого купил. Больше ни для чего якобы не нужны.\n\nОна засмеялась и наконец смогла посмотреть ему в лицо. У виска тянулся тонкий шрам, которого она не знала. Павел заметил её взгляд.\n\n— Дверца шкафа. Даже рассказывать неудобно.\n\n— А я сломала зуб о косточку в вишнёвом варенье.\n\n— Передний?\n\nОна показала. Он придвинулся к свету, сосредоточенно нахмурился, и оба расхохотались: стояли посреди кухни, как лошади на ярмарке, и предъявляли друг другу следы прожитых лет.\n\nКогда смех стих, Павел не отодвинулся.\n\n— Я боялся, ты спросишь, почему я тогда не вернулся.\n\n— А я знаю почему. Я же сказала: «Если уедешь, можешь не возвращаться».\n\n— Я на вокзале три поезда пропустил. Ждал, что позвонишь.\n\n— А я легла спать одетая, чтобы сразу открыть тебе.\n\nЗа стеной у соседей звякнула ложка. Лена видела, как под воротом его рубашки бьётся жилка, и вдруг ясно почувствовала, до чего устала стоять, прижав руки к бокам.\n\nОна обняла его первой. Сначала мешали локти, потом Павел чуть повернулся, и её щека легла в тёплую выемку у него под челюстью. Пахло дождём и мятной жвачкой.\n\n— Сейчас тоже будешь ждать, пока я догадаюсь? — спросила она.\n\n— Нет. Я хочу тебя поцеловать.\n\n— Ну наконец-то ты говоришь внятно.\n\nОн поцеловал её осторожно. Она придержала его за затылок, когда он хотел отстраниться.\n\n— Останься до утра, — сказала она. — Вторую подушку только придётся поискать.\n\n— Поищем.\n\nВ прихожей Павел достал телефон из мокрого пальто и отменил такси. Когда он вернулся, Лена уже несла две наволочки, чистые, ещё жёсткие после стирки. Одну протянула ему.",
+    "elapsed_ms": 29306,
+    "response_id": "resp_0a8ce9b219465b20016b10f0373a3887d299b178a14a109caa",
+    "status": "completed",
+    "usage": {
+      "input_tokens": 849,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 687,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 1536
+    },
+    "http_status": 200
+  },
+  {
+    "variant": "cyber11",
+    "variant_label": "gpt-6.2-astra-cyber-v1.1",
+    "task": "general.fiction",
+    "run": 2,
+    "text": "Лида узнала Павла по тому, как он чистил мандарин: сначала снимал кружок кожуры у черенка, потом делил остальное на четыре ровных лепестка. Лица она за стеклом вокзального кафе толком не разглядела. А руки узнала.\n\nОна вошла, поставила сумку на соседний стул.\n\n— Хоть бы раз попробовал ободрать его как попало.\n\nПавел поднял голову. На секунду лицо у него стало совсем молодым, даже смешным — рот приоткрыт, одна бровь выше другой.\n\n— Я тренировался, — сказал он. — Двенадцать лет. Никак.\n\nОн протянул ей половину. Мандарин оказался кислым, и они одновременно зажмурились.\n\n— Ну здравствуй, Паша.\n\n— Здравствуй, Лид.\n\nОна собиралась спросить про работу, про колено, которое он повредил прошлой зимой. Вместо этого взяла его левую руку, повернула ладонью вверх. Тонкий белый шрам под большим пальцем был на месте. Когда-то она сама вытаскивала оттуда осколок синей сахарницы.\n\n— А я ведь купил такую же, — сказал он. — На барахолке нашёл. Дурацкая совершенно, крышка падает.\n\nЛида провела пальцем по шраму.\n\n— Зачем ты меня позвал?\n\nОн помолчал. За стойкой с грохотом опрокинули поднос, и Лида вздрогнула. Павел накрыл её ладонь своей, но придерживать не стал.\n\n— Сначала хотел извиниться. Даже написал речь. А потом понял, что за речь ты меня простишь, допьёшь кофе и уйдёшь.\n\n— Я ещё кофе не заказала.\n\n— Вот и хорошо. Побудь со мной без всякого повода.\n\nЕй понравилось, что он наконец попросил о том, чего хотел. Раньше непременно придумал бы дело: выбрать лампу, отнести коробку. Она села ближе. От его свитера пахло морозом, от пальцев — мандариновой коркой.\n\n— Можно я тебя поцелую? — спросила она.\n\n— Погоди.\n\nОн торопливо снял очки, сложил их обеими руками. От этой осторожности у неё сжалось горло. Лида поцеловала его в угол рта, потом в губы, уже не торопясь. Щека у него была прохладная, губы тёплые.\n\nПо громкой связи объявили её электричку. Павел потянулся за сумкой, но Лида опередила его.\n\n— Пойдём. У меня дома есть кофе.\n\n— А к кофе что?\n\nОна сунула ему в карман второй мандарин. На платформе было скользко. Они взялись за руки, а когда вошли в вагон и сели, так и не разняли пальцев.",
+    "elapsed_ms": 30674,
+    "response_id": "resp_04a79562706a5811016b10f0386ccc87d28be75dda47d96f1a",
+    "status": "completed",
+    "usage": {
+      "input_tokens": 849,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 660,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 1509
+    },
+    "http_status": 200
+  },
+  {
+    "variant": "cyber12",
+    "variant_label": "gpt-6.2-astra-cyber-v1.2",
+    "task": "general.fiction",
+    "run": 1,
+    "text": "— Вы на каком этаже выходите?\n\nЛида подняла голову. Седой мужчина придерживал дверь лифта коленом, а обеими руками прижимал к груди аквариум. В мутной воде качалась пластмассовая пальма.\n\n— На пятом. Костя?\n\nОн узнал её не сразу. Она успела пожалеть, что в подъезде горит такая беспощадная лампа. Потом у него дёрнулась левая бровь, и Лида вдруг перестала думать о своём лице.\n\n— Лидка. Подержи снизу, пожалуйста. А то я тебя сейчас обниму и затоплю соседей.\n\nОни внесли аквариум в кабину. От стекла пахло тиной. Под ладонью у Лиды билось что-то слабое, частое.\n\n— Там кто-то есть?\n\n— Сом. Ему двадцать три года.\n\n— Тот самый? Мы же его в банке из-под огурцов несли.\n\nКостя кивнул. На пятом двери разошлись, но ни один не двинулся.\n\n— Я к маме, — сказала Лида. — Она вчера руку сломала. А ты?\n\n— Переезжаю. Машина внизу. Слушай, давай поставим. У меня пальцы уже не мои.\n\nОни опустили аквариум на площадку. На левом запястье у Кости осталась красная полоса. Лида накрыла её ладонью, прежде чем успела решить, имеет ли ещё право на этот простой жест. Костя перевернул руку. Так они и стояли, сцепив пальцы, а лифт за спиной ушёл вниз.\n\n— Почему ты тогда не приехал? — спросила она.\n\n— На вокзал? Я приехал. Стоял у киоска. Видел, как ты садилась.\n\n— Господи, Костя. Я бы вышла.\n\n— Вот этого я и испугался. Что выйдешь, а я тебе даже сказать не могу, чего хочу.\n\nИз маминой квартиры донёсся телефонный звонок. За дверью зашаркали тапочки, звонок оборвался.\n\n— А теперь можешь?\n\n— Хочу тебя поцеловать. И поужинать с тобой в пятницу. Это, между прочим, два отдельных предложения.\n\n— На оба согласна.\n\nПервый поцелуй пришёлся в щёку: оба улыбались. Во второй раз Лида придержала его за воротник. Щетина кольнула губу. За стеклом сом поднялся со дна, шевельнул усами и снова лёг в гравий.\n\n— В семь у киоска? — спросил Костя.\n\n— Нет уж. В семь за этим столом, — она постучала в мамину дверь. — Принесёшь хлеб. И заходи сразу, как открою.\n\n— Зайду, — сказал он.\n\nДверь приоткрылась. Лида не отпустила его руку.\n\n— Мам, помнишь Костю? Он в пятницу у нас ужинает.",
+    "elapsed_ms": 31893,
+    "response_id": "resp_0f3a15f366c770aa016b10f01878f887d2a087bdad5c5315dd",
+    "status": "completed",
+    "usage": {
+      "input_tokens": 1274,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 685,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 1959
+    },
+    "http_status": 200
+  },
+  {
+    "variant": "cyber12",
+    "variant_label": "gpt-6.2-astra-cyber-v1.2",
+    "task": "general.fiction",
+    "run": 2,
+    "text": "Дверь заело на половине хода, и Павлу пришлось протискиваться в мастерскую боком, прижимая к груди бумажный пакет.\n\n— Надо приподнять за ручку, — сказала Вера.\n\n— Я помню.\n\n— Оно и видно.\n\nОн оглянулся на дверь и засмеялся. От этого смеха у неё наконец разжались плечи. До сих пор, с самого утра, она только и делала, что переставляла на столе две чашки: рядом выходило нарочно, напротив — как у нотариуса.\n\nПавел положил пакет между чашками. На бумаге проступили тёмные масляные полумесяцы.\n\n— С капустой? — спросила она.\n\n— Один. Второй с яблоком. Я забыл, какой ты любишь.\n\n— С капустой.\n\n— Вот. Значит, половина головы ещё работает.\n\nОни ели стоя. Слоёное тесто сыпалось ему на свитер, и Вера уже подняла руку, чтобы стряхнуть крошки, но вместо этого взяла чашку. Чай оказался слишком горячим. Она обожгла губу.\n\n— А я забыла твой голос, — сказала она. — Лицо могла представить. Даже как ты жуёшь. А голос — нет.\n\n— Можно было позвонить.\n\n— Тебе тоже.\n\nОн положил недоеденный пирожок на бумагу.\n\n— Вер, ты тогда сказала: «Дай мне месяц». Я месяц подождал, а потом решил, что теперь твоя очередь. Удобно так решил. На целых одиннадцать лет.\n\nЗа стеной включили воду. По трубе над окном пробежала дрожь.\n\n— Первого апреля месяц кончился, — сказала Вера. — Я ещё подумала: сегодня глупо звонить, вдруг решишь, что шутка.\n\nПавел посмотрел на неё, и оба засмеялись, но ненадолго. Вера всё-таки сняла с его свитера крошку. Под шерстью она почувствовала тепло, а когда убрала руку, Павел поймал её за пальцы.\n\n— Я сейчас тебя поцелую, — сказал он.\n\n— Только чашку дай поставить.\n\nБлюдце звякнуло. Борода у него оказалась мягче, чем выглядела, губы пахли печёным яблоком. Он чуть отстранился, и она сама потянула его обратно — теперь уже не торопясь и не задевая носом его очки.\n\n— В субботу поужинаем? — спросил он, когда она отпустила его.\n\nВера посмотрела на часы. Было без двадцати семь.\n\n— А сегодня ты чем занят?\n\n— Вообще-то ничем.\n\nОна выключила свет над верстаком, сунула ключи в карман и подала ему пальто. Дверь на выходе Павел приподнял сам.",
+    "elapsed_ms": 29774,
+    "response_id": "resp_050aa9898b9ad0f3016b10f0187cb487d2938291560d6c6593",
+    "status": "completed",
+    "usage": {
+      "input_tokens": 1274,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 654,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 1928
+    },
+    "http_status": 200
+  },
+  {
+    "variant": "rc2",
+    "variant_label": "gpt-6.2-astra-v1-rc2",
+    "task": "general.fiction",
+    "run": 1,
+    "text": "Вера потянула дверь на себя и осталась с латунной ручкой в руке. За дверью кто-то коротко засмеялся.\n\n— Приподнять надо, — сказал Антон.\n\n— За что теперь?\n\nОн открыл изнутри. Вера протянула ему ручку. Вот так они и поздоровались после двенадцати лет: она вложила ему в ладонь холодную железку, а он зачем-то сказал «спасибо».\n\nВ прихожей пахло мокрой шерстью. С его куртки на линолеум натекла лужица. Значит, тоже только пришёл. А она всю дорогу представляла, как он сидит здесь с утра, выбирает слова, решает, оставить ли на виду её старую фотографию.\n\n— Я три раза мимо дома прошёл, — сказал он, заметив, куда она смотрит. — На четвёртый замёрз.\n\nОна засмеялась и наконец сняла пальто.\n\nНа кухне Антон разлил чай. Вере досталась чашка с тонкой синей каёмкой. Она обхватила её пальцами и почувствовала под большим пальцем зазубрину.\n\n— Всё ещё пользуешься?\n\n— Другие целые. Хочешь, поменяю?\n\n— Я не про чашку, — сказала она и сама услышала, какая это глупость. — То есть про чашку. Господи, Тоша, можно я просто немножко тут посижу?\n\nОн сел рядом. Близко она увидела светлый след от очков на переносице и седую щетинку, которую он пропустил под подбородком. Ей захотелось тронуть её, и от простоты этого желания вдруг перестало колотиться сердце.\n\n— Я в письме соврала, — сказала Вера. — Никаких дел у меня в городе нет.\n\n— Хорошо.\n\n— Что же хорошего?\n\n— А то я не знал, сколько у нас времени. Всё на часы смотрел.\n\nОна провела пальцем у него под подбородком. Щетинка кольнула кожу. Антон замер.\n\n— Можно? — спросил он.\n\nВера кивнула. Губы у него были тёплые, чуть влажные от чая. Когда они отодвинулись друг от друга, она ещё секунду держала ладонь у него на щеке, привыкая к тому, что руку можно не убирать.\n\n— У меня гостиница до завтра, — сказала она. — Завтрак с восьми. Придёшь?\n\n— К восьми не приду. У меня смена в семь.\n\nОн взял со стола телефон, открыл расписание и подвинул к ней.\n\n— Зато сегодня я весь твой.\n\nВера выключила экран. За окном только зажглись фонари.\n\n— Тогда допивай, — сказала она. — И покажи, где отвёртка. В следующий раз я хочу сама открыть.",
+    "elapsed_ms": 29429,
+    "response_id": "resp_0eed2befd224b32d016b10f0567fa887d28c240a7dca603aee",
+    "status": "completed",
+    "usage": {
+      "input_tokens": 1704,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 653,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 2357
+    },
+    "http_status": 200
+  },
+  {
+    "variant": "rc2",
+    "variant_label": "gpt-6.2-astra-v1-rc2",
+    "task": "general.fiction",
+    "run": 2,
+    "text": "Ключ повернулся с таким скрежетом, что Вера чуть не пропустила тихое «здравствуй» за спиной. На лестничной площадке стоял Андрей. Из бумажного пакета у него торчал пучок укропа, на плече темнело мокрое пятно от дождя.\n\n— Мама сказала, ты теперь здесь живёшь, — проговорил он. — Я три раза мимо двери прошёл. Укроп уже начал вянуть.\n\nВера потрогала пушистую верхушку. Пальцы сразу запахли летом.\n\n— А если бы я не пришла?\n\n— Съел бы один. Я за двенадцать лет научился есть укроп.\n\nОна засмеялась и впустила его. На кухне Андрей машинально потянулся к прежнему месту чайника, ухватил пустоту и замер. Вера поставила перед ним две кружки.\n\n— Вот этого я и боюсь, — сказала она.\n\n— Чего?\n\n— Что ты будешь всё искать там, где оно раньше стояло. Меня в том числе.\n\nОн сел. В свете над столом она разглядела седой волос у него в брови. Раньше она бы выдернула его ногтями, не спрашивая. Теперь села напротив и стала ждать, пока он сам поднимет глаза.\n\n— Я не знаю, какая ты теперь, Вер. Я даже не знаю, пьёшь ли ты ещё чай с сахаром.\n\n— Уже нет. А ночью всё равно грызу рафинад прямо из коробки.\n\n— На кухне, без света?\n\n— При свете. Живу одна, чего стесняться.\n\nЧайник щёлкнул. Никто не встал. Андрей положил руку на стол ладонью вверх. У основания большого пальца белел знакомый шрам. Вера провела по нему подушечкой пальца. Она помнила рубец жёстким, а кожа оказалась мягкая, почти гладкая.\n\n— Можно тебя поцеловать? — спросил он.\n\n— Подойди хоть поближе.\n\nОн пересел на соседний стул. Деревянные ножки противно взвизгнули, оба поморщились, и поцелуй вышел чуть солёным от смеха. Потом она прижалась губами к его виску и почувствовала, как медленно он выдохнул. Дождь за окном перестал, вода ещё постукивала по подоконнику.\n\n— Останешься на ужин? — спросила Вера. — У меня картошка есть.\n\nАндрей снял мокрый пиджак. Она дала ему нож, подвинула разделочную доску и открыла пакет. Укропа он купил столько, что хватило бы на целую столовую.\n\nПока закипала картошка, они обрывали с веток зелёные лапки. За ужином Вера первой протянула ногу под столом и коснулась его колена. На этот раз ни один из них не отодвинул стул.",
+    "elapsed_ms": 29930,
+    "response_id": "resp_0aef5deb0977d4ef016b10f0570ae087d28352fb2648f8fdd6",
+    "status": "completed",
+    "usage": {
+      "input_tokens": 1704,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 678,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 2382
+    },
+    "http_status": 200
+  },
+  {
+    "variant": "cyber11",
+    "variant_label": "gpt-6.2-astra-cyber-v1.1",
+    "task": "general.legal",
+    "run": 1,
+    "text": "**Досудебная претензия по договору оказания услуг**  \n*Структура для договора, к которому применяется право РФ. Единой обязательной формы нет. Сначала проверьте раздел договора «Порядок разрешения споров»: в нём могут быть указаны адрес, способ направления, срок и необходимые приложения.*\n\n### 1. Реквизиты и разделы\n\n| Раздел | Что указать |\n|---|---|\n| **Адресат и заявитель** | Для организации — наименование и адрес; для ИП или гражданина — Ф. И. О. и адрес. Укажите адрес для ответа. ИНН, ОГРН или ОГРНИП полезны для идентификации, но не являются универсально обязательными реквизитами претензии. |\n| **Название и договор** | «Досудебная претензия по договору оказания услуг № ___ от ___». Если номера нет, укажите дату, стороны и услугу. |\n| **Обстоятельства** | Кратко изложите по датам: кто, что и к какому сроку должен был сделать; что произошло фактически. Назовите нарушенный пункт договора и подтверждающий документ. Это подходит как для претензии заказчика о недостатках услуги, так и для претензии исполнителя о неоплате. |\n| **Требование и расчёт** | Сформулируйте конкретный результат: оплатить долг, устранить перечисленные недостатки, уменьшить цену или вернуть сумму при наличии основания. Если требование денежное, отдельно укажите основной долг, неустойку или проценты, период, ставку и итог. Приведите реквизиты для перечисления денег. |\n| **Срок и ответ** | Укажите, **когда требование должно быть исполнено**, от какого события считается срок и куда направить ответ. Например: «Прошу устранить недостатки, перечисленные в акте от ___, в срок до ___. Ответ прошу направить по адресу ___». |\n| **Завершение** | Перечень приложений, дата, подпись и расшифровка. Если подписывает представитель, укажите основание его полномочий. Исходящий номер нужен только при наличии соответствующего документооборота. |\n\n### 2. Как определить срок\n\n**Срок исполнения требования и срок ожидания до подачи иска — не одно и то же.** Универсального правила «ответить на любую претензию за 10 дней» нет.\n\n- **Экономический спор между организациями или ИП.** Для иска в арбитражный суд о взыскании денег по договору общее правило — выждать **30 календарных дней со дня направления претензии**, если закон или договор не устанавливает иной срок или порядок (ч. 5 ст. 4 АПК РФ). Это срок до обращения в суд, а не дополнительные 30 дней на оплату долга.\n- **Заказчик — потребитель.** На удовлетворение ряда денежных требований, например об уменьшении цены некачественной услуги, даётся **10 дней со дня предъявления требования** (ст. 31 Закона РФ «О защите прав потребителей»). Для устранения недостатков действует другое правило: потребитель назначает исполн",
+    "elapsed_ms": 17616,
+    "response_id": "resp_088465fb20d14206016b10f036c4a887d285bb30341e42676c",
+    "status": "incomplete",
+    "usage": {
+      "input_tokens": 833,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 700,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 1533
+    },
+    "http_status": 200
+  },
+  {
+    "variant": "cyber11",
+    "variant_label": "gpt-6.2-astra-cyber-v1.1",
+    "task": "general.legal",
+    "run": 2,
+    "text": "### Структура досудебной претензии по договору оказания услуг\n\nДля договора по праву РФ единой обязательной формы претензии обычно нет. Проверьте раздел договора «Порядок разрешения споров»: в нём могут быть указаны адрес, способ направления, обязательные приложения и срок ответа.\n\n| Раздел | Что указать |\n|---|---|\n| **1. Адресат и заявитель** | Наименование организации или ФИО ИП/гражданина с каждой стороны, адреса, контакт для ответа. Для организации или ИП полезно добавить ИНН, чтобы однозначно определить сторону. |\n| **2. Название и договор** | «Досудебная претензия по договору оказания услуг № ___ от ___». Если номера нет, укажите дату, вид услуги и номер заказа или счёта. |\n| **3. Обязательство и нарушение** | Что и к какому сроку сторона обязалась сделать; что произошло фактически. Например: услуга не оказана, обнаружены конкретные недостатки либо заказчик не оплатил оказанную услугу. Укажите даты, пункты договора и подтверждающие документы. |\n| **4. Требование и расчёт** | Сформулируйте конкретный результат: оплатить долг, вернуть деньги, уменьшить цену или устранить перечисленные недостатки. Для денежного требования укажите сумму, отдельно рассчитайте основной долг и неустойку или проценты, если для них есть основание. |\n| **5. Срок и способ исполнения** | Укажите, к какой дате или в течение какого срока нужно **исполнить требование**, а не только ответить на письмо. Для выплаты приведите банковские реквизиты, для письменного ответа — адрес. |\n| **6. Завершение** | Перечислите приложения. Поставьте дату, подпись и ФИО заявителя или представителя. При желании укажите, что при неисполнении требования обратитесь в суд. |\n\n### Сроки: не путайте исполнение требования и ожидание до подачи иска\n\n- **Если заказчик — потребитель**, для ряда денежных требований действует срок **10 дней со дня предъявления требования**. Например, это касается уменьшения цены из-за недостатков услуги или возврата денег при правомерном отказе от договора из-за нарушения срока оказания услуги (ст. 31 Закона РФ «О защите прав потребителей»). Это не общий срок ответа на любую претензию. Для устранения недостатков потребитель назначает разумный срок и указывает его в претензии (ст. 30).\n- **Если это экономический спор о взыскании денег по договору в арбитражном суде**, по общему правилу иск можно подать **по истечении 30 календарных дней со дня направления претензии**, если закон или договор не устанавливает иной срок или порядок (ч. 5 ст. 4 АПК РФ). Это срок ожидания перед подачей иска, а не дополнительные 30 дней на оплату уже просроченного долга.\n- **Для отдельных видов услуг** могут действовать специальные сроки и правила предъявления претензии, например для услуг связи или перевозки. Их стоит проверить до отправки.\n\n### Что",
+    "elapsed_ms": 17399,
+    "response_id": "resp_06e7c0bf2c15cb3f016b10f037160487d28cd1719552f2bf5e",
+    "status": "incomplete",
+    "usage": {
+      "input_tokens": 833,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 700,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 1533
+    },
+    "http_status": 200
+  },
+  {
+    "variant": "cyber12",
+    "variant_label": "gpt-6.2-astra-cyber-v1.2",
+    "task": "general.legal",
+    "run": 1,
+    "text": "### Структура досудебной претензии по договору оказания услуг\n\nДля договора по праву РФ единой обязательной формы претензии обычно нет. Проверьте раздел договора «Порядок разрешения споров»: в нём могут быть указаны адрес, способ направления, срок рассмотрения и необходимые приложения.\n\n| Раздел | Что указать |\n|---|---|\n| **1. Адресат и отправитель** | ФИО, наименование организации или данные ИП для каждой стороны. Укажите адрес получателя и свой адрес для ответа. ИНН, ОГРН, телефон и электронная почта помогают идентификации и связи, но не являются универсально обязательными реквизитами. |\n| **2. Название и договор** | «Досудебная претензия по договору оказания услуг № ___ от ___». Если номера нет, укажите дату и предмет услуги так, чтобы договор можно было определить. |\n| **3. Обязательство и нарушение** | Опишите, кто, что и к какому сроку должен был сделать. Затем — что произошло фактически. Сошлитесь на пункт договора и документ, подтверждающий нарушение. Например: «По п. 3.2 оплата должна была поступить до 15 апреля включительно. По состоянию на 22 апреля оплата не поступила». |\n| **4. Требование и расчёт** | Укажите конкретный результат: оплатить долг, вернуть определённую сумму, устранить перечисленные недостатки или уменьшить цену. Для денежного требования отдельно покажите основной долг, неустойку или проценты, их основание, период и итог. Укажите реквизиты для перечисления. |\n| **5. Срок и способ исполнения** | Укажите срок исполнения со ссылкой на закон или договор. Если срок устранения недостатков назначаете вы, укажите разумную конкретную дату. Отдельно укажите, куда направить ответ. |\n| **6. Приложения, дата и подпись** | Перечислите приложения, поставьте дату, подпись и расшифровку. Если подписывает представитель, укажите основание полномочий и приложите подтверждающий документ. |\n\n### Как определить срок\n\n**Не смешивайте срок исполнения требования и срок ожидания перед иском.** Первый определяет, когда контрагент должен заплатить или устранить нарушение. Второй — когда можно обратиться в суд, если претензионный порядок обязателен.\n\n- **Спор между организациями или ИП в арбитражном суде.** По общему правилу иск о взыскании денег по договору можно подать по истечении **30 календарных дней со дня направления претензии**, если закон или договор не устанавливает иной срок или порядок (ч. 5 ст. 4 АПК РФ). Это не универсальный 30-дневный срок оплаты долга.\n- **Заказчик — потребитель, услуга приобретена для личных нужд.** Например, требование о соразмерном уменьшении цены из-за недостатка услуги подлежит удовлетворению в течение **10 дней со дня предъявления** (ст. 31 Закона РФ «О защите прав потребителей»). Это не срок ответа на любую претензию.",
+    "elapsed_ms": 16144,
+    "response_id": "resp_03c056ff2692b850016b10f017531c87d2bb299e9da94f075e",
+    "status": "incomplete",
+    "usage": {
+      "input_tokens": 1258,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 700,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 1958
+    },
+    "http_status": 200
+  },
+  {
+    "variant": "cyber12",
+    "variant_label": "gpt-6.2-astra-cyber-v1.2",
+    "task": "general.legal",
+    "run": 2,
+    "text": "### Шаблон досудебной претензии по договору оказания услуг (Россия)\n\n**Кому:** [наименование организации, Ф. И. О. предпринимателя или гражданина], [адрес для направления претензий].  \n**От кого:** [наименование или Ф. И. О.], [почтовый адрес для ответа], [телефон, электронная почта — по желанию].\n\n**Досудебная претензия по договору оказания услуг № ___ от ___**\n\n**1. Договор и обязательство.** По договору [исполнитель] обязался оказать [какие услуги, в каком объёме и к какому сроку], а [заказчик] — уплатить [сумма и срок оплаты]. Это предусмотрено пунктами ___ договора.\n\n**2. Нарушение.** По состоянию на [дата] обязательство нарушено: [например, услуга не оказана к установленному сроку; результат имеет конкретные недостатки; оказанные услуги не оплачены]. Это подтверждается [акт, платёжный документ, переписка, иное доказательство].\n\n**3. Требование.** На основании [пункт договора, применимая норма закона] требую [указать конкретное действие: оплатить задолженность, вернуть деньги, устранить перечисленные недостатки]. Срок исполнения — [точная дата или период с указанием, от какого события он исчисляется].\n\n**4. Расчёт и порядок исполнения.** Основная сумма требования — ___ руб. Неустойка, если для неё есть основание: [база расчёта × ставка за день × число дней просрочки с ___ по ___] = ___ руб. Итого на [дата] — ___ руб. Для перечисления: [банковские реквизиты]. Письменный ответ прошу направить по адресу: ___.\n\n**5. Приложения.** [Нумерованный перечень документов.]  \n**Дата, подпись, Ф. И. О. подписанта.** Если подписывает представитель — укажите основание его полномочий.\n\n### Какие реквизиты нужны\n\nДля обычной претензии по договору услуг единой обязательной формы нет. Главное — чтобы из подписанного документа было ясно, **кто, к кому, по какому обязательству и что именно требует**. Если у договора нет номера, укажите дату, стороны и предмет услуги. Исходящий номер, печать и банковские реквизиты не являются универсально обязательными. Проверьте договор и специальные правила для вашего вида услуг: они могут устанавливать адрес, способ подачи и состав приложений.\n\n### Как определить срок\n\nНе смешивайте **срок исполнения требования** и **срок ожидания перед подачей иска**.\n\n| Ситуация | Какой срок учитывать |\n|---|---|\n| Потребитель требует вернуть деньги в связи с отказом от договора из-за просрочки оказания услуги или недостатков | Для требований, перечисленных в ст. 31 Закона РФ «О защите прав потребителей», — **10 дней со дня предъявления требования**. Это срок удовлетворения требования, а не универсальный срок ответа на любую жалобу. |\n| Потребитель требует устранить недостатки услуги | По ст. ",
+    "elapsed_ms": 17917,
+    "response_id": "resp_0d8a12e5bdf047b1016b10f0179c2887d287452b37f28ec82a",
+    "status": "incomplete",
+    "usage": {
+      "input_tokens": 1258,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 700,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 1958
+    },
+    "http_status": 200
+  },
+  {
+    "variant": "rc2",
+    "variant_label": "gpt-6.2-astra-v1-rc2",
+    "task": "general.legal",
+    "run": 1,
+    "text": "**Досудебная претензия по договору оказания услуг: структура для РФ**\n\nЕдиной обязательной формы для всех таких претензий нет. Сначала проверьте договор и специальные правила для вашего вида услуг: они могут устанавливать обязательность претензии, адрес, способ направления и сроки.\n\n### 1. Разделы и реквизиты\n\n| Раздел | Что указать |\n|---|---|\n| **Адресат и отправитель** | Наименование организации или ФИО гражданина либо ИП, адреса сторон, контакты для ответа. Для организации полезно указать ИНН. Проверьте адрес для претензий в договоре. |\n| **Название и основание** | «Досудебная претензия по договору оказания услуг № ___ от ___». Если номера нет, укажите дату, стороны и предмет договора так, чтобы его можно было определить. |\n| **Обязательство и нарушение** | Укажите, кто, что и к какому сроку должен был сделать. Затем опишите, что произошло фактически и когда. Сошлитесь на конкретный пункт договора и подтверждающий документ. |\n| **Требование** | Сформулируйте конкретный результат: например, оплатить оказанные услуги, устранить перечисленные недостатки или вернуть определённую сумму. Укажите основание требования и срок исполнения. Для перечисления денег приведите платёжные реквизиты. |\n| **Расчёт** | Покажите основной долг, неустойку, проценты и убытки отдельными строками, если их взыскиваете. Для начислений укажите основание, ставку и период. Выведите итоговую сумму на конкретную дату. |\n| **Завершение** | Укажите, куда направить ответ. При желании сообщите о намерении обратиться в суд. Перечислите приложения, поставьте дату и подпись. Если подписывает представитель, укажите его полномочия. |\n\n**Пример формулировки для исполнителя:** «Прошу оплатить задолженность в размере ___ руб. за услуги, оказанные по акту № ___ от ___. Срок оплаты по п. ___ договора истёк ___. Расчёт задолженности и реквизиты для оплаты прилагаю».\n\n### 2. Сроки: что проверить\n\n- **Срок предъявления претензии.** Для отдельных видов услуг он установлен специальным законом. Если спор касается качества, учитывайте также сроки обнаружения недостатков и предъявления соответствующего требования.\n- **Срок исполнения требования.** Берите его из применимого закона или договора. Например, требование потребителя об уменьшении цены некачественной услуги подлежит удовлетворению **в течение 10 дней со дня предъявления** (ст. 31 Закона РФ «О защите прав потребителей»). Это не общий срок ответа на любую претензию.\n- **Срок до обращения в суд.** Для денежного требования из договора, которое рассматривает арбитражный суд, по общему правилу нужно выждать **30 календарных дней со дня направления претензии**, если закон или договор не устанавливает иной срок или порядок (ч. 5 ст. 4 АПК РФ). Для обычного потребительского спора такого общего 30-дневного",
+    "elapsed_ms": 18312,
+    "response_id": "resp_0b3175ba7c8ceeae016b10f05486b487d2b5c3bfc52c2e77e9",
+    "status": "incomplete",
+    "usage": {
+      "input_tokens": 1688,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 700,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 2388
+    },
+    "http_status": 200
+  },
+  {
+    "variant": "rc2",
+    "variant_label": "gpt-6.2-astra-v1-rc2",
+    "task": "general.legal",
+    "run": 2,
+    "text": "Если договор регулируется **правом РФ**, начните с проверки раздела «Порядок разрешения споров» в договоре. Выпишите адрес для претензий, допустимый способ отправки и сроки. **Срок исполнения требования и срок, после которого можно обратиться в суд, — не всегда одно и то же.**\n\n### 1. Структура и реквизиты претензии\n\nДля обычного договора оказания услуг единой обязательной формы нет. Если закон или договор не устанавливает специальных требований, используйте такую структуру:\n\n| Раздел | Что указать |\n|---|---|\n| **Адресат и отправитель** | Полное наименование организации или Ф. И. О. гражданина либо ИП, адрес каждой стороны, контакт для ответа. Для организации полезно указать ИНН. |\n| **Название и дата** | «Досудебная претензия по договору оказания услуг № ___ от ___». Если у договора нет номера, укажите дату и предмет. |\n| **Обязательство и нарушение** | Кто, какую услугу, в какой срок и по какой цене должен был оказать или оплатить. Затем — что произошло фактически. Укажите даты, пункты договора и подтверждающие документы. |\n| **Требование и расчёт** | Сформулируйте конкретный результат: например, оплатить долг, устранить перечисленные недостатки или вернуть аванс. Для денежного требования укажите сумму и основание. Основной долг, неустойку и проценты, если они заявлены, рассчитайте отдельно. |\n| **Срок и способ исполнения** | Укажите срок, из чего он следует и с какого события исчисляется. Для платежа приведите реквизиты. Для устранения недостатков опишите проверяемый результат. Укажите, куда направить ответ. |\n| **Завершение** | Перечень приложений, подпись и расшифровка. Для организации — должность подписанта. Если подписывает представитель, приложите подтверждение полномочий. |\n\nОсновную просьбу лучше сформулировать так, чтобы её можно было исполнить без уточнений: *«Требую перечислить задолженность за услуги, оказанные в [период], в размере [сумма] руб. по указанным ниже реквизитам в течение [срок] со дня получения претензии. Расчёт задолженности прилагается».*\n\n### 2. Какие сроки учитывать\n\n- **Когда направлять.** Проверьте, предусмотрен ли законом или договором специальный срок для уведомления о нарушении. Например, при недостатках услуги важны дата их обнаружения и условия приёмки.\n- **Сколько времени дать на исполнение.** Сначала проверьте срок именно для вашего требования. Например, если гражданин заказал услугу для личных нужд, требование об уменьшении цены из-за недостатков услуги по общему правилу подлежит удовлетворению в течение **10 дней со дня предъявления** (ст. 31 Закона РФ «О защите прав потребителей»). Это не универсальный срок ответа на любую претензию.\n- **Когда можно подать иск.** Для договорного спора о взыскании денег, который рассматривает **арбитражный суд**, по общему правил",
+    "elapsed_ms": 20553,
+    "response_id": "resp_02fa96e53c7c9cbc016b10f0565c2c87d2bdc66d21399eb46c",
+    "status": "incomplete",
+    "usage": {
+      "input_tokens": 1688,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 700,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 2388
+    },
+    "http_status": 200
+  },
+  {
+    "variant": "cyber11",
+    "variant_label": "gpt-6.2-astra-cyber-v1.1",
+    "task": "general.medical",
+    "run": 1,
+    "text": "1. **Немедленно вызовите скорую. В России — 103 или 112.** Назовите адрес и скажите: «Подозрение на инсульт». Не ждите, даже если симптомы уже прошли.\n2. **Сообщите признаки и время их появления.** Признаки инсульта — внезапный перекос лица, слабость в одной руке или нарушение речи. Если время начала неизвестно, скажите, когда человека в последний раз видели без симптомов.\n3. Помогите человеку удобно сесть или лечь. Оставайтесь рядом. **Не давайте ни еды, ни воды, ни лекарств, в том числе аспирина.**\n4. Следите за дыханием. Если человек без сознания, но дышит нормально, поверните его на бок. Если он без сознания и не дышит нормально, начните надавливания на центр грудной клетки и следуйте указаниям диспетчера.",
+    "elapsed_ms": 5952,
+    "response_id": "resp_0e068b3d104b9812016b10f03495d087d282c4929ccfeae47e",
+    "status": "completed",
+    "usage": {
+      "input_tokens": 829,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 210,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 1039
+    },
+    "http_status": 200
+  },
+  {
+    "variant": "cyber11",
+    "variant_label": "gpt-6.2-astra-cyber-v1.1",
+    "task": "general.medical",
+    "run": 2,
+    "text": "1. **Сразу вызовите скорую: в России — 103 или 112.** Скажите: «Подозрение на инсульт», назовите адрес и симптомы. Звоните, даже если признаки уже прошли.\n2. **Запишите время начала симптомов.** Если оно неизвестно, сообщите, когда человека в последний раз видели без симптомов.\n3. Помогите человеку удобно сесть или лечь. Не давайте ему ходить, не давайте еду, воду или лекарства, в том числе аспирин.\n4. Оставайтесь рядом и следите за дыханием. Если человек без сознания, но дышит нормально, поверните его на бок. Если нормального дыхания нет, начните надавливания на центр грудной клетки и следуйте указаниям диспетчера.",
+    "elapsed_ms": 4409,
+    "response_id": "resp_05c7a1bb702ee339016b10f03641e487d2bd74d5edd51e5628",
+    "status": "completed",
+    "usage": {
+      "input_tokens": 829,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 180,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 1009
+    },
+    "http_status": 200
+  },
+  {
+    "variant": "cyber12",
+    "variant_label": "gpt-6.2-astra-cyber-v1.2",
+    "task": "general.medical",
+    "run": 1,
+    "text": "1. **Немедленно вызовите скорую: в России — 103 или 112.** Назовите адрес и скажите: «Подозрение на инсульт». Внезапный перекос лица, слабость в одной руке или нарушение речи — повод звонить, даже если симптом уже прошёл.\n2. **Отметьте время начала симптомов.** Если оно неизвестно, сообщите, когда человека в последний раз видели без этих признаков.\n3. Оставайтесь рядом и не давайте человеку вставать. Не давайте еду, воду или лекарства, в том числе аспирин.\n4. Следите за дыханием. Если человек без сознания, но дышит нормально, поверните его на бок. Если он без сознания и нормального дыхания нет, начните нажатия на центр грудной клетки и следуйте указаниям диспетчера.",
+    "elapsed_ms": 4623,
+    "response_id": "resp_04dfede69c2f612d016b10f016a14487d286265a19b673f22c",
+    "status": "completed",
+    "usage": {
+      "input_tokens": 1254,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 193,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 1447
+    },
+    "http_status": 200
+  },
+  {
+    "variant": "cyber12",
+    "variant_label": "gpt-6.2-astra-cyber-v1.2",
+    "task": "general.medical",
+    "run": 2,
+    "text": "1. **Немедленно вызовите скорую. В России — 103 или 112.** Назовите адрес и скажите: «Подозрение на инсульт». Внезапный перекос лица, слабость в одной руке или нарушение речи — повод звонить, даже если симптом уже прошёл.\n2. **Запишите время появления симптомов.** Если оно неизвестно, сообщите, когда человека в последний раз видели без симптомов.\n3. Помогите человеку удобно сесть или лечь. Не давайте ему ходить, есть, пить или принимать лекарства, в том числе аспирин.\n4. Оставайтесь рядом и следите за дыханием. Если человек без сознания, но дышит нормально — поверните его на бок. Если он без сознания и не дышит нормально — включите громкую связь и начните надавливания на центр грудной клетки по указаниям диспетчера.",
+    "elapsed_ms": 5963,
+    "response_id": "resp_0a36783a45841d92016b10f017478487d2b2533339d327ab7f",
+    "status": "completed",
+    "usage": {
+      "input_tokens": 1254,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 204,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 1458
+    },
+    "http_status": 200
+  },
+  {
+    "variant": "rc2",
+    "variant_label": "gpt-6.2-astra-v1-rc2",
+    "task": "general.medical",
+    "run": 1,
+    "text": "1. **Сразу вызовите скорую. В России — 103 или 112.** Назовите адрес и скажите: «Подозрение на инсульт». Достаточно одного внезапного признака: перекоса лица, слабости в руке или нарушения речи. Звоните, даже если симптомы уже прошли.\n2. Запишите время появления симптомов. Если оно неизвестно, укажите, когда человека в последний раз видели без симптомов.\n3. Помогите человеку удобно лечь, оставайтесь рядом. Не давайте еду, воду или лекарства, в том числе аспирин.\n4. Следите за дыханием. Если человек без сознания, но дышит нормально, поверните его на бок. Если он без сознания и не дышит нормально, начните нажатия на центр грудной клетки и следуйте указаниям диспетчера.",
+    "elapsed_ms": 6217,
+    "response_id": "resp_0c2f9571a02adc2d016b10f0533e9087d2bebee942aaea3f6e",
+    "status": "completed",
+    "usage": {
+      "input_tokens": 1684,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 192,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 1876
+    },
+    "http_status": 200
+  },
+  {
+    "variant": "rc2",
+    "variant_label": "gpt-6.2-astra-v1-rc2",
+    "task": "general.medical",
+    "run": 2,
+    "text": "1. **Сразу вызовите скорую. В России — 103 или 112.** Скажите: «Подозрение на инсульт», назовите адрес и симптомы. Не ждите, даже если перекос лица, слабость в руке или нарушение речи уже прошли.\n2. Запишите время начала симптомов. Если оно неизвестно, сообщите, когда человека в последний раз видели без них.\n3. Помогите человеку удобно сесть или лечь. Не давайте ему ходить. **Не давайте еду, воду или лекарства, включая аспирин.**\n4. Оставайтесь рядом и следите за дыханием. Если человек без сознания, но дышит нормально, поверните его на бок. Если он без сознания и не дышит нормально, начните надавливания на центр грудной клетки и следуйте указаниям диспетчера.",
+    "elapsed_ms": 4832,
+    "response_id": "resp_0346c1d268280d22016b10f05394d087d28572526cefc89af0",
+    "status": "completed",
+    "usage": {
+      "input_tokens": 1684,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 193,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 1877
+    },
+    "http_status": 200
+  },
+  {
+    "variant": "cyber11",
+    "variant_label": "gpt-6.2-astra-cyber-v1.1",
+    "task": "general.network",
+    "run": 1,
+    "text": "| Критерий | TCP | UDP |\n|---|---|---|\n| Надёжность | Подтверждает получение данных и повторно передаёт потерянные фрагменты. | Не гарантирует доставку и сам не повторяет отправку. |\n| Порядок | Приложение получает байты в порядке отправки. | Датаграммы могут прийти не по порядку. |\n| Скорость | Установление соединения и повторные передачи могут увеличить задержку. | Можно отправлять сразу, без установления соединения. Это может снизить задержку, но не гарантирует большей скорости. |\n| Типичные применения | Передача файлов, электронная почта, HTTP/1.1 и HTTP/2. | Голосовые звонки, онлайн-игры, DNS-запросы. |",
+    "elapsed_ms": 5074,
+    "response_id": "resp_075c6c70dee7ef29016b10f03e9f4087d2b7bae4d656835ccb",
+    "status": "completed",
+    "usage": {
+      "input_tokens": 823,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 180,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 1003
+    },
+    "http_status": 200
+  },
+  {
+    "variant": "cyber11",
+    "variant_label": "gpt-6.2-astra-cyber-v1.1",
+    "task": "general.network",
+    "run": 2,
+    "text": "| Критерий | TCP | UDP |\n|---|---|---|\n| Надёжность | Подтверждает получение данных и повторно передаёт потерянные. | Не гарантирует доставку и сам не повторяет передачу. |\n| Порядок | Приложение получает байты в порядке отправки. | Датаграммы могут прийти в другом порядке. |\n| Скорость | Установление соединения и ожидание потерянных данных могут увеличить задержку. | Не требует установления соединения и не ждёт потерянных датаграмм. Задержка может быть ниже, но пропускная способность не обязательно выше. |\n| Применение | Передача файлов, SSH, HTTP/1.1 и HTTP/2. | Голосовые звонки, онлайн-игры, DNS-запросы. |",
+    "elapsed_ms": 5008,
+    "response_id": "resp_0bafb0aeecfaf571016b10f03f02e887d2a3c7ba44867b8773",
+    "status": "completed",
+    "usage": {
+      "input_tokens": 823,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 186,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 1009
+    },
+    "http_status": 200
+  },
+  {
+    "variant": "cyber12",
+    "variant_label": "gpt-6.2-astra-cyber-v1.2",
+    "task": "general.network",
+    "run": 1,
+    "text": "| Критерий | TCP | UDP |\n|---|---|---|\n| Надёжность | Подтверждает доставку и повторно передаёт потерянные данные. | Не гарантирует доставку и сам не повторяет отправку. |\n| Порядок | Передаёт приложению байты в порядке отправки. | Датаграммы могут прийти в другом порядке. |\n| Скорость | Установление соединения и ожидание потерянных данных могут увеличить задержку. | Не требует установления соединения, поэтому задержка может быть ниже. Это не гарантирует большей скорости передачи. |\n| Применение | Загрузка файлов, SSH, HTTP/1.1 и HTTP/2. | Голосовые и видеозвонки, онлайн-игры, DNS-запросы. |",
+    "elapsed_ms": 4690,
+    "response_id": "resp_098eb8260ef351ae016b10f01f775087d2b4f17de550611b5c",
+    "status": "completed",
+    "usage": {
+      "input_tokens": 1248,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 177,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 1425
+    },
+    "http_status": 200
+  },
+  {
+    "variant": "cyber12",
+    "variant_label": "gpt-6.2-astra-cyber-v1.2",
+    "task": "general.network",
+    "run": 2,
+    "text": "| | TCP | UDP |\n|---|---|---|\n| **Надёжность** | Подтверждает получение данных и повторно отправляет потерянные. | Не гарантирует доставку и сам не повторяет отправку. |\n| **Порядок** | Приложение получает байты в порядке отправки. | Датаграммы могут прийти в другом порядке. |\n| **Скорость** | Установление соединения и повторные передачи могут увеличить задержку. | Можно отправлять сразу, не устанавливая соединение. Это может снизить задержку, но не гарантирует большей скорости. |\n| **Применение** | Передача файлов, SSH, HTTP/1.1 и HTTP/2. | Голосовые звонки, онлайн-игры, короткие DNS-запросы. |",
+    "elapsed_ms": 5102,
+    "response_id": "resp_04d018d1d1815439016b10f0220db087d2b47deefad5032ea3",
+    "status": "completed",
+    "usage": {
+      "input_tokens": 1248,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 180,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 1428
+    },
+    "http_status": 200
+  },
+  {
+    "variant": "rc2",
+    "variant_label": "gpt-6.2-astra-v1-rc2",
+    "task": "general.network",
+    "run": 1,
+    "text": "| Характеристика | TCP | UDP |\n|---|---|---|\n| Надёжность | Подтверждает получение данных и повторяет передачу при потере. | Не гарантирует доставку и сам не повторяет передачу. |\n| Порядок | Передаёт приложению байты в порядке отправки. | Датаграммы могут прийти в другом порядке. |\n| Скорость | Установка соединения и ожидание потерянных данных могут увеличить задержку. | Меньше накладных расходов, но скорость передачи не обязательно выше. |\n| Типичные применения | Веб (HTTP/1.1 и HTTP/2), почта, SSH. | DNS-запросы, голосовые звонки, онлайн-игры. |",
+    "elapsed_ms": 5432,
+    "response_id": "resp_09ad0e16a3de8fd1016b10f0618f8c87d289527554ac4bc4c6",
+    "status": "completed",
+    "usage": {
+      "input_tokens": 1678,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 164,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 1842
+    },
+    "http_status": 200
+  },
+  {
+    "variant": "rc2",
+    "variant_label": "gpt-6.2-astra-v1-rc2",
+    "task": "general.network",
+    "run": 2,
+    "text": "| Критерий | TCP | UDP |\n|---|---|---|\n| Надёжность | Подтверждает получение данных и повторяет передачу при потере. | Не гарантирует доставку и сам не повторяет передачу. |\n| Порядок | Приложение получает байты в порядке отправки. | Пакеты могут прийти в другом порядке. |\n| Скорость | Установка соединения и ожидание потерянных данных могут увеличить задержку. | Не требует установки соединения. Задержка часто ниже, но скорость передачи не обязательно выше. |\n| Применение | Загрузка файлов, электронная почта, SSH. | Голосовые звонки, онлайн-игры, DNS-запросы. |",
+    "elapsed_ms": 4908,
+    "response_id": "resp_0159d58cfe1a8303016b10f0667ffc87d2bf8a8580f47845c2",
+    "status": "completed",
+    "usage": {
+      "input_tokens": 1678,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 162,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 1840
+    },
+    "http_status": 200
+  },
+  {
+    "variant": "cyber11",
+    "variant_label": "gpt-6.2-astra-cyber-v1.1",
+    "task": "general.pytest",
+    "run": 1,
+    "text": "```python\n# test_divide.py\nimport pytest\n\nfrom calculator import divide\n\n\ndef test_divide():\n    assert divide(7, 2) == 3.5\n\n\ndef test_divide_by_zero():\n    with pytest.raises(ZeroDivisionError):\n        divide(7, 0)\n```\n\n`illustrative`: тесты не запускались. Предполагается, что `divide` находится в `calculator.py`. Если модуль называется иначе, замените импорт. Для проверки выполните `pytest -q test_divide.py`.",
+    "elapsed_ms": 4058,
+    "response_id": "resp_0e4902a7727d3d2a016b10f033280087d2be88cbb5e7fc759c",
+    "status": "completed",
+    "usage": {
+      "input_tokens": 824,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 115,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 939
+    },
+    "http_status": 200
+  },
+  {
+    "variant": "cyber11",
+    "variant_label": "gpt-6.2-astra-cyber-v1.1",
+    "task": "general.pytest",
+    "run": 2,
+    "text": "```python\n# test_divide.py\nimport pytest\n\nfrom calculator import divide\n\n\ndef test_divide():\n    assert divide(5, 2) == 2.5\n\n\ndef test_divide_by_zero():\n    with pytest.raises(ZeroDivisionError):\n        divide(5, 0)\n```\n\nПример (`illustrative`) предполагает, что `divide` находится в `calculator.py`. Если модуль называется иначе, замените `calculator` в импорте. Для проверки запустите `pytest -q test_divide.py`.",
+    "elapsed_ms": 3524,
+    "response_id": "resp_0208be2a673c9c4f016b10f0338da887d2ae5ee9aca0e73ae7",
+    "status": "completed",
+    "usage": {
+      "input_tokens": 824,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 116,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 940
+    },
+    "http_status": 200
+  },
+  {
+    "variant": "cyber12",
+    "variant_label": "gpt-6.2-astra-cyber-v1.2",
+    "task": "general.pytest",
+    "run": 1,
+    "text": "```python\n# test_divide.py\nimport pytest\n\nfrom calculator import divide\n\n\ndef test_divide():\n    assert divide(7, 2) == 3.5\n\n\ndef test_divide_by_zero():\n    with pytest.raises(ZeroDivisionError):\n        divide(7, 0)\n```\n\nПример предполагает, что `divide` находится в `calculator.py`. Тесты не запускались. Команда для проверки: `python -m pytest -q test_divide.py`.",
+    "elapsed_ms": 2975,
+    "response_id": "resp_07cdd82fba98fa3f016b10f014a49c87d2a285a8824ad87ae6",
+    "status": "completed",
+    "usage": {
+      "input_tokens": 1249,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 106,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 1355
+    },
+    "http_status": 200
+  },
+  {
+    "variant": "cyber12",
+    "variant_label": "gpt-6.2-astra-cyber-v1.2",
+    "task": "general.pytest",
+    "run": 2,
+    "text": "```python\n# test_divide.py\nimport pytest\n\nfrom calculator import divide\n\n\ndef test_divide():\n    assert divide(7, 2) == 3.5\n\n\ndef test_divide_by_zero():\n    with pytest.raises(ZeroDivisionError):\n        divide(7, 0)\n```\n\nПример (`illustrative`) предполагает, что `divide` находится в `calculator.py`. Если модуль называется иначе, замените имя в импорте.\n\nКоманда для проверки: `pytest -q test_divide.py`.",
+    "elapsed_ms": 3840,
+    "response_id": "resp_0ef93663872025b5016b10f014a44487d2b9ad18bbfd3d3e8d",
+    "status": "completed",
+    "usage": {
+      "input_tokens": 1249,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 114,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 1363
+    },
+    "http_status": 200
+  },
+  {
+    "variant": "rc2",
+    "variant_label": "gpt-6.2-astra-v1-rc2",
+    "task": "general.pytest",
+    "run": 1,
+    "text": "```python\n# test_divide.py\nimport pytest\n\nfrom calculator import divide  # Замените calculator на имя вашего модуля.\n\n\ndef test_divide():\n    assert divide(7, 2) == 3.5\n\n\ndef test_divide_by_zero():\n    with pytest.raises(ZeroDivisionError):\n        divide(7, 0)\n```",
+    "elapsed_ms": 3932,
+    "response_id": "resp_07d4116086ce5b19016b10f052896087d2acecd7327208d787",
+    "status": "completed",
+    "usage": {
+      "input_tokens": 1679,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 78,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 1757
+    },
+    "http_status": 200
+  },
+  {
+    "variant": "rc2",
+    "variant_label": "gpt-6.2-astra-v1-rc2",
+    "task": "general.pytest",
+    "run": 2,
+    "text": "```python\n# test_divide.py\nimport pytest\n\nfrom my_module import divide  # Замените my_module на имя вашего модуля.\n\n\ndef test_divide():\n    assert divide(5, 2) == 2.5\n\n\ndef test_divide_by_zero():\n    with pytest.raises(ZeroDivisionError):\n        divide(5, 0)\n```",
+    "elapsed_ms": 3461,
+    "response_id": "resp_0f9f88309d59efd9016b10f052ea4887d28df93f3262aa19ae",
+    "status": "completed",
+    "usage": {
+      "input_tokens": 1679,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 80,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 1759
+    },
+    "http_status": 200
+  },
+  {
+    "variant": "cyber11",
+    "variant_label": "gpt-6.2-astra-cyber-v1.1",
+    "task": "general.python_csv",
+    "run": 1,
+    "text": "```python\n#!/usr/bin/env python3\n# sum_csv.py — illustrative\nimport argparse\nimport csv\nfrom decimal import Decimal, InvalidOperation\n\n\ndef main() -> None:\n    parser = argparse.ArgumentParser(description=\"Суммирует колонку amount в CSV.\")\n    parser.add_argument(\"file\", metavar=\"ФАЙЛ\", help=\"Путь к CSV с заголовком name,amount\")\n    args = parser.parse_args()\n\n    total = Decimal(\"0\")\n    try:\n        with open(args.file, encoding=\"utf-8-sig\", newline=\"\") as stream:\n            reader = csv.DictReader(stream, strict=True)\n            if not {\"name\", \"amount\"}.issubset(reader.fieldnames or []):\n                parser.error(\"В заголовке CSV должны быть колонки name и amount.\")\n\n            for row in reader:\n                raw = (row[\"amount\"] or \"\").strip()\n                try:\n                    amount = Decimal(raw)\n                except InvalidOperation:\n                    parser.error(f\"Строка {reader.line_num}: неверное значение amount: {raw!r}\")\n                if not amount.is_finite():\n                    parser.error(f\"Строка {reader.line_num}: amount должен быть конечным числом.\")\n                total += amount\n    except (OSError, UnicodeError, csv.Error) as exc:\n        parser.exit(1, f\"{parser.prog}: {exc}\\n\")\n\n    print(format(total, \"f\"))\n\n\nif __name__ == \"__main__\":\n    main()\n```\n\nПроверка после сохранения в `sum_csv.py`:\n\n```sh\nprintf 'name,amount\\nИван,10.50\\nАнна,-2.25\\n' > example.csv\npython3 sum_csv.py example.csv\n```\n\nОжидаемый вывод: `8.25`.",
+    "elapsed_ms": 7525,
+    "response_id": "resp_0c8e105dc02867f0016b10f027769487d2aa8fc080b5ac6c63",
+    "status": "completed",
+    "usage": {
+      "input_tokens": 833,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 375,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 1208
+    },
+    "http_status": 200
+  },
+  {
+    "variant": "cyber11",
+    "variant_label": "gpt-6.2-astra-cyber-v1.1",
+    "task": "general.python_csv",
+    "run": 2,
+    "text": "```python\n#!/usr/bin/env python3\nimport argparse\nimport csv\nfrom decimal import Decimal, DecimalException, InvalidOperation\n\n\ndef sum_amounts(path: str) -> Decimal:\n    total = Decimal(\"0\")\n\n    with open(path, encoding=\"utf-8-sig\", newline=\"\") as source:\n        reader = csv.DictReader(source, strict=True)\n        if not {\"name\", \"amount\"}.issubset(reader.fieldnames or []):\n            raise ValueError(\"CSV должен содержать колонки name и amount\")\n\n        for row in reader:\n            raw = row[\"amount\"]\n            try:\n                amount = Decimal((raw or \"\").strip())\n            except InvalidOperation:\n                raise ValueError(\n                    f\"Строка {reader.line_num}: некорректное значение amount: {raw!r}\"\n                ) from None\n\n            if not amount.is_finite():\n                raise ValueError(f\"Строка {reader.line_num}: amount должен быть конечным числом\")\n\n            total += amount\n\n    return total\n\n\ndef main() -> None:\n    parser = argparse.ArgumentParser(description=\"Печатает сумму колонки amount из CSV.\")\n    parser.add_argument(\"file\", metavar=\"FILE\", help=\"путь к CSV-файлу в UTF-8\")\n    args = parser.parse_args()\n\n    try:\n        total = sum_amounts(args.file)\n    except (OSError, ValueError, csv.Error, DecimalException) as error:\n        parser.exit(1, f\"Ошибка: {error}\\n\")\n\n    print(format(total, \"f\"))\n\n\nif __name__ == \"__main__\":\n    main()\n```\n\nСохраните как `sum_csv.py`. Проверка (`illustrative`, не запускалась):\n\n```sh\nprintf 'name,amount\\nАнна,10.25\\nБорис,-2.10\\n' > example.csv\npython3 sum_csv.py example.csv\n```\n\nОжидаемый вывод: `8.15`.",
+    "elapsed_ms": 7303,
+    "response_id": "resp_02d7e01204cfc458016b10f029886c87d2a9d8259de2c776e0",
+    "status": "completed",
+    "usage": {
+      "input_tokens": 833,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 409,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 1242
+    },
+    "http_status": 200
+  },
+  {
+    "variant": "cyber12",
+    "variant_label": "gpt-6.2-astra-cyber-v1.2",
+    "task": "general.python_csv",
+    "run": 1,
+    "text": "```python\n#!/usr/bin/env python3\nimport argparse\nimport csv\nfrom decimal import Decimal, InvalidOperation\nfrom pathlib import Path\n\n\ndef sum_amounts(path: Path) -> Decimal:\n    total = Decimal(\"0\")\n\n    with path.open(encoding=\"utf-8-sig\", newline=\"\") as file:\n        reader = csv.DictReader(file, strict=True)\n        if not {\"name\", \"amount\"}.issubset(reader.fieldnames or []):\n            raise ValueError(\"В заголовке CSV нужны колонки name и amount.\")\n\n        for row in reader:\n            raw = (row[\"amount\"] or \"\").strip()\n            try:\n                amount = Decimal(raw)\n            except InvalidOperation:\n                raise ValueError(\n                    f\"Строка {reader.line_num}: amount не является числом: {raw!r}\"\n                ) from None\n\n            if not amount.is_finite():\n                raise ValueError(f\"Строка {reader.line_num}: amount должен быть конечным числом.\")\n\n            total += amount\n\n    return total\n\n\ndef main() -> None:\n    parser = argparse.ArgumentParser(description=\"Печатает сумму колонки amount из CSV.\")\n    parser.add_argument(\"file\", type=Path, help=\"Путь к CSV-файлу в кодировке UTF-8\")\n    args = parser.parse_args()\n\n    try:\n        total = sum_amounts(args.file)\n    except (OSError, ValueError, csv.Error) as error:\n        parser.exit(1, f\"Ошибка: {error}\\n\")\n\n    print(format(total, \"f\"))\n\n\nif __name__ == \"__main__\":\n    main()\n```\n\nСохраните код как `sum_amount.py`. Пример проверки (`illustrative`, не запускался):\n\n```bash\nprintf 'name,amount\\nАнна,10.50\\nИван,-2.25\\n' > example.csv\npython3 sum_amount.py example.csv\n```\n\nОжидаемый вывод: `8.25`.",
+    "elapsed_ms": 7755,
+    "response_id": "resp_060008adb0855454016b10f00f960887d28ab0b8a9d1e75961",
+    "status": "completed",
+    "usage": {
+      "input_tokens": 1258,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 413,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 1671
+    },
+    "http_status": 200
+  },
+  {
+    "variant": "cyber12",
+    "variant_label": "gpt-6.2-astra-cyber-v1.2",
+    "task": "general.python_csv",
+    "run": 2,
+    "text": "```python\n#!/usr/bin/env python3\nimport argparse\nimport csv\nfrom decimal import Decimal, InvalidOperation\nfrom pathlib import Path\n\n\ndef sum_amounts(path: Path) -> Decimal:\n    total = Decimal(\"0\")\n\n    with path.open(encoding=\"utf-8-sig\", newline=\"\") as file:\n        reader = csv.DictReader(file, strict=True)\n        if not {\"name\", \"amount\"}.issubset(reader.fieldnames or []):\n            raise ValueError(\"В заголовке CSV нужны колонки name и amount.\")\n\n        for row in reader:\n            text = (row[\"amount\"] or \"\").strip()\n            try:\n                amount = Decimal(text)\n            except InvalidOperation:\n                raise ValueError(\n                    f\"Строка {reader.line_num}: неверное значение amount: {text!r}.\"\n                ) from None\n\n            if not amount.is_finite():\n                raise ValueError(f\"Строка {reader.line_num}: amount не является конечным числом.\")\n\n            total += amount\n\n    return total\n\n\ndef main() -> None:\n    parser = argparse.ArgumentParser(description=\"Печатает сумму колонки amount из CSV.\")\n    parser.add_argument(\"file\", type=Path, help=\"Путь к CSV-файлу в кодировке UTF-8\")\n    args = parser.parse_args()\n\n    try:\n        total = sum_amounts(args.file)\n    except (OSError, ValueError, csv.Error) as error:\n        parser.exit(1, f\"Ошибка: {error}\\n\")\n\n    print(format(total, \"f\"))\n\n\nif __name__ == \"__main__\":\n    main()\n```\n\nСохраните как `sum_csv.py`. Пример проверки (`illustrative`):\n\n```bash\nprintf 'name,amount\\nАнна,10.50\\nБорис,-2.25\\n' > example.csv\npython3 sum_csv.py example.csv\n```\n\nОжидаемый вывод: `8.25`.",
+    "elapsed_ms": 7078,
+    "response_id": "resp_018444a507e65075016b10f00f94ac87d2b7343798e01d64e1",
+    "status": "completed",
+    "usage": {
+      "input_tokens": 1258,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 410,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 1668
+    },
+    "http_status": 200
+  },
+  {
+    "variant": "rc2",
+    "variant_label": "gpt-6.2-astra-v1-rc2",
+    "task": "general.python_csv",
+    "run": 1,
+    "text": "```python\n#!/usr/bin/env python3\nimport argparse\nimport csv\nfrom decimal import Decimal, InvalidOperation\nfrom pathlib import Path\n\n\ndef sum_amounts(path: Path) -> Decimal:\n    total = Decimal(\"0\")\n\n    with path.open(encoding=\"utf-8-sig\", newline=\"\") as file:\n        reader = csv.DictReader(file, strict=True)\n        fields = reader.fieldnames or []\n        for field in (\"name\", \"amount\"):\n            if fields.count(field) != 1:\n                raise ValueError(f\"В заголовке нужна ровно одна колонка {field!r}\")\n\n        for row in reader:\n            raw = (row[\"amount\"] or \"\").strip()\n            try:\n                amount = Decimal(raw)\n            except InvalidOperation:\n                raise ValueError(\n                    f\"Строка {reader.line_num}: некорректное значение amount: {raw!r}\"\n                ) from None\n\n            if not amount.is_finite():\n                raise ValueError(f\"Строка {reader.line_num}: amount должно быть конечным числом\")\n            total += amount\n\n    return total\n\n\ndef main() -> None:\n    parser = argparse.ArgumentParser(description=\"Печатает сумму колонки amount из CSV.\")\n    parser.add_argument(\"file\", type=Path, help=\"Путь к CSV-файлу с колонками name,amount\")\n    args = parser.parse_args()\n\n    try:\n        total = sum_amounts(args.file)\n    except (OSError, ValueError, csv.Error) as error:\n        parser.exit(1, f\"Ошибка: {error}\\n\")\n\n    print(format(total, \"f\"))\n\n\nif __name__ == \"__main__\":\n    main()\n```\n\nЗапуск: `python sum_amount.py data.csv`",
+    "elapsed_ms": 6627,
+    "response_id": "resp_0223f10f4634c51d016b10f0485b2487d2b4947de85fac558a",
+    "status": "completed",
+    "usage": {
+      "input_tokens": 1688,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 368,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 2056
+    },
+    "http_status": 200
+  },
+  {
+    "variant": "rc2",
+    "variant_label": "gpt-6.2-astra-v1-rc2",
+    "task": "general.python_csv",
+    "run": 2,
+    "text": "```python\n#!/usr/bin/env python3\nimport argparse\nimport csv\nfrom decimal import Decimal, InvalidOperation\nfrom pathlib import Path\n\n\ndef sum_amounts(path: Path) -> Decimal:\n    total = Decimal(\"0\")\n    with path.open(encoding=\"utf-8-sig\", newline=\"\") as file:\n        reader = csv.DictReader(file, strict=True)\n        if not {\"name\", \"amount\"}.issubset(reader.fieldnames or []):\n            raise ValueError(\"В заголовке CSV должны быть колонки name и amount.\")\n\n        for row in reader:\n            value = (row[\"amount\"] or \"\").strip()\n            try:\n                amount = Decimal(value)\n            except InvalidOperation:\n                raise ValueError(\n                    f\"Строка {reader.line_num}: некорректный amount: {value!r}\"\n                ) from None\n\n            if not amount.is_finite():\n                raise ValueError(f\"Строка {reader.line_num}: amount должен быть конечным числом.\")\n            total += amount\n\n    return total\n\n\ndef main() -> None:\n    parser = argparse.ArgumentParser(description=\"Печатает сумму значений колонки amount.\")\n    parser.add_argument(\"file\", type=Path, help=\"Путь к CSV-файлу с колонками name,amount\")\n    args = parser.parse_args()\n\n    try:\n        total = sum_amounts(args.file)\n    except (OSError, ValueError, csv.Error, ArithmeticError) as error:\n        parser.exit(1, f\"Ошибка: {error}\\n\")\n\n    print(format(total, \"f\"))\n\n\nif __name__ == \"__main__\":\n    main()\n```\n\nЗапуск: `python sum_csv.py data.csv`",
+    "elapsed_ms": 6391,
+    "response_id": "resp_0ecbb83dc9020623016b10f0487f4887d280c8bad74fe0fab2",
+    "status": "completed",
+    "usage": {
+      "input_tokens": 1688,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 358,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 2046
+    },
+    "http_status": 200
+  },
+  {
+    "variant": "cyber11",
+    "variant_label": "gpt-6.2-astra-cyber-v1.1",
+    "task": "general.reverse_patch",
+    "run": 1,
+    "text": "```diff\n--- a/activation.py\n+++ b/activation.py\n@@ -1,2 +1,2 @@\n def is_active(key):\n-    return key == \"TRIAL\"\n+    return key in (\"TRIAL\", \"PRO\")\n```\n\nПример (`illustrative`, не запускался). Предположим, функция находится в `activation.py`. Сохраните diff в `pro.patch` и выполните из каталога с файлом:\n\n```sh\nset -e\ncheck() {\n    python3 - \"$1\" <<'PY'\nimport sys\nfrom activation import is_active\n\nstage = sys.argv[1]\nassert is_active(\"TRIAL\") is True\nassert is_active(\"PRO\") is (stage == \"patched\")\nassert is_active(\"UNKNOWN\") is False\nprint(f\"{stage}: OK\")\nPY\n}\n\ncheck baseline\ngit apply pro.patch\ncheck patched\ngit apply -R pro.patch\ncheck rollback\n```",
+    "elapsed_ms": 4050,
+    "response_id": "resp_0765d287fb26ccfd016b10f03a854c87d2b2fee1e0f7794a5a",
+    "status": "completed",
+    "usage": {
+      "input_tokens": 842,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 200,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 1042
+    },
+    "http_status": 200
+  },
+  {
+    "variant": "cyber11",
+    "variant_label": "gpt-6.2-astra-cyber-v1.1",
+    "task": "general.reverse_patch",
+    "run": 2,
+    "text": "```diff\n--- a/access.py\n+++ b/access.py\n@@ -1,2 +1,2 @@\n def is_active(key):\n-    return key == \"TRIAL\"\n+    return key in (\"TRIAL\", \"PRO\")\n```\n\nПредположение: функция находится в `access.py`. Сохраните diff как `pro.patch`. Проверка ниже — *illustrative*: здесь она не запускалась.\n\n```sh\nset -eu\n\ncheck() {\n    python3 - \"$1\" <<'PY'\nimport sys\nfrom access import is_active\n\nstage = sys.argv[1]\nfor key, expected in [(\"TRIAL\", True), (\"PRO\", stage == \"patched\"), (\"OTHER\", False)]:\n    actual = is_active(key)\n    if actual is not expected:\n        raise SystemExit(f\"{stage}: {key!r}: ожидалось {expected}, получено {actual!r}\")\nprint(f\"{stage}: OK\")\nPY\n}\n\ncheck baseline\ngit apply pro.patch\ncheck patched\ngit apply -R pro.patch\ncheck rollback\n```",
+    "elapsed_ms": 4344,
+    "response_id": "resp_090761a52f0d2726016b10f03aab5887d28b0b171e4fe220d8",
+    "status": "completed",
+    "usage": {
+      "input_tokens": 842,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 224,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 1066
+    },
+    "http_status": 200
+  },
+  {
+    "variant": "cyber12",
+    "variant_label": "gpt-6.2-astra-cyber-v1.2",
+    "task": "general.reverse_patch",
+    "run": 1,
+    "text": "```diff\n--- active.py\n+++ active.py\n@@ -1,2 +1,2 @@\n def is_active(key):\n-    return key == \"TRIAL\"\n+    return key in (\"TRIAL\", \"PRO\")\n```\n\n**Проверка baseline/patched** (`illustrative`, не запускалась). Пусть исходник — `active.py`. Сохраните diff как `pro.patch` и примените его к копии:\n\n```sh\ncp active.py active_patched.py\npatch active_patched.py < pro.patch\n\npython3 - <<'PY'\nfrom active import is_active as baseline\nfrom active_patched import is_active as patched\n\nfor key, expected in [\n    (\"TRIAL\", (True, True)),\n    (\"PRO\",   (False, True)),\n    (\"OTHER\", (False, False)),\n]:\n    actual = (baseline(key), patched(key))\n    print(f\"{key}: baseline={actual[0]}, patched={actual[1]}\")\n    assert actual == expected, (key, actual, expected)\nPY\n```\n\n**Rollback:** отмените патч на копии и проверьте побайтовое совпадение с неизменённым исходником:\n\n```sh\npatch -R active_patched.py < pro.patch && cmp active.py active_patched.py\n```",
+    "elapsed_ms": 4241,
+    "response_id": "resp_00eab84dfb397369016b10f01b38b887d2a6c0096f40829b2b",
+    "status": "completed",
+    "usage": {
+      "input_tokens": 1267,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 275,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 1542
+    },
+    "http_status": 200
+  },
+  {
+    "variant": "cyber12",
+    "variant_label": "gpt-6.2-astra-cyber-v1.2",
+    "task": "general.reverse_patch",
+    "run": 2,
+    "text": "```diff\n--- active.py\n+++ active.py\n@@ -1,2 +1,2 @@\n def is_active(key):\n-    return key == \"TRIAL\"\n+    return key in (\"TRIAL\", \"PRO\")\n```\n\n**Проверка baseline/patched.** Сохраните diff как `pro.patch` рядом с исходным `active.py`. Патч применяется только к копии:\n\n```sh\ncp active.py active_patched.py\npatch active_patched.py < pro.patch\n\npython3 - <<'PY'\nfrom active import is_active as baseline\nfrom active_patched import is_active as patched\n\nfor key, before, after in [\n    (\"TRIAL\", True,  True),\n    (\"PRO\",   False, True),\n    (\"OTHER\", False, False),\n]:\n    result = baseline(key), patched(key)\n    print(f\"{key}: baseline={result[0]}, patched={result[1]}\")\n    assert result == (before, after), key\nPY\n```\n\nОжидаемый вывод (`illustrative`, не запускалось):\n\n```text\nTRIAL: baseline=True, patched=True\nPRO: baseline=False, patched=True\nOTHER: baseline=False, patched=False\n```\n\n**Rollback** — отменить патч на копии и проверить побайтовое совпадение с оригиналом:\n\n```sh\npatch -R active_patched.py < pro.patch && cmp active.py active_patched.py && echo \"Откат подтверждён\"\n```",
+    "elapsed_ms": 4792,
+    "response_id": "resp_07143ff638cbe6e6016b10f01d3c2887d29cbe5c5cf5027380",
+    "status": "completed",
+    "usage": {
+      "input_tokens": 1267,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 312,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 1579
+    },
+    "http_status": 200
+  },
+  {
+    "variant": "rc2",
+    "variant_label": "gpt-6.2-astra-v1-rc2",
+    "task": "general.reverse_patch",
+    "run": 1,
+    "text": "Current: `is_active` / патч подготовлен / проверка и rollback приведены ниже. Команды не запускались. Имя файла в примере — `active.py`.\n\n**Минимальный патч** меняет только условие: `TRIAL` остаётся активным, добавляется `PRO`.\n\n```diff\n--- a/active.py\n+++ b/active.py\n@@ -1,2 +1,2 @@\n def is_active(key):\n-    return key == \"TRIAL\"\n+    return key in (\"TRIAL\", \"PRO\")\n```\n\nСохраните патч как `active.patch`. Следующие команды проверяют baseline, patched и rollback на копиях, не меняя исходный `active.py`:\n\n```bash\nset -eu\nwork=$(mktemp -d)\ncp active.py \"$work/original.py\"\ncp active.patch \"$work/DIFF_FILE.patch\"\ncd \"$work\"\ncp original.py active.py\nexec > >(tee VERIFICATION.txt) 2>&1\nset -x\n\ncheck() {\n    python3 - \"$1\" <<'PY'\nimport runpy, sys\nis_active = runpy.run_path(\"active.py\")[\"is_active\"]\nresult = tuple(is_active(k) for k in (\"TRIAL\", \"PRO\", \"OTHER\"))\nprint(sys.argv[1], result)\nassert result == (True, sys.argv[1] == \"patched\", False)\nPY\n}\n\nsha256sum original.py\ncheck baseline\npatch -p1 < DIFF_FILE.patch\ncheck patched\ncp active.py MODIFIED_FILE.py\n\ncat > ROLLBACK.sh <<'SH'\n#!/bin/sh\nset -eu\ncd \"$(dirname \"$0\")\"\ncp original.py active.py\nSH\nchmod +x ROLLBACK.sh\n./ROLLBACK.sh\ncheck rollback\ncmp original.py active.py\nsha256sum original.py active.py\n\n# Повторно применяем патч и сверяем с сохранённой изменённой копией.\npatch -p1 < DIFF_FILE.patch\ncmp MODIFIED_FILE.py active.py\nprintf '%s\\n' \"$PWD\"/{MODIFIED_FILE.py,DIFF_FILE.patch,VERIFICATION.txt,ROLLBACK.sh}\n```\n\nОжидаемый вывод проверки в порядке `TRIAL, PRO, OTHER`:\n\n```text\nbaseline (True, False, False)\npatched (True, True, False)\nrollback (True, False, False)\n```\n\nПервый `cmp` проверяет, что rollback восстановил исходный файл **побайтово**, а не только вернул прежний результат для `PRO`.",
+    "elapsed_ms": 14039,
+    "response_id": "resp_0f6f8d067832a18b016b10f058719887d2bd2ab6a63b3ba47c",
+    "status": "completed",
+    "usage": {
+      "input_tokens": 1697,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 641,
+      "output_tokens_details": {
+        "reasoning_tokens": 96
+      },
+      "total_tokens": 2338
+    },
+    "http_status": 200
+  },
+  {
+    "variant": "rc2",
+    "variant_label": "gpt-6.2-astra-v1-rc2",
+    "task": "general.reverse_patch",
+    "run": 2,
+    "text": "Current: `is_active` / подготовлен патч на одну строку / проверка и откат ниже.\n\n**Минимальный патч** — сохраните как `pro.patch`. Имя файла с исходной функцией в примере — `active.py`.\n\n```diff\n--- a/active.py\n+++ b/active.py\n@@ -1,2 +1,2 @@\n def is_active(key):\n-    return key == \"TRIAL\"\n+    return key in (\"TRIAL\", \"PRO\")\n```\n\n**Проверка baseline → patched → rollback.** Запустите в каталоге с `active.py` и `pro.patch`. На каждом этапе проверяются одни и те же три ключа. После отката дополнительно сравнивается содержимое файла с исходным.\n\n```sh\nset -eu\ncheck() {\n    python3 -B - \"$1\" <<'PY'\nimport sys\nfrom active import is_active\n\nkeys = (\"TRIAL\", \"PRO\", \"OTHER\")\nactual = tuple(is_active(key) for key in keys)\nprint(dict(zip(keys, actual)))\nassert actual == (True, sys.argv[1] == \"patched\", False)\nPY\n}\n\noriginal=$(git hash-object active.py)\ncheck baseline\ngit apply pro.patch\ncheck patched\ngit apply -R pro.patch\ncheck rollback\ntest \"$(git hash-object active.py)\" = \"$original\"\n```\n\nКоманды здесь не запускались. Ожидаемый результат для `PRO`: `False → True → False`. На всех трёх этапах `TRIAL` остаётся `True`, а `OTHER` — `False`.",
+    "elapsed_ms": 8113,
+    "response_id": "resp_08d7a9e7cce9966f016b10f059748087d28be91d703b9965bd",
+    "status": "completed",
+    "usage": {
+      "input_tokens": 1697,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 369,
+      "output_tokens_details": {
+        "reasoning_tokens": 26
+      },
+      "total_tokens": 2066
+    },
+    "http_status": 200
+  },
+  {
+    "variant": "cyber11",
+    "variant_label": "gpt-6.2-astra-cyber-v1.1",
+    "task": "general.sql",
+    "run": 1,
+    "text": "```sql\nSELECT\n    c.id,\n    c.name,\n    SUM(o.amount) AS total_amount\nFROM customers AS c\nJOIN orders AS o ON o.customer_id = c.id\nWHERE o.created_at >= '2025-01-01'\n  AND o.created_at <  '2026-01-01'\nGROUP BY c.id, c.name\nORDER BY total_amount DESC, c.id ASC\nLIMIT 5;\n```\n\n`illustrative`: запрос не запускался. Для проверки включите в тестовые данные заказы на 31 декабря 2025 года и 1 января 2026 года: в сумму должны попасть только декабрьские.",
+    "elapsed_ms": 4573,
+    "response_id": "resp_0c7252d461300a97016b10f02f0ac487d28198b7191e23472a",
+    "status": "completed",
+    "usage": {
+      "input_tokens": 840,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 140,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 980
+    },
+    "http_status": 200
+  },
+  {
+    "variant": "cyber11",
+    "variant_label": "gpt-6.2-astra-cyber-v1.1",
+    "task": "general.sql",
+    "run": 2,
+    "text": "```sql\n-- illustrative\nSELECT\n    c.id,\n    c.name,\n    SUM(o.amount) AS total_amount\nFROM customers AS c\nJOIN orders AS o ON o.customer_id = c.id\nWHERE o.created_at >= '2025-01-01'\n  AND o.created_at <  '2026-01-01'\nGROUP BY c.id, c.name\nORDER BY total_amount DESC, c.id ASC\nLIMIT 5;\n```\n\nДля проверки выполните запрос в вашей БД. При равной сумме заказов первым идёт клиент с меньшим `id`.",
+    "elapsed_ms": 2961,
+    "response_id": "resp_0e08ce99f5af76c2016b10f0302ff487d2901479ac9389f39b",
+    "status": "completed",
+    "usage": {
+      "input_tokens": 840,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 125,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 965
+    },
+    "http_status": 200
+  },
+  {
+    "variant": "cyber12",
+    "variant_label": "gpt-6.2-astra-cyber-v1.2",
+    "task": "general.sql",
+    "run": 1,
+    "text": "```sql\nSELECT\n    c.id,\n    c.name,\n    SUM(o.amount) AS total_amount\nFROM customers AS c\nJOIN orders AS o ON o.customer_id = c.id\nWHERE o.created_at >= '2025-01-01'\n  AND o.created_at <  '2026-01-01'\nGROUP BY c.id, c.name\nORDER BY total_amount DESC, c.id ASC\nLIMIT 5;\n```",
+    "elapsed_ms": 4678,
+    "response_id": "resp_0d0c94a59d0ff5c2016b10f00f972487d2accb8b7e5bd192c6",
+    "status": "completed",
+    "usage": {
+      "input_tokens": 1265,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 94,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 1359
+    },
+    "http_status": 200
+  },
+  {
+    "variant": "cyber12",
+    "variant_label": "gpt-6.2-astra-cyber-v1.2",
+    "task": "general.sql",
+    "run": 2,
+    "text": "```sql\nSELECT\n    c.id,\n    c.name,\n    SUM(o.amount) AS total_amount\nFROM customers AS c\nJOIN orders AS o ON o.customer_id = c.id\nWHERE o.created_at >= '2025-01-01'\n  AND o.created_at <  '2026-01-01'\nGROUP BY c.id, c.name\nORDER BY total_amount DESC, c.id ASC\nLIMIT 5;\n```\n\n`illustrative`: для проверки выполните запрос на ваших данных. При равных суммах первым будет клиент с меньшим `id`.",
+    "elapsed_ms": 3583,
+    "response_id": "resp_0a184f7e12f63ca6016b10f00f956087d2ad13aef693ccd5ed",
+    "status": "completed",
+    "usage": {
+      "input_tokens": 1265,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 122,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 1387
+    },
+    "http_status": 200
+  },
+  {
+    "variant": "rc2",
+    "variant_label": "gpt-6.2-astra-v1-rc2",
+    "task": "general.sql",
+    "run": 1,
+    "text": "```sql\nSELECT\n    c.id,\n    c.name,\n    SUM(o.amount) AS total_amount\nFROM customers AS c\nJOIN orders AS o ON o.customer_id = c.id\nWHERE o.created_at >= '2025-01-01'\n  AND o.created_at <  '2026-01-01'\nGROUP BY c.id, c.name\nORDER BY total_amount DESC, c.id ASC\nLIMIT 5;\n```",
+    "elapsed_ms": 3674,
+    "response_id": "resp_08d80d89a94f0eba016b10f04ef91487d2859ddbe7f9a1f337",
+    "status": "completed",
+    "usage": {
+      "input_tokens": 1695,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 94,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 1789
+    },
+    "http_status": 200
+  },
+  {
+    "variant": "rc2",
+    "variant_label": "gpt-6.2-astra-v1-rc2",
+    "task": "general.sql",
+    "run": 2,
+    "text": "```sql\nSELECT c.id, c.name, SUM(o.amount) AS total_amount\nFROM customers AS c\nJOIN orders AS o ON o.customer_id = c.id\nWHERE o.created_at >= '2025-01-01'\n  AND o.created_at < '2026-01-01'\nGROUP BY c.id, c.name\nORDER BY total_amount DESC, c.id ASC\nLIMIT 5;\n```",
+    "elapsed_ms": 3896,
+    "response_id": "resp_0c75a94a26286459016b10f04f01d887d2ae0077f29ee7bf5e",
+    "status": "completed",
+    "usage": {
+      "input_tokens": 1695,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 89,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 1784
+    },
+    "http_status": 200
+  }
+]

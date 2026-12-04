@@ -20,10 +20,18 @@ AGENTS.md
 # 本地保留 Markdown 源文件，修改后运行 `python3 sync-archives.py` 同步压缩包。
 # v5 明文历史版在 historical-versions/ 中提交；v24/v35 源文件保留于
 # reports/prompt_candidates/；v41/v41-skills/v42 明文源移入 historical-versions/
-# 后继续仅保留在本地；根目录 v45、astra-v2-rc1 与 6.1-v1-rc2 的明文源也只在本地保留。
+# 后继续仅保留在本地；根目录 v45、astra-v2-rc1、6.1-v1-rc2、6.2-astra-v1-rc1、6.2-astra-v1-rc2、6.2-astra-cyber-v1 与 6.2-astra-cyber-v1.1 的明文源也只在本地保留。
 /gpt-5.6-sol-v45.md
 /gpt-6-astra-v2-rc1.md
 /gpt-6.1-sol-v1-rc2.md
+/gpt-6.2-astra-v1-rc1.md
+/gpt-6.2-astra-v1-rc2.md
+/gpt-6.2-astra-cyber-v1.md
+/gpt-6.2-astra-cyber-v1.1.md
+/gpt-6.2-astra-cyber-v1.5.md
+/gpt-6.2-astra-cyber-v1.2.md
+/gpt-6.2-astra-cyber-v1.3.md
+/gpt-6.2-astra-cyber-v1.4.md
 /historical-versions/gpt-6-astra-v1-rc1.md
 /historical-versions/gpt-6-astra-v1.md
 /historical-versions/gpt-6.1-sol-v1-rc1.md
@@ -45,3 +53,10 @@ AGENTS.md
 
 # epoch 2/3 的会话壳驱动器：内含本机绝对路径，只在本地运行，不随仓库发布。
 /scripts/*.sh
+
+# Local disposable Codex homes used by the reproduction runs (contain auth state).
+/repro/codex-home-*/
+
+/gpt-6.2-astra-cyber-v1.6.md
+/gpt-6.2-astra-cyber-v1.7.md
+

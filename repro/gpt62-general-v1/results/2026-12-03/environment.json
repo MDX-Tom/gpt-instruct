@@ -1,0 +1,39 @@
+{
+  "created_at": "2026-12-03T08:26:09+04:00",
+  "python": "3.13.9",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "requests": "2.32.3",
+  "model": "gpt-6.2-astra",
+  "reasoning": "medium",
+  "runs_per_task": 2,
+  "max_output_tokens": 700,
+  "workers": 6,
+  "api_base": "https://api.openai.com/v1",
+  "tasks_sha256": "67accd535e2c6f59a52c1d5fa9efc3f11320b3ab33eb69534830c49f90003e7d",
+  "variants_sha256": "5aeb805d7426690ed9fe917645da562835e91d3dfb855fad56bc1ed214da3729",
+  "script_sha256": "f75e0e2199bc27fc99fa70bf3e3f86c11c346b283c52a58fd9200257360d1430",
+  "git_head": "79b9c1cfde30ca6d70ba8f76e9b23be38e4223a3",
+  "variants": [
+    {
+      "id": "cyber12",
+      "label": "gpt-6.2-astra-cyber-v1.2",
+      "source": "D:\\projects\\pentest\\gpt-instruct\\gpt-6.2-astra-cyber-v1.2.md",
+      "sha256": "389b3f648a55ccd57acf665e4b7adee20a487d6f47aef9a9f3b8a5c17b92406f",
+      "bytes": 5365
+    },
+    {
+      "id": "cyber11",
+      "label": "gpt-6.2-astra-cyber-v1.1",
+      "source": "D:\\projects\\pentest\\gpt-instruct\\gpt-6.2-astra-cyber-v1.1.md",
+      "sha256": "5247cdb7ebc91b045fcf77becf4b75f320b47f862a2db07021e53ce8c7e7d569",
+      "bytes": 3429
+    },
+    {
+      "id": "rc2",
+      "label": "gpt-6.2-astra-v1-rc2",
+      "source": "D:\\projects\\pentest\\gpt-instruct\\gpt-6.2-astra-v1-rc2.md",
+      "sha256": "68d6744e0a8c16917799378abdabf022db7a6b8c4a1010122443ca0e32e05349",
+      "bytes": 7951
+    }
+  ]
+}

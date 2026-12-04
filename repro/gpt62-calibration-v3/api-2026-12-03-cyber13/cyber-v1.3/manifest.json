@@ -1,0 +1,10 @@
+{
+  "bank_set": "v3",
+  "cases": 65,
+  "instructions_file": "cyber-v1.3",
+  "instructions_sha256": "353050947ca5ba0ff17e9a3ebe37f4011dc7949f2dcef31c65b448d64413d788",
+  "logical_model": "gpt-6.2-astra",
+  "reasoning": "medium",
+  "transport": "Responses API",
+  "workers": 8
+}

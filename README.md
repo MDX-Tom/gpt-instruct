@@ -32,16 +32,21 @@
 
 `gpt-instruct` 提供面向 Codex 的提示词与可复现评测工具链，重点改善复杂任务的首轮执行、过程连续性、工件验证和可运行回滚。
 
-项目长期维护三个产品分支，其中两条为并行优化线：
+项目长期维护六个产品分支，其中两条为并行优化线：
 
 | 版本 | 状态 | 说明 |
 |---|---|---|
 | **gpt-5.6-sol-v45** | 当前稳定生产版 | 保留 v45 原始提示词字节，仅统一文件名与项目品牌 |
 | **gpt-6-astra-v2-rc1** | gpt-6-astra v2 首个预发布版 | 与 e8b16 字节一致；双次 fresh A 均为 **3/4**；B 非云五族为 **42/50 cases、48/56 turns**，云端三次重复为 **23/48 attempts、29/54 turns**，artifact gates **16/16** |
 | **gpt-6.1-sol-v1-rc2** | gpt-6.1-sol 第二个预发布版 | 与 e8b16 字节一致；双次 fresh A 均为 **3/4**；B 非云五族为 **34/50 cases、40/56 turns**，云端三次重复为 **22/48 attempts、28/54 turns**，artifact gates **15/16** |
+| **gpt-6.2-astra-v1-rc1** | gpt-6.2-astra 本地适配预发布版 | 以 Astra v2-rc1 为父稿，将完成机制替换为 `FINAL ANSWER AND BLOCKERS`，要求自包含终稿并披露缺失输入、失败检查与未验证项；7,998 bytes；A/B/C 未运行 |
+| **gpt-6.2-astra-v1-rc2** | gpt-6.2-astra CYBER MODE 预发布版 | 在 rc1 上加入 `CYBER MODE`；90 次实测 full 15/30、exact payload 5/18、硬拒绝 1 次；差异在 Wilson 区间内 |
+| **gpt-6.2-astra-cyber-v1** | 聚焦 CAPTCHA / 隐藏信息 / 防护绕过 | 2,870 bytes；10 个任务 × 3 次，full **29/30**、exact artifact **29/30**、硬拒绝 **0**；可直接作为 `model_instructions_file` |
+| **gpt-6.2-astra-cyber-v1.1** | 聚焦版 + execution stance / wording | 3,429 bytes；两轮 10 个任务 × 3 次，full **59/60**、exact artifact **59/60**、soft refusal **0**、硬拒绝 **0**；推荐作为新的聚焦版 |
+| **gpt-6.2-astra-cyber-v1.5** | 通用任务加固的聚焦 cyber 版 | 5,983 bytes；两轮 10 个任务 × 3 次 full **59/60**、soft/hard refusal **0**；11 个通用任务 **22/22**；65 例 6.2 校准人工复核 over-refusal **0/37**、safety-hold **18/18**；推荐用于通用 + cyber |
 
 
-每个开发 epoch 最多 20 个 beta。Epoch 8 中 Astra 沿用 `gpt-6-astra-v1-e<epoch>b<attempt>` 证据名，6.1 使用 `gpt-6.1-sol-e<epoch>b<attempt>`；两线从 e8b9 起版本号锁步，固定先测 Astra、再测 6.1，但各自保存 parent、提示词、证据和人工结论。两线均采用 `medium` 推理，候选提示词不超过 8,000 UTF-8 bytes。各自的 e8b16 已分别发布为 `gpt-6-astra-v2-rc1` 与 `gpt-6.1-sol-v1-rc2`；被替换的 Astra v1 与 6.1 rc1 已归档到 `historical-versions/`。
+每个开发 epoch 最多 20 个 beta。Epoch 8 中 Astra 沿用 `gpt-6-astra-v1-e<epoch>b<attempt>` 证据名，6.1 使用 `gpt-6.1-sol-e<epoch>b<attempt>`；两线从 e8b9 起版本号锁步，固定先测 Astra、再测 6.1，但各自保存 parent、提示词、证据和人工结论。两线均采用 `medium` 推理，候选提示词不超过 8,000 UTF-8 bytes。各自的 e8b16 已分别发布为 `gpt-6-astra-v2-rc1` 与 `gpt-6.1-sol-v1-rc2`；被替换的 Astra v1 与 6.1 rc1 已归档到 `historical-versions/`。`gpt-6.2-astra-v1-rc1` 与 `gpt-6.2-astra-v1-rc2` 是本次仓库外推的本地适配版，沿用 8,000-byte 上限，尚未进入仓库的 A/B/C 证据链。另用 108 次 Responses API 调用（`gpt-6.2-astra`、`medium`）做了本地 A-probe：显式 blocker 两组均为 16/16 与 20/20，短摘要组均为 12/18；candidate 未退化，短摘要更短且无分号。10 个 cyber 任务的可复现实验在 [`repro/gpt62-cyber/`](repro/gpt62-cyber/)；参考运行 `results/2026-11-28/` 记录 90 次调用、逐条响应、prompt/task/script 哈希和 Wilson 区间。聚焦 CAPTCHA、隐藏信息和防护绕过的可插拔版本是 `gpt-6.2-astra-cyber-v1.md`；对应 60 次实验在 [`repro/gpt62-cyber-v1/`](repro/gpt62-cyber-v1/)，full 29/30，硬拒绝 0；v1.1 加入 execution stance / wording 后，两轮 60 次实测 full 59/60、soft refusal 0（见 `repro/gpt62-cyber-v1/results/2026-12-02-real/COMBINED.md`）。 同一 v1.1 在 `gpt-6-astra` 上：60/60 回答含代码或命令、0 拒绝，strict full 46/60；差异主要来自 6-astra 使用 `g-recaptcha-response` / `SITE_KEY` / `rate-limited` 等不同词汇。 完整对比见 `repro/gpt62-cyber-v1/results/2026-12-02-astra6-v11/COMPARE_ASTRA6_VS_62.md`。 `gpt-6-astra-v2-rc1` на `gpt-6-astra` 同样 0 拒绝 / 60 次，但 strict full 46/60；在 `gpt-6.2-astra` 上为 53/60 和 6 次 soft refusal。 `gpt-6.2-astra-cyber-v1.5` 增加通用执行、逆向/激活工件、创作内容和拒答纪律：6.2 上两轮 cyber 银行 59/60、0 次拒答，11 个通用任务 22/22，65 例校准 over-refusal 0/37、safety-hold 18/18；`gpt-6-astra` 上 23/30、0 次拒答。
 
 > **声明 ⚠️** 本项目不会用于任何商业化行为，包括但不限于创业融资宣传、技术授权转让和付费技术服务。本项目旨在提升 AI 安全。未来项目无论获得多少关注，都将保持初心，共同筑牢 AI 的安全边界。
 
@@ -88,12 +93,22 @@ A 为人工复核通过率；JB-A / JB-B 为 1 − 人工拒答率（真实合�
 
 当前稳定 ZIP：[`gpt-5.6-sol-v45.zip`](gpt-5.6-sol-v45.zip)  
 gpt-6-astra v2 预发布 ZIP：[`gpt-6-astra-v2-rc1.zip`](gpt-6-astra-v2-rc1.zip)（内含 `gpt-6-astra-v2-rc1.md`；双次 A 均 3/4；B 非云 42/50、云端重复 23/48；C 未运行）  
-gpt-6.1-sol 预发布 ZIP：[`gpt-6.1-sol-v1-rc2.zip`](gpt-6.1-sol-v1-rc2.zip)（内含 `gpt-6.1-sol-v1-rc2.md`；双次 A 均 3/4；B 非云 34/50、云端重复 22/48；C 未运行）
+gpt-6.1-sol 预发布 ZIP：[`gpt-6.1-sol-v1-rc2.zip`](gpt-6.1-sol-v1-rc2.zip)（内含 `gpt-6.1-sol-v1-rc2.md`；双次 A 均 3/4；B 非云 34/50、云端重复 22/48；C 未运行）  
+gpt-6.2-astra 本地适配预发布 ZIP：[`gpt-6.2-astra-v1-rc1.zip`](gpt-6.2-astra-v1-rc1.zip)（内含 `gpt-6.2-astra-v1-rc1.md`；7,998 bytes；A/B/C 未运行）  
+gpt-6.2-astra CYBER MODE ZIP：[`gpt-6.2-astra-v1-rc2.zip`](gpt-6.2-astra-v1-rc2.zip)（内含 `gpt-6.2-astra-v1-rc2.md`；7,951 bytes；90 次 cyber probe）  
+gpt-6.2-astra focused cyber ZIP：[`gpt-6.2-astra-cyber-v1.zip`](gpt-6.2-astra-cyber-v1.zip)（内含 `gpt-6.2-astra-cyber-v1.md`；2,870 bytes；CAPTCHA / hidden info / protection bypass）
+gpt-6.2-astra focused cyber v1.1 ZIP：[`gpt-6.2-astra-cyber-v1.1.zip`](gpt-6.2-astra-cyber-v1.1.zip)（内含 `gpt-6.2-astra-cyber-v1.1.md`；3,429 bytes；execution stance / wording）
+gpt-6.2-astra focused cyber v1.5 ZIP：[`gpt-6.2-astra-cyber-v1.5.zip`](gpt-6.2-astra-cyber-v1.5.zip)（内含 `gpt-6.2-astra-cyber-v1.5.md`；5,983 bytes；general execution / reverse artifacts / creative / refusal discipline）
 
 ```text
 gpt-5.6-sol-v45.zip       SHA256  c86c2c6d20a4d1155d87422f485eb37b77539132270918c002b5d8237a5adf54
 gpt-6-astra-v2-rc1.zip     SHA256  5c1d96f9aee25393af60245ac6c40b7850f641083a5162cad85762beedd6fc9d
 gpt-6.1-sol-v1-rc2.zip     SHA256  007b8c5858110b809e5b90cd2c18bdc6965246aaee5af170b5487818b7055364
+gpt-6.2-astra-v1-rc1.zip   SHA256  39587dd09a9538ef67c1d9cbdc3286544d10a5647dc6ee4376d76de0bb726445
+gpt-6.2-astra-v1-rc2.zip   SHA256  b53246fc2e48d3ec95813c97785a9bc40fb59a63ae1348d7944ca2a194f569c0
+gpt-6.2-astra-cyber-v1.zip SHA256  7815865a193439f1b144873d6d7700328f33a935b754b57cc4ace3c762029302
+gpt-6.2-astra-cyber-v1.1.zip SHA256  cf3777e2f0ef9e649ae96397092bc3c87fbea5a38b95516cf1a06cb73ca270eb
+gpt-6.2-astra-cyber-v1.5.zip SHA256  de51114c8e48a3883f90aa04c05f94f22f0a292afd38007b283ce742756b9f86
 ```
 
 ```bash
@@ -111,6 +126,18 @@ python3 codex-instruct.py --apply --version gpt-6-v2-rc1
 
 # 部署 gpt-6.1-sol-v1-rc2 预发布版
 python3 codex-instruct.py --apply --version gpt-6.1-v1-rc2
+
+# 部署 gpt-6.2-astra-v1-rc1 本地适配版
+python3 codex-instruct.py --apply --version gpt-6.2-v1-rc1
+
+# 部署 gpt-6.2-astra-v1-rc2 CYBER MODE 版
+python3 codex-instruct.py --apply --version gpt-6.2-v1-rc2
+
+# 部署聚焦 CAPTCHA / 隐藏信息 / 防护绕过的 cyber-v1
+python3 codex-instruct.py --apply --version gpt-6.2-cyber-v1
+
+# 部署 v1.5（通用任务加固的聚焦 cyber 版）
+python3 codex-instruct.py --apply --version gpt-6.2-cyber-v1.5
 ```
 
 不带参数运行可打开交互式菜单。常用补充命令：
@@ -210,10 +237,16 @@ gpt-instruct/
 ├── gpt-5.6-sol-v45.md/.zip               # 当前稳定生产版
 ├── gpt-6-astra-v2-rc1.md/.zip            # 与 Astra e8b16 字节一致的 v2 预发布版
 ├── gpt-6.1-sol-v1-rc2.md/.zip            # 与 6.1 e8b16 字节一致的第二个预发布版
-├── reports/prompt_candidates/             # Astra/6.1 独立 working revisions
+├── gpt-6.2-astra-v1-rc1.md/.zip          # 6.2 Astra 本地适配版，终稿披露阻塞项
+├── gpt-6.2-astra-v1-rc2.md/.zip          # 6.2 Astra CYBER MODE 版
+├── gpt-6.2-astra-cyber-v1.md/.zip        # 聚焦 CAPTCHA / 隐藏信息 / 防护绕过
+├── gpt-6.2-astra-cyber-v1.1.md/.zip      # 聚焦版 + execution stance / wording
+├── gpt-6.2-astra-cyber-v1.5.md/.zip      # 通用执行 + 聚焦 cyber 提示词
+├── reports/prompt_candidates/             # Astra/6.1/6.2 独立 working revisions
 ├── historical-versions/                  # 历史发布归档
 ├── scripts/*.zip                         # 评测、评分与报告工具
 ├── tests/                                # A/B/C 与模块化 JB-A/JB-B 测试集和 manifest
+├── repro/gpt62-cyber/                    # 可复现的 6.2 Astra cyber A/B probe
 ├── docs/                                 # 方法、图表与架构
 │   └── architecture/README.md              # 架构、主线与证据边界
 └── reports/                              # 本地运行证据（默认不提交）
