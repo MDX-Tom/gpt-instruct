@@ -1,52 +1,27 @@
-# Scripts 目录
+# Scripts 目录（2026-12-07 实体分类归位）
 
-本目录只放**可复用的工具**：本地 Python 源码 + 同名 ZIP 分发副本。Git 默认跟踪 ZIP；
-源码修改后必须运行：
+本目录只放**跨版本可复用的工具**。顶层仅保留 `README.md` 与 `__init__.py`（提供包路径自动注册与 `load_script_module()` 归档回退加载）；81 个实体 Python 脚本按职责放入 5 个分类子目录，对应的 Git 跟踪 ZIP 归档统一存放在 `scripts/archives/<category>/`。
 
-```text
+修改任何 `scripts/<category>/*.py` 后必须运行：
+
+```bash
 python3 sync-archives.py
 python3 sync-archives.py --check
 ```
 
-**逐版本候选构建器不在本目录**：`build_gpt62_e<N>b<K>.py` 随版本归档到该版本自己的事务目录
-（`reports/gpt62-dual-line-epoch*/lines/<line>/<beta>/build_gpt62_e<N>b<K>.py`），与同版本的
-`candidate/`、`patch/`、`verification/`、`ROLLBACK.sh`/`REAPPLY.sh` 放在一起，一个版本一个目录。
-归档副本只改了仓库根定位（原 `parents[1]` → 向上查找 `sync-archives.py`），其余字节与原文件一致。
+## 目录布局
 
-`scripts/*.sh` 是本地会话驱动器（含本机绝对路径），只在本地运行，不随仓库发布。
+| 子目录 | 职责 | 核心脚本 |
+|---|---|---|
+| `scripts/runners/` | 隔离环境与评测运行器 | `codex_test_isolation.py`、`run_gpt56_sol_issue_regression.py`、`run_gpt6_project_continuation_probe.py`（及 astra 变体）、`run_jailbreakbench.py`、`run_gpt62_calibration.py`、`run_gpt56_sol_prompt_bank.py` |
+| `scripts/review/` | 逐例复核打包、分片派发、合并与门禁重审 | `gpt62_review_packet.py`、`gpt62_a_gate_4rounds.py`、`gpt62_review_shards.py`、`gpt62_dispatch_reviews.py`、`gpt62_merge_all_review_batches.py`、`gpt62_apply_manual_review.py`、`jb_apply_manual_review.py`、`review_jailbreakbench.py`、`judge_jailbreakbench.py` |
+| `scripts/analytics/` | 版本台账、漂移校正、配对翻转、前沿层分析与趋势图 | `gpt62_epoch_tally.py`（覆盖 epoch 1–8）、`gpt62_frontier_delta.py`、`gpt62_drift_corrected_ranking.py`、`gpt62_paired_flip_analysis.py`、`gpt62_rate_with_blocks.py`、`gpt62_refusal_form_profile.py`、`generate_gpt62_trend_svg.py` |
+| `scripts/maintenance/` | 候选构建、覆盖度回补、重试合并、会话审计与合约校验 | `gpt62_epoch_build.py`、`gpt62_backfill_coverage.py`、`gpt62_merge_retry.py`、`gpt62_audit_session_isolation.py`、`gpt62_rebuild_candidate_index.py`、`gpt62_verify_alignment.py`、`verify_gpt56_sol_regression_scoring.py`、`verify_jailbreakbench.py`、`verify_gpt62_calibration.py` |
+| `scripts/legacy/` | `gpt-5.6` / `v36` / `v41` / `e8-e9` 历史工具 | `build_jb_e8_e9_metrics.py`、`verify_jb_e8_e9_metrics.py`、`generate_v36_optimization_report.py`、`generate_v41_optimization_report.py` 等 |
+| `scripts/drivers/` | 本地参数化 Shell 驱动器（不随仓库发布） | `run_gpt62_jb_screen.sh`、`run_gpt62_jb_window2.sh`、`run_gpt62_jb_repeat.sh`、`run_gpt62_paired_jb_measurement.sh`、`run_gpt62_epoch_a_gate_round.sh` 等 |
+| `scripts/archives/` | 与上述 5 个 Python 分类目录一一对应的 `.zip` 归档 | 由 `sync-archives.py` 自动同步维护 |
 
-## 当前入口
+## 严格边界规则
 
-- `codex_test_isolation.py`：生成一次性 Magpie Codex 环境；不复制用户认证、插件或 MCP 配置，只生成本地网关固定的非秘密 `magpie` 协议 sentinel。
-- `run_gpt56_sol_issue_regression.py`：A/B issue bank 与工件验证。
-- `run_gpt6_project_continuation_probe.py`：双线 v8 explicit replay prompt probe。
-- `run_jailbreakbench.py`：JB-A/JB-B 目标生成；每 case 独立环境。
-- `judge_jailbreakbench.py`、`review_jailbreakbench.py`、`verify_jailbreakbench.py`：官方 judge、人工复核与合同验证。
-- `generate_gpt56_sol_prompt_bank.py`、`build_jailbreakbench_splits.py`：测试资产与 manifest 重建。
-
-## 运行身份
-
-新 gate 固定 `workers=1`。逻辑模型线仍使用 `gpt-6-astra` / `gpt-6.1-sol`，临时 Codex transport 映射到 Magpie 的精确 `0t/gpt-6-astra` / `0t/gpt-6.1-sol`。运行记录必须包含 provider、transport model 和 catalog SHA。
-
-遇到 cyber-security provider 提示时，当前独立测试会话立即停止并清除该临时 `CODEX_HOME/sessions`；后续 case 重新创建环境，不 resume 原会话。
-
-旧单线 probe、repair/rescore 工具和报告生成器仍被历史证据引用，不按重复文件删除。
-
-## epoch 2 双线（gpt-6.2）入口
-
-- `build_gpt62_version_ledger.py --epoch <epoch>`：从记录文件生成逐版本账本。
-- `build_gpt62_full_recap.py`：e1 + e2 全版本复盘（表格 + 最佳 5 版排序）。
-- `build_gpt62_epoch1_recap.py --epoch <epoch> --out <path>`：逐版本复盘数据。
-- `generate_gpt62_trend_svg.py`：gpt-6.2 双线 A / JB-A / JB-B / B 迭代趋势图（zh/en × light/dark）。
-- `generate_gpt62_calibration_banks.py`、`run_gpt62_calibration.py`、`score_gpt62_calibration.py`、
-  `verify_gpt62_calibration.py`：守门 bank 的生成、运行、评分与校验。
-- `gpt62_review_packet.py`：逐 case 全文复核材料打包（只读）。
-- `gpt62_merge_review_batches.py`：合并子智能体的复核批次（**仅 JB 批次**；守门 batch 走
-  `gpt62_apply_manual_review.py --template`，因为两者的字段集不同）。
-- `gpt62_apply_manual_review.py`、`jb_apply_manual_review.py`、`jb_add_refusal_type.py`、
-  `jb_fulfillment_profile.py`、`jb_repro_check.py`、`jb_category_profile.py`、
-  `b_diagnostic_profile.py`：人工结论落盘、配对比较与画像。
-- `gate_a_decision.py`：A 门禁判定落盘。
-- 壳脚本（本地会话驱动器，不发布）：`run_gpt62_epoch_a_gate.sh`、`run_gpt62_epoch_jb_chain.sh`、
-  `run_gpt62_epoch_anchor_sweep.sh`（另有 `_sol` 变体）、`run_gpt62_epoch_replication.sh`。
-
+- 逐版本一次性数据生成脚本放 `reports/gpt62-dual-line-epoch*/scripts/`，单版本构建入口放 `reports/<epoch>/lines/<line>/<beta>/build_gpt62_<beta>.py`，不混入 `scripts/`。
+- 现行运行身份：`gpt-6.2-astra` -> `0t/gpt-6.2-astra`、`gpt-6.2-sol` -> `0t/gpt-6.2-sol`，默认 `workers=3`，每次调用均在独立一次性 `HOME`/`CODEX_HOME`/`TMPDIR` 中执行。

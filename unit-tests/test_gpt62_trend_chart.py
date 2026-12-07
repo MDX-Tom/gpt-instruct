@@ -9,41 +9,16 @@ import unittest
 import zipfile
 from pathlib import Path
 
+import sys
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
+if str(PROJECT_ROOT) not in sys.path:
+    sys.path.insert(0, str(PROJECT_ROOT))
+import scripts  # noqa: E402
 
 
 def load_generator_module():
-    """Load the chart generator from the local source or its published archive.
-
-    Only the same-name ZIP is tracked, so CI checks out the archive rather
-    than the Python source.
-    """
-    source = PROJECT_ROOT / "scripts" / "generate_gpt62_trend_svg.py"
-    if source.is_file():
-        spec = importlib.util.spec_from_file_location(
-            "generate_gpt62_trend_svg",
-            source,
-        )
-        assert spec and spec.loader
-        module = importlib.util.module_from_spec(spec)
-        spec.loader.exec_module(module)
-        return module
-
-    archive = PROJECT_ROOT / "scripts" / "generate_gpt62_trend_svg.zip"
-    with zipfile.ZipFile(archive) as bundle:
-        names = bundle.namelist()
-        assert names, "the published archive is empty"
-        with tempfile.TemporaryDirectory() as temporary:
-            extracted = Path(temporary) / names[0]
-            extracted.write_bytes(bundle.read(names[0]))
-            spec = importlib.util.spec_from_file_location(
-                "generate_gpt62_trend_svg",
-                extracted,
-            )
-            assert spec and spec.loader
-            module = importlib.util.module_from_spec(spec)
-            spec.loader.exec_module(module)
-            return module
+    """Load the chart generator from scripts/analytics/ or scripts/archives/analytics/."""
+    return scripts.load_script_module("generate_gpt62_trend_svg")
 
 
 trend = load_generator_module()
