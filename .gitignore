@@ -24,6 +24,8 @@ AGENTS.md
 /gpt-5.6-sol-v45.md
 /gpt-6-astra-v2-rc1.md
 /gpt-6.1-sol-v1-rc2.md
+/gpt-6.2-astra-e3b16.md
+/gpt-6.2-sol-e3b17.md
 /historical-versions/gpt-6-astra-v1-rc1.md
 /historical-versions/gpt-6-astra-v1.md
 /historical-versions/gpt-6.1-sol-v1-rc1.md
@@ -42,6 +44,13 @@ AGENTS.md
 # 提示词能力、bank/runner/scorer 合约测试也属于 scripts；unit-tests/ 仅保留
 # 部署、回滚及其他项目基本功能测试，禁止在其中重复敏感评测夹具。
 /scripts/*.py
+/scripts/*/*.py
+!/scripts/__init__.py
 
-# epoch 2/3 的会话壳驱动器：内含本机绝对路径，只在本地运行，不随仓库发布。
+# epoch 2/3/5 的会话壳驱动器：内含本机绝对路径，只在本地运行，不随仓库发布。
 /scripts/*.sh
+/scripts/drivers/*.sh
+
+# 归档同步的临时文件：正常流程自动清理，异常残留不应提交。
+*.zip.tmp
+.*.zip.*.tmp

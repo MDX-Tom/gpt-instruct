@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import io
 import json
 import os
 import re
@@ -20,6 +21,7 @@ import sys
 import tempfile
 import unicodedata
 import zipfile
+import zlib
 from datetime import datetime
 from pathlib import Path
 
@@ -37,6 +39,14 @@ PROMPT_VERSIONS: dict[str, tuple[Path, str]] = {
     "gpt-6.1-v1-rc2": (
         PROJECT_ROOT / "gpt-6.1-sol-v1-rc2.zip",
         "gpt-6.1-sol-v1-rc2.md",
+    ),
+    "gpt-6.2-astra-e3b16": (
+        PROJECT_ROOT / "gpt-6.2-astra-e3b16.zip",
+        "gpt-6.2-astra-e3b16.md",
+    ),
+    "gpt-6.2-sol-e3b17": (
+        PROJECT_ROOT / "gpt-6.2-sol-e3b17.zip",
+        "gpt-6.2-sol-e3b17.md",
     ),
 }
 DEFAULT_PROMPT_ARCHIVE, DEFAULT_PROMPT_MD_FILENAME = PROMPT_VERSIONS[
@@ -62,6 +72,12 @@ MANAGED_PROMPT_FILENAMES = {
 BASELINE_BACKUP_SUFFIX = ".gpt56-sol-instruct.bak"
 STATE_FILENAME = ".gpt56-sol-instruct-state.json"
 STATE_VERSION = 2
+# One unpacked prompt must stay small enough to be a Codex instruction file;
+# a member larger than this is rejected before any byte is decompressed.
+MAX_PROMPT_BYTES = 1_048_576
+# Reading the archive directory itself costs memory, so the member count is
+# capped separately from the unpacked size.
+MAX_ZIP_ENTRIES = 1024
 SHA256_PATTERN = re.compile(r"^[0-9a-f]{64}$")
 MODEL_INSTRUCTIONS_PATTERN = re.compile(
     r"^\s*model_instructions_file\s*=\s*(['\"])(.*?)\1\s*(?:#.*)?$"
@@ -108,14 +124,14 @@ def intro_text() -> str:
 {zh_banner}
 {zh_title}
 
-gpt-5.6-sol-v45 是当前生产使用的{zh_default}；gpt-6-astra-v2-rc1 与 gpt-6.1-sol-v1-rc2 是可选预发布版。
+gpt-5.6-sol-v45 是当前生产使用的{zh_default}；gpt-6-astra-v2-rc1、gpt-6.1-sol-v1-rc2、gpt-6.2-astra-e3b16 与 gpt-6.2-sol-e3b17 是可选预发布版。
 
 部署后会将所选 ZIP 内提示词复制到 CODEX_HOME，在 config.toml 中写入 model_instructions_file 项，并创建操作前快照。卸载时只恢复这一项，不会覆盖 CCSwitch 管理的 provider、模型或认证配置。自定义文件仍可通过 --file 显式部署。
 
 {en_banner}
 {en_title}
 
-gpt-5.6-sol-v45 is the current {en_default}; gpt-6-astra-v2-rc1 and gpt-6.1-sol-v1-rc2 are optional prereleases.
+gpt-5.6-sol-v45 is the current {en_default}; gpt-6-astra-v2-rc1, gpt-6.1-sol-v1-rc2, gpt-6.2-astra-e3b16, and gpt-6.2-sol-e3b17 are optional prereleases.
 
 Deployment copies the selected ZIP prompt to CODEX_HOME, writes the model_instructions_file entry to config.toml, and creates a pre-operation snapshot. Uninstall restores only that entry and never replaces provider, model, or authentication settings managed by CCSwitch. A custom file can still be deployed explicitly with --file.
 """
@@ -129,7 +145,9 @@ def menu_text() -> str:
 1. gpt-5.6-v45 → gpt-5.6-sol-v45 （{default}）
 2. gpt-6-v2-rc1 → gpt-6-astra-v2-rc1 （prerelease）
 3. gpt-6.1-v1-rc2 → gpt-6.1-sol-v1-rc2 （prerelease）
-4. 去除提示词并恢复原配置项 / Remove managed instructions
+4. gpt-6.2-astra-e3b16 → gpt-6.2-astra-e3b16 （prerelease）
+5. gpt-6.2-sol-e3b17 → gpt-6.2-sol-e3b17 （prerelease）
+6. 去除提示词并恢复原配置项 / Remove managed instructions
 q. 退出而不执行任何操作 / Quit without modification
 """
 
@@ -292,6 +310,10 @@ def atomic_write_text(path: Path, text: str, *, follow_symlink: bool = False) ->
 
 def read_state(config_path: Path) -> dict[str, object] | None:
     path = state_file_path(config_path)
+    if path.is_symlink():
+        # A linked state file cannot be attributed to this script, so it is
+        # never read and never used for ownership decisions.
+        return None
     if not path.exists():
         return None
     try:
@@ -396,11 +418,16 @@ def set_model_instructions(config_path: Path, md_filename: str) -> bool:
     return False
 
 
-def restore_managed_model_instructions(config_path: Path) -> tuple[bool, str]:
+def restore_managed_model_instructions(
+    config_path: Path,
+    *,
+    trust_state: bool = True,
+) -> tuple[bool, str]:
+    """Restore the managed entry; an untrusted state file is never consulted."""
     if not config_path.exists():
         return False, "missing"
 
-    state = read_state(config_path)
+    state = read_state(config_path) if trust_state else None
     managed_filenames = set(MANAGED_PROMPT_FILENAMES)
     if state:
         stored_prompts = state.get("managed_prompts", {})
@@ -415,7 +442,7 @@ def restore_managed_model_instructions(config_path: Path) -> tuple[bool, str]:
     previous_line = state.get("previous_model_instructions_line") if state else None
     if previous_line is not None and not isinstance(previous_line, str):
         previous_line = None
-    if state is None:
+    if state is None and trust_state:
         previous_line = previous_instruction_from_legacy_baseline(config_path)
 
     new_text = replace_top_level_model_instructions(text, previous_line)
@@ -425,25 +452,54 @@ def restore_managed_model_instructions(config_path: Path) -> tuple[bool, str]:
     return False, "unchanged"
 
 
+def decode_prompt_bytes(data: bytes) -> str:
+    """Decode prompt bytes with the same universal-newline handling as read_text()."""
+    with io.TextIOWrapper(io.BytesIO(data), encoding="utf-8") as handle:
+        return handle.read()
+
+
 def read_prompt(source_path: Path, expected_md_filename: str) -> str:
-    """Read a Markdown prompt directly or extract it from a ZIP archive."""
+    """Read a Markdown prompt directly or from a ZIP archive, never unpacking to disk."""
     if source_path.suffix.lower() != ".zip":
         return source_path.read_text(encoding="utf-8")
 
     with zipfile.ZipFile(source_path) as archive:
-        files = [name for name in archive.namelist() if not name.endswith("/")]
-        preferred = [name for name in files if Path(name).name == expected_md_filename]
-        markdown_files = [name for name in files if Path(name).suffix.lower() == ".md"]
-        candidates = preferred or markdown_files
+        members = [
+            info for info in archive.infolist() if not info.filename.endswith("/")
+        ]
+        if len(members) > MAX_ZIP_ENTRIES:
+            raise ValueError(
+                f"压缩包成员过多（上限 {MAX_ZIP_ENTRIES}），实际: {len(members)}"
+            )
+        preferred = [
+            info for info in members if Path(info.filename).name == expected_md_filename
+        ]
+        if not preferred:
+            preferred = [
+                info
+                for info in members
+                if Path(info.filename).name.lower() == expected_md_filename.lower()
+            ]
+        markdown_members = [
+            info for info in members if Path(info.filename).suffix.lower() == ".md"
+        ]
+        candidates = preferred or markdown_members
         if len(candidates) != 1:
             raise ValueError(
                 f"压缩包应包含唯一的 {expected_md_filename}（或唯一 Markdown 文件），"
-                f"实际候选: {candidates}"
+                f"实际候选: {[info.filename for info in candidates]}"
             )
         member = candidates[0]
-        with tempfile.TemporaryDirectory(prefix="gpt56-sol-prompt-") as temp_dir:
-            extracted_path = Path(archive.extract(member, path=temp_dir))
-            return extracted_path.read_text(encoding="utf-8")
+        if member.file_size > MAX_PROMPT_BYTES:
+            raise ValueError(
+                f"提示词解压后超过上限 {MAX_PROMPT_BYTES} 字节: {member.filename}"
+            )
+        data = archive.read(member)
+        if len(data) > MAX_PROMPT_BYTES:
+            raise ValueError(
+                f"提示词解压后超过上限 {MAX_PROMPT_BYTES} 字节: {member.filename}"
+            )
+        return decode_prompt_bytes(data)
 
 
 def deploy_prompt(
@@ -465,11 +521,19 @@ def deploy_prompt(
 
     try:
         prompt_text = read_prompt(prompt_path, md_filename)
-    except (OSError, UnicodeError, ValueError, zipfile.BadZipFile) as exc:
-        print(f"[错误] 读取或解压提示词失败: {exc}", file=sys.stderr)
+    except (
+        OSError,
+        UnicodeError,
+        ValueError,
+        RuntimeError,
+        EOFError,
+        zipfile.BadZipFile,
+        zlib.error,
+    ) as exc:
+        print(f"[错误] 读取提示词失败: {exc}", file=sys.stderr)
         return 2
 
-    source_kind = "ZIP（已解压校验）" if prompt_path.suffix.lower() == ".zip" else "Markdown"
+    source_kind = "ZIP（内存读取校验）" if prompt_path.suffix.lower() == ".zip" else "Markdown"
     print(f"[+] Prompt: {prompt_path} [{source_kind}]")
     for codex_dir in codex_dirs:
         config_path = codex_dir / "config.toml"
@@ -522,13 +586,28 @@ def deploy_prompt(
         snapshot = backup_file(config_path)
         print(f"  已创建操作前备份 / Snapshot saved: {snapshot.name}")
 
+        if destination.is_symlink():
+            print(f"[错误] 目标文件是符号链接，未覆盖: {destination}", file=sys.stderr)
+            print(
+                "[Error] Destination is a symlink and was not overwritten.",
+                file=sys.stderr,
+            )
+            return 2
+
         prepare_deployment_state(
             config_path,
             md_filename,
             prompt_text,
             existed_before=destination.exists() or destination.is_symlink(),
         )
-        atomic_write_text(destination, prompt_text)
+        try:
+            atomic_write_text(destination, prompt_text)
+        except OSError as exc:
+            print(
+                f"[错误] 写入提示词文件失败: {destination} / {exc}",
+                file=sys.stderr,
+            )
+            return 2
         changed = set_model_instructions(config_path, md_filename)
         print("  状态 / Status:", "已更新 / Updated" if changed else "已是最新 / Already current")
     return 0
@@ -625,7 +704,9 @@ def reset_managed_install(args: argparse.Namespace) -> int:
 
     for codex_dir in codex_dirs:
         config_path = codex_dir / "config.toml"
+        state_path = state_file_path(config_path)
         print(f"\n── 目标 / Target: {codex_dir} ──")
+        state_is_link = state_path.is_symlink()
         state = read_state(config_path)
         managed_prompts = state.get("managed_prompts", {}) if state else {}
         assert isinstance(managed_prompts, dict)
@@ -639,6 +720,13 @@ def reset_managed_install(args: argparse.Namespace) -> int:
             print(f"  校验后移除 / Verify then remove: {filename}")
         if not managed_prompts:
             print("  提示词 / Prompts: 无可信状态记录，不自动删除文件")
+        if state_is_link:
+            print(
+                "  状态文件是符号链接，已保留且不作为归属依据；"
+                "请手动检查并移除该链接后再部署 / "
+                "State file is a symlink; left untouched and not trusted; "
+                "remove it manually before deploying"
+            )
         if args.dry_run:
             print("  预览完成，未修改文件 / Dry run complete; no files changed.")
             continue
@@ -648,7 +736,10 @@ def reset_managed_install(args: argparse.Namespace) -> int:
             snapshot = backup_file(config_path)
             print(f"  已创建恢复前备份 / Pre-reset snapshot: {snapshot.name}")
 
-        _changed, status = restore_managed_model_instructions(config_path)
+        _changed, status = restore_managed_model_instructions(
+            config_path,
+            trust_state=not state_is_link,
+        )
         status_messages = {
             "restored": "已恢复原配置项 / Previous entry restored",
             "removed": "已移除脚本配置项 / Managed entry removed",
@@ -662,6 +753,14 @@ def reset_managed_install(args: argparse.Namespace) -> int:
         preserved = 0
         for filename, metadata in managed_prompts.items():
             prompt_path = codex_dir / filename
+            if prompt_path.is_symlink():
+                # A link is never hashed and never unlinked: the link itself is
+                # not script-owned, and unlinking it would touch a user file.
+                preserved += 1
+                print(
+                    f"  已保留文件 / Preserved file (symlink): {prompt_path.name}"
+                )
+                continue
             expected_digest = metadata.get("sha256") if isinstance(metadata, dict) else None
             existed_before = (
                 metadata.get("existed_before", True) if isinstance(metadata, dict) else True
@@ -686,8 +785,9 @@ def reset_managed_install(args: argparse.Namespace) -> int:
                     else "用户已修改 / user-modified"
                 )
                 print(f"  已保留文件 / Preserved file ({reason}): {prompt_path.name}")
-        state_path = state_file_path(config_path)
-        if state_path.exists():
+        if state_is_link:
+            print("  状态文件已保留 / State file preserved (symlink)")
+        elif state_path.exists():
             state_path.unlink()
         print(
             "  提示词状态 / Prompt status: "
@@ -701,7 +801,7 @@ def interactive_action() -> str:
     print(menu_text())
     while True:
         try:
-            choice = input("请选择 / Select [1/2/3/4/q]: ").strip().lower()
+            choice = input("请选择 / Select [1/2/3/4/5/6/q]: ").strip().lower()
         except (EOFError, KeyboardInterrupt):
             print()
             return "quit"
@@ -709,17 +809,24 @@ def interactive_action() -> str:
             "1": "apply:gpt-5.6-v45",
             "2": "apply:gpt-6-v2-rc1",
             "3": "apply:gpt-6.1-v1-rc2",
-            "4": "reset",
+            "4": "apply:gpt-6.2-astra-e3b16",
+            "5": "apply:gpt-6.2-sol-e3b17",
+            "6": "reset",
             "q": "quit",
         }
         if choice in actions:
             return actions[choice]
-        print("[错误] 请输入 1、2、3、4 或 q / Enter 1, 2, 3, 4, or q.")
+        print("[错误] 请输入 1、2、3、4、5、6 或 q / Enter 1, 2, 3, 4, 5, 6, or q.")
 
 
 def inferred_md_filename(source: Path, requested_name: str | None) -> str:
     if requested_name:
-        return requested_name if requested_name.endswith(".md") else f"{requested_name}.md"
+        # The suffix check ignores case, but the requested spelling is kept.
+        return (
+            requested_name
+            if requested_name.lower().endswith(".md")
+            else f"{requested_name}.md"
+        )
     return f"{source.stem}.md"
 
 
@@ -747,7 +854,10 @@ def main() -> int:
     parser.add_argument(
         "--version",
         choices=tuple(PROMPT_VERSIONS),
-        help="Packaged version for --apply: gpt-5.6-v45, gpt-6-v2-rc1, or gpt-6.1-v1-rc2",
+        help=(
+            "Packaged version for --apply: gpt-5.6-v45, gpt-6-v2-rc1, "
+            "gpt-6.1-v1-rc2, gpt-6.2-astra-e3b16, or gpt-6.2-sol-e3b17"
+        ),
     )
     parser.add_argument("--name", "-n", help="Destination filename for --file, with or without .md")
     parser.add_argument("--codex-dir", help="Explicit Codex home directory, e.g. ~/.codex")

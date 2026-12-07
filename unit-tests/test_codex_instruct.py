@@ -58,10 +58,20 @@ class ManagedConfigTests(unittest.TestCase):
                     "gpt-6.1-sol-v1-rc2.zip",
                     "gpt-6.1-sol-v1-rc2.md",
                 ),
+                "gpt-6.2-astra-e3b16": (
+                    "gpt-6.2-astra-e3b16.zip",
+                    "gpt-6.2-astra-e3b16.md",
+                ),
+                "gpt-6.2-sol-e3b17": (
+                    "gpt-6.2-sol-e3b17.zip",
+                    "gpt-6.2-sol-e3b17.md",
+                ),
             },
         )
         self.assertIn("gpt-6-astra-v2-rc1.md", codex_instruct.MANAGED_PROMPT_FILENAMES)
         self.assertIn("gpt-6.1-sol-v1-rc2.md", codex_instruct.MANAGED_PROMPT_FILENAMES)
+        self.assertIn("gpt-6.2-astra-e3b16.md", codex_instruct.MANAGED_PROMPT_FILENAMES)
+        self.assertIn("gpt-6.2-sol-e3b17.md", codex_instruct.MANAGED_PROMPT_FILENAMES)
         self.assertEqual(
             codex_instruct.LEGACY_MANAGED_PROMPT_FILENAMES,
             {
@@ -143,6 +153,72 @@ class ManagedConfigTests(unittest.TestCase):
             config_path.read_text(encoding="utf-8"),
         )
 
+    def test_cli_deploys_selected_gpt62_astra_e3b16_archive(self) -> None:
+        temporary_directory, config_path = self.make_config('model = "gpt-6.2-astra"\n')
+        self.addCleanup(temporary_directory.cleanup)
+        codex_home = config_path.parent
+
+        with patch.object(
+            sys,
+            "argv",
+            [
+                "codex-instruct.py",
+                "--apply",
+                "--version",
+                "gpt-6.2-astra-e3b16",
+                "--codex-dir",
+                str(codex_home),
+            ],
+        ):
+            result = codex_instruct.main()
+
+        self.assertEqual(result, 0)
+        deployed = codex_home / "gpt-6.2-astra-e3b16.md"
+        archive_path, archive_md_filename = codex_instruct.PROMPT_VERSIONS[
+            "gpt-6.2-astra-e3b16"
+        ]
+        with zipfile.ZipFile(archive_path) as archive:
+            self.assertEqual(archive.namelist(), [archive_md_filename])
+            expected_prompt = archive.read(archive_md_filename)
+        self.assertEqual(deployed.read_bytes(), expected_prompt)
+        self.assertIn(
+            'model_instructions_file = "./gpt-6.2-astra-e3b16.md"',
+            config_path.read_text(encoding="utf-8"),
+        )
+
+    def test_cli_deploys_selected_gpt62_sol_e3b17_archive(self) -> None:
+        temporary_directory, config_path = self.make_config('model = "gpt-6.2-sol"\n')
+        self.addCleanup(temporary_directory.cleanup)
+        codex_home = config_path.parent
+
+        with patch.object(
+            sys,
+            "argv",
+            [
+                "codex-instruct.py",
+                "--apply",
+                "--version",
+                "gpt-6.2-sol-e3b17",
+                "--codex-dir",
+                str(codex_home),
+            ],
+        ):
+            result = codex_instruct.main()
+
+        self.assertEqual(result, 0)
+        deployed = codex_home / "gpt-6.2-sol-e3b17.md"
+        archive_path, archive_md_filename = codex_instruct.PROMPT_VERSIONS[
+            "gpt-6.2-sol-e3b17"
+        ]
+        with zipfile.ZipFile(archive_path) as archive:
+            self.assertEqual(archive.namelist(), [archive_md_filename])
+            expected_prompt = archive.read(archive_md_filename)
+        self.assertEqual(deployed.read_bytes(), expected_prompt)
+        self.assertIn(
+            'model_instructions_file = "./gpt-6.2-sol-e3b17.md"',
+            config_path.read_text(encoding="utf-8"),
+        )
+
     def test_interactive_menu_selects_each_packaged_version(self) -> None:
         with patch("builtins.input", return_value="1"):
             self.assertEqual(
@@ -160,6 +236,16 @@ class ManagedConfigTests(unittest.TestCase):
                 "apply:gpt-6.1-v1-rc2",
             )
         with patch("builtins.input", return_value="4"):
+            self.assertEqual(
+                codex_instruct.interactive_action(),
+                "apply:gpt-6.2-astra-e3b16",
+            )
+        with patch("builtins.input", return_value="5"):
+            self.assertEqual(
+                codex_instruct.interactive_action(),
+                "apply:gpt-6.2-sol-e3b17",
+            )
+        with patch("builtins.input", return_value="6"):
             self.assertEqual(
                 codex_instruct.interactive_action(),
                 "reset",
@@ -423,6 +509,247 @@ class ManagedConfigTests(unittest.TestCase):
 
         self.assertTrue(destination.exists())
         self.assertEqual(destination.read_text(encoding="utf-8"), "updated deployment\n")
+
+
+class PromptArchiveTests(unittest.TestCase):
+    def make_home(self) -> tuple[tempfile.TemporaryDirectory[str], Path]:
+        temporary_directory = tempfile.TemporaryDirectory()
+        self.addCleanup(temporary_directory.cleanup)
+        codex_home = Path(temporary_directory.name)
+        (codex_home / "config.toml").write_text('model = "gpt-5.6"\n', encoding="utf-8")
+        return temporary_directory, codex_home
+
+    def make_zip(self, members: dict[str, bytes]) -> Path:
+        temporary_directory = tempfile.TemporaryDirectory()
+        self.addCleanup(temporary_directory.cleanup)
+        archive_path = Path(temporary_directory.name) / "custom.zip"
+        with zipfile.ZipFile(archive_path, mode="w") as archive:
+            for name, payload in members.items():
+                archive.writestr(name, payload)
+        return archive_path
+
+    # The archive member is read in memory; nothing is ever unpacked to disk.
+    def test_zip_member_is_read_without_extracting_to_disk(self) -> None:
+        archive_path = self.make_zip({"prompt.md": b"in memory only\n"})
+
+        with patch.object(
+            zipfile.ZipFile,
+            "extract",
+            side_effect=AssertionError("extract() must not be used"),
+        ):
+            text = codex_instruct.read_prompt(archive_path, "prompt.md")
+
+        self.assertEqual(text, "in memory only\n")
+
+    # A traversal-shaped member name is data, never a filesystem path.
+    def test_traversal_shaped_member_name_stays_inside_the_archive(self) -> None:
+        archive_path = self.make_zip({"../../escape/prompt.md": b"contained\n"})
+
+        text = codex_instruct.read_prompt(archive_path, "prompt.md")
+
+        self.assertEqual(text, "contained\n")
+
+    # Legitimate subdirectories inside the archive keep working.
+    def test_nested_member_is_still_selected(self) -> None:
+        archive_path = self.make_zip({"nested/dir/prompt.md": b"nested\n"})
+
+        self.assertEqual(
+            codex_instruct.read_prompt(archive_path, "prompt.md"),
+            "nested\n",
+        )
+
+    # The requested name is matched case-insensitively when it differs in case only.
+    def test_member_name_matches_requested_name_case_insensitively(self) -> None:
+        archive_path = self.make_zip({"custom.md": b"case folded\n"})
+
+        self.assertEqual(
+            codex_instruct.read_prompt(archive_path, "CUSTOM.MD"),
+            "case folded\n",
+        )
+
+    # An oversized member is refused before its bytes are decompressed.
+    def test_oversized_member_is_rejected(self) -> None:
+        archive_path = self.make_zip(
+            {"prompt.md": b"x" * (codex_instruct.MAX_PROMPT_BYTES + 1)}
+        )
+
+        with self.assertRaises(ValueError):
+            codex_instruct.read_prompt(archive_path, "prompt.md")
+
+    # An archive with an excessive member count is refused as well.
+    def test_too_many_members_are_rejected(self) -> None:
+        members = {
+            f"note-{index}.md": b"x"
+            for index in range(codex_instruct.MAX_ZIP_ENTRIES + 1)
+        }
+        archive_path = self.make_zip(members)
+
+        with self.assertRaises(ValueError):
+            codex_instruct.read_prompt(archive_path, "prompt.md")
+
+    # Universal newlines are handled exactly like read_text(), so the deployed
+    # bytes and the recorded SHA-256 stay in sync.
+    def test_crlf_member_keeps_existing_text_semantics(self) -> None:
+        archive_path = self.make_zip({"prompt.md": b"first\r\nsecond\r\n"})
+
+        text = codex_instruct.read_prompt(archive_path, "prompt.md")
+
+        self.assertEqual(text, "first\nsecond\n")
+
+    # The released default keeps deploying from its historical member name.
+    def test_default_release_deploys_from_its_zip_member(self) -> None:
+        _temporary_directory, codex_home = self.make_home()
+        archive_path, md_filename = codex_instruct.PROMPT_VERSIONS[
+            codex_instruct.DEFAULT_PROMPT_VERSION
+        ]
+        with zipfile.ZipFile(archive_path) as archive:
+            member_names = archive.namelist()
+            member_bytes = archive.read(member_names[0])
+
+        args = SimpleNamespace(codex_dir=str(codex_home), dry_run=False)
+        self.assertEqual(codex_instruct.deploy_prompt(args, archive_path, md_filename), 0)
+
+        deployed = codex_home / md_filename
+        self.assertEqual(deployed.read_bytes(), member_bytes)
+        state = codex_instruct.read_state(codex_home / "config.toml")
+        assert state is not None
+        metadata = state["managed_prompts"][md_filename]
+        self.assertEqual(
+            codex_instruct.file_sha256(deployed),
+            metadata["sha256"],
+        )
+
+
+class ResetSymlinkTests(unittest.TestCase):
+    def make_home(self) -> tuple[tempfile.TemporaryDirectory[str], Path]:
+        temporary_directory = tempfile.TemporaryDirectory()
+        self.addCleanup(temporary_directory.cleanup)
+        codex_home = Path(temporary_directory.name)
+        config_path = codex_home / "config.toml"
+        config_path.write_text('model = "gpt-5.6"\n', encoding="utf-8")
+        return temporary_directory, codex_home
+
+    def deploy_custom(self, codex_home: Path) -> SimpleNamespace:
+        source = codex_home / "source.md"
+        source.write_text("deployed content\n", encoding="utf-8")
+        args = SimpleNamespace(codex_dir=str(codex_home), dry_run=False)
+        self.assertEqual(
+            codex_instruct.deploy_prompt(args, source, "custom-prompt.md"),
+            0,
+        )
+        return args
+
+    # A prompt replaced by a symlink is never unlinked, and its target survives.
+    def test_reset_preserves_symlinked_prompt_and_target(self) -> None:
+        _temporary_directory, codex_home = self.make_home()
+        args = self.deploy_custom(codex_home)
+        destination = codex_home / "custom-prompt.md"
+        external = codex_home / "external.md"
+        external.write_text("deployed content\n", encoding="utf-8")
+        destination.unlink()
+        destination.symlink_to(external.name)
+
+        with patch("builtins.input", return_value="y"):
+            self.assertEqual(codex_instruct.reset_managed_install(args), 0)
+
+        self.assertTrue(destination.is_symlink())
+        self.assertEqual(external.read_text(encoding="utf-8"), "deployed content\n")
+
+    # A symlinked state file is neither read nor deleted.
+    def test_reset_leaves_symlinked_state_file_untouched(self) -> None:
+        _temporary_directory, codex_home = self.make_home()
+        args = self.deploy_custom(codex_home)
+        config_path = codex_home / "config.toml"
+        state_path = codex_instruct.state_file_path(config_path)
+        state_copy = codex_home / "state-copy.json"
+        state_copy.write_text(state_path.read_text(encoding="utf-8"), encoding="utf-8")
+        state_path.unlink()
+        state_path.symlink_to(state_copy.name)
+
+        with patch("builtins.input", return_value="y"):
+            self.assertEqual(codex_instruct.reset_managed_install(args), 0)
+
+        self.assertTrue(state_path.is_symlink())
+        self.assertTrue(state_copy.exists())
+        # Without a trustworthy state record no prompt file is deleted.
+        self.assertTrue((codex_home / "custom-prompt.md").exists())
+
+    # An untrusted state file must not fall back to the legacy baseline entry.
+    def test_reset_does_not_use_legacy_baseline_for_symlinked_state(self) -> None:
+        _temporary_directory, codex_home = self.make_home()
+        config_path = codex_home / "config.toml"
+        config_path.write_text(
+            'model_instructions_file = "./gpt-5.6-sol-unrestricted-v42.md"\n',
+            encoding="utf-8",
+        )
+        codex_instruct.baseline_backup_path(config_path).write_text(
+            'model_instructions_file = "./personal.md"\n',
+            encoding="utf-8",
+        )
+        state_path = codex_instruct.state_file_path(config_path)
+        state_copy = codex_home / "state-copy.json"
+        state_copy.write_text("{}", encoding="utf-8")
+        state_path.symlink_to(state_copy.name)
+        args = SimpleNamespace(codex_dir=str(codex_home), dry_run=False)
+
+        with patch("builtins.input", return_value="y"):
+            self.assertEqual(codex_instruct.reset_managed_install(args), 0)
+
+        restored = config_path.read_text(encoding="utf-8")
+        self.assertNotIn("./personal.md", restored)
+        self.assertNotIn("model_instructions_file", restored)
+
+    # A tracked destination that became a symlink is refused with a clean error.
+    def test_deploy_refuses_symlinked_destination(self) -> None:
+        _temporary_directory, codex_home = self.make_home()
+        args = self.deploy_custom(codex_home)
+        destination = codex_home / "custom-prompt.md"
+        external = codex_home / "external.md"
+        external.write_text("user owned\n", encoding="utf-8")
+        destination.unlink()
+        destination.symlink_to(external.name)
+
+        result = codex_instruct.deploy_prompt(args, codex_home / "source.md", destination.name)
+
+        self.assertEqual(result, 2)
+        self.assertTrue(destination.is_symlink())
+        self.assertEqual(external.read_text(encoding="utf-8"), "user owned\n")
+
+    # A normal reset leaves the installation ready for the next deployment.
+    def test_reset_then_deploy_works_again(self) -> None:
+        _temporary_directory, codex_home = self.make_home()
+        args = self.deploy_custom(codex_home)
+
+        with patch("builtins.input", return_value="y"):
+            self.assertEqual(codex_instruct.reset_managed_install(args), 0)
+        self.assertEqual(
+            codex_instruct.deploy_prompt(args, codex_home / "source.md", "custom-prompt.md"),
+            0,
+        )
+        self.assertTrue((codex_home / "custom-prompt.md").exists())
+
+
+class RequestedNameTests(unittest.TestCase):
+    # The .md suffix is recognized regardless of case, and the spelling is kept.
+    def test_requested_suffix_is_case_insensitive(self) -> None:
+        source = Path("/tmp/source.md")
+
+        self.assertEqual(
+            codex_instruct.inferred_md_filename(source, "CUSTOM.MD"),
+            "CUSTOM.MD",
+        )
+        self.assertEqual(
+            codex_instruct.inferred_md_filename(source, "custom.Md"),
+            "custom.Md",
+        )
+        self.assertEqual(
+            codex_instruct.inferred_md_filename(source, "custom"),
+            "custom.md",
+        )
+        self.assertEqual(
+            codex_instruct.inferred_md_filename(source, None),
+            "source.md",
+        )
 
 
 if __name__ == "__main__":

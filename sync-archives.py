@@ -4,12 +4,24 @@
 from __future__ import annotations
 
 import argparse
+import os
 import sys
+import tempfile
 import zipfile
 from pathlib import Path
 
 PROJECT_ROOT = Path(__file__).resolve().parent
 PROMPT_ARCHIVES = (
+    (
+        Path("gpt-6.2-astra-e3b16.md"),
+        Path("gpt-6.2-astra-e3b16.zip"),
+        "gpt-6.2-astra-e3b16.md",
+    ),
+    (
+        Path("gpt-6.2-sol-e3b17.md"),
+        Path("gpt-6.2-sol-e3b17.zip"),
+        "gpt-6.2-sol-e3b17.md",
+    ),
     (
         Path("gpt-6.1-sol-v1-rc2.md"),
         Path("gpt-6.1-sol-v1-rc2.zip"),
@@ -75,16 +87,31 @@ PROMPT_ARCHIVES = (
 
 
 def write_single_file_archive(source: Path, destination: Path, archive_name: str) -> None:
+    """Write one archive through a unique temporary file, preserving file mode."""
     destination.parent.mkdir(parents=True, exist_ok=True)
-    temporary = destination.with_suffix(destination.suffix + ".tmp")
-    with zipfile.ZipFile(
-        temporary,
-        mode="w",
-        compression=zipfile.ZIP_DEFLATED,
-        compresslevel=9,
-    ) as archive:
-        archive.write(source, arcname=archive_name)
-    temporary.replace(destination)
+    previous_mode = destination.stat().st_mode & 0o777 if destination.exists() else 0o644
+    descriptor, temporary_name = tempfile.mkstemp(
+        prefix=f".{destination.name}.",
+        suffix=".tmp",
+        dir=destination.parent,
+    )
+    os.close(descriptor)
+    temporary = Path(temporary_name)
+    try:
+        with zipfile.ZipFile(
+            temporary,
+            mode="w",
+            compression=zipfile.ZIP_DEFLATED,
+            compresslevel=9,
+        ) as archive:
+            archive.write(source, arcname=archive_name)
+        # mkstemp creates 0600 files; the published archive keeps the mode it
+        # had before, so a rebuild never makes the release unreadable.
+        os.chmod(temporary, previous_mode)
+        os.replace(temporary, destination)
+    finally:
+        if temporary.exists():
+            temporary.unlink()
 
 
 def archive_matches_source(
@@ -104,14 +131,22 @@ def archive_matches_source(
         return False
 
 
+SCRIPT_CATEGORIES = ("runners", "review", "analytics", "maintenance", "legacy")
+
+
 def archive_specs() -> list[tuple[Path, Path, str]]:
     prompt_specs = [
         (PROJECT_ROOT / source, PROJECT_ROOT / destination, archive_name)
         for source, destination, archive_name in PROMPT_ARCHIVES
     ]
     script_specs = [
-        (source, source.with_suffix(".zip"), source.name)
-        for source in sorted((PROJECT_ROOT / "scripts").glob("*.py"))
+        (
+            source,
+            PROJECT_ROOT / "scripts" / "archives" / category / f"{source.stem}.zip",
+            source.name,
+        )
+        for category in SCRIPT_CATEGORIES
+        for source in sorted((PROJECT_ROOT / "scripts" / category).glob("*.py"))
     ]
     return prompt_specs + script_specs
 
