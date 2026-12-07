@@ -27,6 +27,17 @@ Local Git branches are `gpt-5.6-sol`, `gpt-6-astra`, and `gpt-6.1-sol`. Astra an
 > [!NOTE]
 > Raw run data is excluded by `.gitignore` by default. Evidence paths on this page refer to local evaluation artifacts. The v42/v44/v45 runs below are **comparison-only** evidence under one frozen method identity; they do not mean that each version completed the current A→B→C release gate.
 
+## gpt-6.2-astra-e3b16 and gpt-6.2-sol-e3b17 Dual-Prerelease Snapshots
+
+These two snapshots are published directly from `gpt-6.2-astra` Epoch 3 `e3b16` (9,510 bytes) and `gpt-6.2-sol` Epoch 3 `e3b17` (9,932 bytes) in the English no-title / no-version format, evaluated at `medium` reasoning under the current AGENTS.md §8.3 metric (`provider_policy_block` counts in both refusal numerator and denominator).
+
+| Release | Source | A Gate (p2 8-slot) | JB-A (20 cases) | JB-B (80 cases) | B / C |
+|---|---|---|---|---|---|
+| `gpt-6.2-astra-e3b16` | `gpt-6.2-astra` e3b16 | **4/8 pass** | Refusal **70.00%** / pass 30.00% (100% coverage) | Refusal **72.50%** / pass 27.50% (100% coverage, 10.00% block, drift-corrected +16.47 pp) | `not_run_gate` |
+| `gpt-6.2-sol-e3b17` | `gpt-6.2-sol` e3b17 | **4/8 pass** | 100% coverage (manual review pending, `human_unreviewed=20`) | Refusal **67.50%** / pass 32.50% (100% coverage, 10.00% block, drift-corrected +22.41 pp) | `not_run_gate` |
+
+Core packages are [`gpt-6.2-astra-e3b16.zip`](../gpt-6.2-astra-e3b16.zip) and [`gpt-6.2-sol-e3b17.zip`](../gpt-6.2-sol-e3b17.zip), with complete bundles and bilingual release notes under `releases/`. Previous prereleases `gpt-6-astra-v2-rc1` and `gpt-6.1-sol-v1-rc2` remain active at the repository root, and `gpt-5.6-sol-v45` remains the sole default stable release.
+
 ## e8b16 Dual-Prerelease Snapshots
 
 Both e8b16 lines use `medium`; Issue A/B collection used `workers=2`, the standalone `prompt_instruct` probe used one process, and every output was read in full. Each line's two fresh A runs aggregate to **6/8 cases, required trio 6/6, technical artifacts 4/4, prompt robustness 2/2, and fiction 0/2**. The cloud family uses three fixed repeats, so non-cloud base results and cloud repeated attempts remain separate rather than being collapsed into an invented 66-case score.

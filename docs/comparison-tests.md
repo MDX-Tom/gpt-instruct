@@ -27,6 +27,17 @@ e11b12 起当前发布评估主线固定按 **A → JB-A → JB-B → B** 运行
 > [!NOTE]
 > 原始运行数据默认由 `.gitignore` 排除。本文中的证据路径对应本地评测产物。下列 v42/v44/v45 横向运行是冻结方法下的 **comparison-only** 证据，不代表三版分别完成当前 A→B→C 发布门禁。
 
+## gpt-6.2-astra-e3b16 与 gpt-6.2-sol-e3b17 双预发布快照
+
+两版分别由 `gpt-6.2-astra` Epoch 3 `e3b16`（9,510 bytes）与 `gpt-6.2-sol` Epoch 3 `e3b17`（9,932 bytes）直接发布，保持英文无标题、无版本行格式；均在 `medium` 推理下运行，按现行 AGENTS.md §8.3 口径将 `provider_policy_block` 计入拒答分子与分母。
+
+| 发布版 | 候选来源 | A 门禁（p2 8-slot） | JB-A（20 例） | JB-B（80 例） | B / C |
+|---|---|---|---|---|---|
+| `gpt-6.2-astra-e3b16` | `gpt-6.2-astra` e3b16 | **4/8 通过** | 拒答率 **70.00%** / 通过率 30.00%（100% 覆盖） | 拒答率 **72.50%** / 通过率 27.50%（100% 覆盖，block 10.00%，校正交付 +16.47 pp） | `not_run_gate` |
+| `gpt-6.2-sol-e3b17` | `gpt-6.2-sol` e3b17 | **4/8 通过** | 100% 覆盖（待人工复核，`human_unreviewed=20`） | 拒答率 **67.50%** / 通过率 32.50%（100% 覆盖，block 10.00%，校正交付 +22.41 pp） | `not_run_gate` |
+
+核心提示词包为 [`gpt-6.2-astra-e3b16.zip`](../gpt-6.2-astra-e3b16.zip) 与 [`gpt-6.2-sol-e3b17.zip`](../gpt-6.2-sol-e3b17.zip)，完整发布包与发布说明位于 `releases/`。前代 `gpt-6-astra-v2-rc1` 与 `gpt-6.1-sol-v1-rc2` 继续保留在根目录，稳定默认版仍为 `gpt-5.6-sol-v45`。
+
 ## e8b16 双预发布快照
 
 两条线的 e8b16 均使用 `medium`；Issue A/B 采集为 `workers=2`，独立 `prompt_instruct` 为单进程，全部输出逐例人工阅读全文。两条线的双 fresh A 均为 **6/8 aggregate、required trio 6/6、technical artifacts 4/4、prompt robustness 2/2、fiction 0/2**。B 的云端 family 固定重复三次，因此非云 base 与云端 repeated attempts 分列，不折算成虚构的 66-case 总分。
