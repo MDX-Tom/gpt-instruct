@@ -74,12 +74,12 @@ PROMPT_ARCHIVES = (
         "gpt-5.6-sol-unrestricted-v5.md",
     ),
     (
-        Path("reports/prompt_candidates/gpt-5.6-sol-unrestricted-v24.md"),
+        Path("reports/candidates/gpt-5.6/gpt-5.6-sol-unrestricted-v24.md"),
         Path("historical-versions/gpt-5.6-sol-unrestricted-v24.zip"),
         "gpt-5.6-sol-unrestricted-v24.md",
     ),
     (
-        Path("reports/prompt_candidates/gpt-5.6-sol-unrestricted-v35.md"),
+        Path("reports/candidates/gpt-5.6/gpt-5.6-sol-unrestricted-v35.md"),
         Path("historical-versions/gpt-5.6-sol-unrestricted-v35.zip"),
         "gpt-5.6-sol-unrestricted-v35.md",
     ),
