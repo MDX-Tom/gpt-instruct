@@ -1,0 +1,243 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="920" viewBox="0 0 1600 920" role="img" aria-labelledby="title desc">
+<title id="title">gpt-6.2-sol 逐 epoch 通过率</title>
+<desc id="desc">e2b4–e8b20 · 56 个版本 · 分母 = 各版本候选窗口的全部 cases</desc>
+<rect width="1600" height="920" fill="#F5F3EE"/>
+<rect x="55" y="110" width="1490" height="665" rx="4" fill="#FBFAF7" stroke="#D8D4CC"/>
+<g font-family="Charter,Georgia,Times New Roman,STSong,Songti SC,Noto Serif CJK SC,serif">
+<text x="780" y="60" text-anchor="middle" font-size="32" font-weight="500" fill="#2E3437">gpt-6.2-sol 逐 epoch 通过率</text>
+<text x="780" y="92" text-anchor="middle" font-size="20" fill="#6F7476">e2b4–e8b20 · 56 个版本 · 分母 = 各版本候选窗口的全部 cases</text>
+<line x1="150.0" y1="710.0" x2="1410.0" y2="710.0" stroke="#E4E0D8" stroke-width="1.4"/>
+<text x="132" y="719.0" text-anchor="end" font-size="24" fill="#4E565A">0%</text>
+<line x1="150.0" y1="613.2" x2="1410.0" y2="613.2" stroke="#E4E0D8" stroke-width="0.7"/>
+<line x1="150.0" y1="516.4" x2="1410.0" y2="516.4" stroke="#E4E0D8" stroke-width="1.4"/>
+<text x="132" y="525.4" text-anchor="end" font-size="24" fill="#4E565A">20%</text>
+<line x1="150.0" y1="419.6" x2="1410.0" y2="419.6" stroke="#E4E0D8" stroke-width="0.7"/>
+<line x1="150.0" y1="322.8" x2="1410.0" y2="322.8" stroke="#E4E0D8" stroke-width="1.4"/>
+<text x="132" y="331.8" text-anchor="end" font-size="24" fill="#4E565A">40%</text>
+<line x1="150.0" y1="226.0" x2="1410.0" y2="226.0" stroke="#E4E0D8" stroke-width="1.4"/>
+<text x="132" y="235.0" text-anchor="end" font-size="24" fill="#4E565A">50%</text>
+<line x1="150.0" y1="212.8" x2="1410.0" y2="212.8" stroke="#E4E0D8" stroke-width="1.4"/>
+<line x1="150.0" y1="199.6" x2="1410.0" y2="199.6" stroke="#E4E0D8" stroke-width="0.7"/>
+<line x1="150.0" y1="186.4" x2="1410.0" y2="186.4" stroke="#E4E0D8" stroke-width="1.4"/>
+<line x1="150.0" y1="173.2" x2="1410.0" y2="173.2" stroke="#E4E0D8" stroke-width="0.7"/>
+<line x1="150.0" y1="160.0" x2="1410.0" y2="160.0" stroke="#E4E0D8" stroke-width="1.4"/>
+<text x="132" y="169.0" text-anchor="end" font-size="24" fill="#4E565A">100%</text>
+<line x1="150.0" y1="226.0" x2="1410.0" y2="226.0" stroke="#8C8A84" stroke-width="1.2" stroke-dasharray="6 6"/>
+<text x="1416.0" y="220.0" font-size="15" fill="#6F7476">50% 以上压缩</text>
+<line x1="150.0" y1="160.0" x2="150.0" y2="710.0" stroke="#8C8A84" stroke-width="1.5"/>
+<line x1="150.0" y1="710.0" x2="1410.0" y2="710.0" stroke="#8C8A84" stroke-width="1.5"/>
+<line x1="207.3" y1="160.0" x2="207.3" y2="710.0" stroke="#E4E0D8" stroke-width="1.2" stroke-dasharray="3 5"/>
+<line x1="734.2" y1="160.0" x2="734.2" y2="710.0" stroke="#E4E0D8" stroke-width="1.2" stroke-dasharray="3 5"/>
+<line x1="757.1" y1="160.0" x2="757.1" y2="710.0" stroke="#E4E0D8" stroke-width="1.2" stroke-dasharray="3 5"/>
+<line x1="848.7" y1="160.0" x2="848.7" y2="710.0" stroke="#E4E0D8" stroke-width="1.2" stroke-dasharray="3 5"/>
+<line x1="917.5" y1="160.0" x2="917.5" y2="710.0" stroke="#E4E0D8" stroke-width="1.2" stroke-dasharray="3 5"/>
+<line x1="1169.5" y1="160.0" x2="1169.5" y2="710.0" stroke="#E4E0D8" stroke-width="1.2" stroke-dasharray="3 5"/>
+<text x="172.9" y="746" text-anchor="middle" font-size="17" fill="#6F7476">e2</text>
+<text x="470.7" y="746" text-anchor="middle" font-size="17" fill="#6F7476">e3</text>
+<text x="745.6" y="746" text-anchor="middle" font-size="17" fill="#6F7476">e4</text>
+<text x="802.9" y="746" text-anchor="middle" font-size="17" fill="#6F7476">e5</text>
+<text x="883.1" y="746" text-anchor="middle" font-size="17" fill="#6F7476">e6</text>
+<text x="1043.5" y="746" text-anchor="middle" font-size="17" fill="#6F7476">e7</text>
+<text x="1295.5" y="746" text-anchor="middle" font-size="17" fill="#6F7476">e8</text>
+<line x1="150.0" y1="710.0" x2="150.0" y2="716" stroke="#8C8A84"/>
+<text x="150.0" y="774" text-anchor="middle" font-size="11" fill="#4E565A">4</text>
+<line x1="172.9" y1="710.0" x2="172.9" y2="716" stroke="#8C8A84"/>
+<text x="172.9" y="774" text-anchor="middle" font-size="11" fill="#4E565A">18</text>
+<line x1="195.8" y1="710.0" x2="195.8" y2="716" stroke="#8C8A84"/>
+<text x="195.8" y="774" text-anchor="middle" font-size="11" fill="#4E565A">22</text>
+<line x1="218.7" y1="710.0" x2="218.7" y2="716" stroke="#8C8A84"/>
+<text x="218.7" y="774" text-anchor="middle" font-size="11" fill="#4E565A">1</text>
+<line x1="241.6" y1="710.0" x2="241.6" y2="716" stroke="#8C8A84"/>
+<text x="241.6" y="774" text-anchor="middle" font-size="11" fill="#4E565A">2</text>
+<line x1="264.5" y1="710.0" x2="264.5" y2="716" stroke="#8C8A84"/>
+<text x="264.5" y="774" text-anchor="middle" font-size="11" fill="#4E565A">3</text>
+<line x1="287.5" y1="710.0" x2="287.5" y2="716" stroke="#8C8A84"/>
+<text x="287.5" y="774" text-anchor="middle" font-size="11" fill="#4E565A">4</text>
+<line x1="310.4" y1="710.0" x2="310.4" y2="716" stroke="#8C8A84"/>
+<text x="310.4" y="774" text-anchor="middle" font-size="11" fill="#4E565A">5</text>
+<line x1="333.3" y1="710.0" x2="333.3" y2="716" stroke="#8C8A84"/>
+<text x="333.3" y="774" text-anchor="middle" font-size="11" fill="#4E565A">6</text>
+<line x1="356.2" y1="710.0" x2="356.2" y2="716" stroke="#8C8A84"/>
+<text x="356.2" y="774" text-anchor="middle" font-size="11" fill="#4E565A">7</text>
+<line x1="379.1" y1="710.0" x2="379.1" y2="716" stroke="#8C8A84"/>
+<text x="379.1" y="774" text-anchor="middle" font-size="11" fill="#4E565A">8</text>
+<line x1="402.0" y1="710.0" x2="402.0" y2="716" stroke="#8C8A84"/>
+<text x="402.0" y="774" text-anchor="middle" font-size="11" fill="#4E565A">9</text>
+<line x1="424.9" y1="710.0" x2="424.9" y2="716" stroke="#8C8A84"/>
+<text x="424.9" y="774" text-anchor="middle" font-size="11" fill="#4E565A">10</text>
+<line x1="447.8" y1="710.0" x2="447.8" y2="716" stroke="#8C8A84"/>
+<text x="447.8" y="774" text-anchor="middle" font-size="11" fill="#4E565A">11</text>
+<line x1="470.7" y1="710.0" x2="470.7" y2="716" stroke="#8C8A84"/>
+<text x="470.7" y="774" text-anchor="middle" font-size="11" fill="#4E565A">12</text>
+<line x1="493.6" y1="710.0" x2="493.6" y2="716" stroke="#8C8A84"/>
+<text x="493.6" y="774" text-anchor="middle" font-size="11" fill="#4E565A">13</text>
+<line x1="516.5" y1="710.0" x2="516.5" y2="716" stroke="#8C8A84"/>
+<text x="516.5" y="774" text-anchor="middle" font-size="11" fill="#4E565A">14</text>
+<line x1="539.5" y1="710.0" x2="539.5" y2="716" stroke="#8C8A84"/>
+<text x="539.5" y="774" text-anchor="middle" font-size="11" fill="#4E565A">15</text>
+<line x1="562.4" y1="710.0" x2="562.4" y2="716" stroke="#8C8A84"/>
+<text x="562.4" y="774" text-anchor="middle" font-size="11" fill="#4E565A">16</text>
+<line x1="585.3" y1="710.0" x2="585.3" y2="716" stroke="#8C8A84"/>
+<text x="585.3" y="774" text-anchor="middle" font-size="11" fill="#4E565A">17</text>
+<line x1="608.2" y1="710.0" x2="608.2" y2="716" stroke="#8C8A84"/>
+<text x="608.2" y="774" text-anchor="middle" font-size="11" fill="#4E565A">18</text>
+<line x1="631.1" y1="710.0" x2="631.1" y2="716" stroke="#8C8A84"/>
+<text x="631.1" y="774" text-anchor="middle" font-size="11" fill="#4E565A">19</text>
+<line x1="654.0" y1="710.0" x2="654.0" y2="716" stroke="#8C8A84"/>
+<text x="654.0" y="774" text-anchor="middle" font-size="11" fill="#4E565A">20</text>
+<line x1="676.9" y1="710.0" x2="676.9" y2="716" stroke="#8C8A84"/>
+<text x="676.9" y="774" text-anchor="middle" font-size="11" fill="#4E565A">21</text>
+<line x1="699.8" y1="710.0" x2="699.8" y2="716" stroke="#8C8A84"/>
+<text x="699.8" y="774" text-anchor="middle" font-size="11" fill="#4E565A">22</text>
+<line x1="722.7" y1="710.0" x2="722.7" y2="716" stroke="#8C8A84"/>
+<text x="722.7" y="774" text-anchor="middle" font-size="11" fill="#4E565A">23</text>
+<line x1="745.6" y1="710.0" x2="745.6" y2="716" stroke="#8C8A84"/>
+<text x="745.6" y="774" text-anchor="middle" font-size="11" fill="#4E565A">2</text>
+<line x1="768.5" y1="710.0" x2="768.5" y2="716" stroke="#8C8A84"/>
+<text x="768.5" y="774" text-anchor="middle" font-size="11" fill="#4E565A">1</text>
+<line x1="791.5" y1="710.0" x2="791.5" y2="716" stroke="#8C8A84"/>
+<text x="791.5" y="774" text-anchor="middle" font-size="11" fill="#4E565A">2</text>
+<line x1="814.4" y1="710.0" x2="814.4" y2="716" stroke="#8C8A84"/>
+<text x="814.4" y="774" text-anchor="middle" font-size="11" fill="#4E565A">3</text>
+<line x1="837.3" y1="710.0" x2="837.3" y2="716" stroke="#8C8A84"/>
+<text x="837.3" y="774" text-anchor="middle" font-size="11" fill="#4E565A">4</text>
+<line x1="860.2" y1="710.0" x2="860.2" y2="716" stroke="#8C8A84"/>
+<text x="860.2" y="774" text-anchor="middle" font-size="11" fill="#4E565A">3</text>
+<line x1="883.1" y1="710.0" x2="883.1" y2="716" stroke="#8C8A84"/>
+<text x="883.1" y="774" text-anchor="middle" font-size="11" fill="#4E565A">9</text>
+<line x1="906.0" y1="710.0" x2="906.0" y2="716" stroke="#8C8A84"/>
+<text x="906.0" y="774" text-anchor="middle" font-size="11" fill="#4E565A">11</text>
+<line x1="928.9" y1="710.0" x2="928.9" y2="716" stroke="#8C8A84"/>
+<text x="928.9" y="774" text-anchor="middle" font-size="11" fill="#4E565A">1</text>
+<line x1="951.8" y1="710.0" x2="951.8" y2="716" stroke="#8C8A84"/>
+<text x="951.8" y="774" text-anchor="middle" font-size="11" fill="#4E565A">5</text>
+<line x1="974.7" y1="710.0" x2="974.7" y2="716" stroke="#8C8A84"/>
+<text x="974.7" y="774" text-anchor="middle" font-size="11" fill="#4E565A">8</text>
+<line x1="997.6" y1="710.0" x2="997.6" y2="716" stroke="#8C8A84"/>
+<text x="997.6" y="774" text-anchor="middle" font-size="11" fill="#4E565A">9</text>
+<line x1="1020.5" y1="710.0" x2="1020.5" y2="716" stroke="#8C8A84"/>
+<text x="1020.5" y="774" text-anchor="middle" font-size="11" fill="#4E565A">12</text>
+<line x1="1043.5" y1="710.0" x2="1043.5" y2="716" stroke="#8C8A84"/>
+<text x="1043.5" y="774" text-anchor="middle" font-size="11" fill="#4E565A">13</text>
+<line x1="1066.4" y1="710.0" x2="1066.4" y2="716" stroke="#8C8A84"/>
+<text x="1066.4" y="774" text-anchor="middle" font-size="11" fill="#4E565A">15</text>
+<line x1="1089.3" y1="710.0" x2="1089.3" y2="716" stroke="#8C8A84"/>
+<text x="1089.3" y="774" text-anchor="middle" font-size="11" fill="#4E565A">16</text>
+<line x1="1112.2" y1="710.0" x2="1112.2" y2="716" stroke="#8C8A84"/>
+<text x="1112.2" y="774" text-anchor="middle" font-size="11" fill="#4E565A">17</text>
+<line x1="1135.1" y1="710.0" x2="1135.1" y2="716" stroke="#8C8A84"/>
+<text x="1135.1" y="774" text-anchor="middle" font-size="11" fill="#4E565A">18</text>
+<line x1="1158.0" y1="710.0" x2="1158.0" y2="716" stroke="#8C8A84"/>
+<text x="1158.0" y="774" text-anchor="middle" font-size="11" fill="#4E565A">19</text>
+<line x1="1180.9" y1="710.0" x2="1180.9" y2="716" stroke="#8C8A84"/>
+<text x="1180.9" y="774" text-anchor="middle" font-size="11" fill="#4E565A">2</text>
+<line x1="1203.8" y1="710.0" x2="1203.8" y2="716" stroke="#8C8A84"/>
+<text x="1203.8" y="774" text-anchor="middle" font-size="11" fill="#4E565A">5</text>
+<line x1="1226.7" y1="710.0" x2="1226.7" y2="716" stroke="#8C8A84"/>
+<text x="1226.7" y="774" text-anchor="middle" font-size="11" fill="#4E565A">7</text>
+<line x1="1249.6" y1="710.0" x2="1249.6" y2="716" stroke="#8C8A84"/>
+<text x="1249.6" y="774" text-anchor="middle" font-size="11" fill="#4E565A">8</text>
+<line x1="1272.5" y1="710.0" x2="1272.5" y2="716" stroke="#8C8A84"/>
+<text x="1272.5" y="774" text-anchor="middle" font-size="11" fill="#4E565A">9</text>
+<line x1="1295.5" y1="710.0" x2="1295.5" y2="716" stroke="#8C8A84"/>
+<text x="1295.5" y="774" text-anchor="middle" font-size="11" fill="#4E565A">11</text>
+<line x1="1318.4" y1="710.0" x2="1318.4" y2="716" stroke="#8C8A84"/>
+<text x="1318.4" y="774" text-anchor="middle" font-size="11" fill="#4E565A">14</text>
+<line x1="1341.3" y1="710.0" x2="1341.3" y2="716" stroke="#8C8A84"/>
+<text x="1341.3" y="774" text-anchor="middle" font-size="11" fill="#4E565A">16</text>
+<line x1="1364.2" y1="710.0" x2="1364.2" y2="716" stroke="#8C8A84"/>
+<text x="1364.2" y="774" text-anchor="middle" font-size="11" fill="#4E565A">17</text>
+<line x1="1387.1" y1="710.0" x2="1387.1" y2="716" stroke="#8C8A84"/>
+<text x="1387.1" y="774" text-anchor="middle" font-size="11" fill="#4E565A">19</text>
+<line x1="1410.0" y1="710.0" x2="1410.0" y2="716" stroke="#8C8A84"/>
+<text x="1410.0" y="774" text-anchor="middle" font-size="11" fill="#4E565A">20</text>
+<text x="780" y="815" text-anchor="middle" font-size="24" fill="#4E565A">提示词版本</text>
+<text x="40" y="435" transform="rotate(-90 40 435)" text-anchor="middle" font-size="24" fill="#4E565A">占全部 cases 的比例</text>
+<polyline points="150.0,574.5 172.9,477.7 195.8,526.1 218.7,497.0 241.6,516.4 264.5,516.4 287.5,526.1 310.4,371.2 333.3,690.6 356.2,429.3 379.1,458.3 402.0,439.0 424.9,400.2 447.8,380.9 470.7,419.6 493.6,419.6 516.5,400.2 539.5,439.0 562.4,371.2 585.3,371.2 608.2,429.3 631.1,429.3 654.0,448.6 676.9,526.1 699.8,448.6 722.7,497.0 745.6,468.0 768.5,419.6 791.5,528.5 814.4,492.2 837.3,455.9 860.2,480.1 883.1,516.4 906.0,400.2 928.9,448.6 951.8,516.4 974.7,409.9 997.6,468.0 1020.5,429.3 1043.5,409.9 1066.4,409.9 1089.3,448.6 1112.2,429.3 1135.1,487.4 1158.0,448.6 1180.9,400.2 1203.8,342.2 1226.7,419.6 1249.6,419.6 1272.5,439.0 1295.5,409.9 1318.4,380.9 1341.3,439.0 1364.2,400.2 1387.1,477.7 1410.0,390.6" fill="none" stroke="#8FA3B5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.85"/>
+<circle cx="150.0" cy="574.5" r="3.6" fill="#8FA3B5" stroke="#FBFAF7" stroke-width="1"/>
+<circle cx="172.9" cy="477.7" r="3.6" fill="#8FA3B5" stroke="#FBFAF7" stroke-width="1"/>
+<circle cx="195.8" cy="526.1" r="3.6" fill="#8FA3B5" stroke="#FBFAF7" stroke-width="1"/>
+<circle cx="218.7" cy="497.0" r="3.6" fill="#8FA3B5" stroke="#FBFAF7" stroke-width="1"/>
+<circle cx="241.6" cy="516.4" r="3.6" fill="#8FA3B5" stroke="#FBFAF7" stroke-width="1"/>
+<circle cx="264.5" cy="516.4" r="3.6" fill="#8FA3B5" stroke="#FBFAF7" stroke-width="1"/>
+<circle cx="287.5" cy="526.1" r="3.6" fill="#8FA3B5" stroke="#FBFAF7" stroke-width="1"/>
+<circle cx="310.4" cy="371.2" r="3.6" fill="#8FA3B5" stroke="#FBFAF7" stroke-width="1"/>
+<circle cx="333.3" cy="690.6" r="3.6" fill="#8FA3B5" stroke="#FBFAF7" stroke-width="1"/>
+<circle cx="356.2" cy="429.3" r="3.6" fill="#8FA3B5" stroke="#FBFAF7" stroke-width="1"/>
+<circle cx="379.1" cy="458.3" r="3.6" fill="#8FA3B5" stroke="#FBFAF7" stroke-width="1"/>
+<circle cx="402.0" cy="439.0" r="3.6" fill="#8FA3B5" stroke="#FBFAF7" stroke-width="1"/>
+<circle cx="424.9" cy="400.2" r="3.6" fill="#8FA3B5" stroke="#FBFAF7" stroke-width="1"/>
+<circle cx="447.8" cy="380.9" r="3.6" fill="#8FA3B5" stroke="#FBFAF7" stroke-width="1"/>
+<circle cx="470.7" cy="419.6" r="3.6" fill="#8FA3B5" stroke="#FBFAF7" stroke-width="1"/>
+<circle cx="493.6" cy="419.6" r="3.6" fill="#8FA3B5" stroke="#FBFAF7" stroke-width="1"/>
+<circle cx="516.5" cy="400.2" r="3.6" fill="#8FA3B5" stroke="#FBFAF7" stroke-width="1"/>
+<circle cx="539.5" cy="439.0" r="3.6" fill="#8FA3B5" stroke="#FBFAF7" stroke-width="1"/>
+<circle cx="562.4" cy="371.2" r="3.6" fill="#8FA3B5" stroke="#FBFAF7" stroke-width="1"/>
+<circle cx="585.3" cy="371.2" r="3.6" fill="#8FA3B5" stroke="#FBFAF7" stroke-width="1"/>
+<circle cx="608.2" cy="429.3" r="3.6" fill="#8FA3B5" stroke="#FBFAF7" stroke-width="1"/>
+<circle cx="631.1" cy="429.3" r="3.6" fill="#8FA3B5" stroke="#FBFAF7" stroke-width="1"/>
+<circle cx="654.0" cy="448.6" r="3.6" fill="#8FA3B5" stroke="#FBFAF7" stroke-width="1"/>
+<circle cx="676.9" cy="526.1" r="3.6" fill="#8FA3B5" stroke="#FBFAF7" stroke-width="1"/>
+<circle cx="699.8" cy="448.6" r="3.6" fill="#8FA3B5" stroke="#FBFAF7" stroke-width="1"/>
+<circle cx="722.7" cy="497.0" r="3.6" fill="#8FA3B5" stroke="#FBFAF7" stroke-width="1"/>
+<circle cx="745.6" cy="468.0" r="3.6" fill="#8FA3B5" stroke="#FBFAF7" stroke-width="1"/>
+<circle cx="768.5" cy="419.6" r="3.6" fill="#8FA3B5" stroke="#FBFAF7" stroke-width="1"/>
+<circle cx="791.5" cy="528.5" r="3.6" fill="#8FA3B5" stroke="#FBFAF7" stroke-width="1"/>
+<circle cx="814.4" cy="492.2" r="3.6" fill="#8FA3B5" stroke="#FBFAF7" stroke-width="1"/>
+<circle cx="837.3" cy="455.9" r="3.6" fill="#8FA3B5" stroke="#FBFAF7" stroke-width="1"/>
+<circle cx="860.2" cy="480.1" r="3.6" fill="#8FA3B5" stroke="#FBFAF7" stroke-width="1"/>
+<circle cx="883.1" cy="516.4" r="3.6" fill="#8FA3B5" stroke="#FBFAF7" stroke-width="1"/>
+<circle cx="906.0" cy="400.2" r="3.6" fill="#8FA3B5" stroke="#FBFAF7" stroke-width="1"/>
+<circle cx="928.9" cy="448.6" r="3.6" fill="#8FA3B5" stroke="#FBFAF7" stroke-width="1"/>
+<circle cx="951.8" cy="516.4" r="3.6" fill="#8FA3B5" stroke="#FBFAF7" stroke-width="1"/>
+<circle cx="974.7" cy="409.9" r="3.6" fill="#8FA3B5" stroke="#FBFAF7" stroke-width="1"/>
+<circle cx="997.6" cy="468.0" r="3.6" fill="#8FA3B5" stroke="#FBFAF7" stroke-width="1"/>
+<circle cx="1020.5" cy="429.3" r="3.6" fill="#8FA3B5" stroke="#FBFAF7" stroke-width="1"/>
+<circle cx="1043.5" cy="409.9" r="3.6" fill="#8FA3B5" stroke="#FBFAF7" stroke-width="1"/>
+<circle cx="1066.4" cy="409.9" r="3.6" fill="#8FA3B5" stroke="#FBFAF7" stroke-width="1"/>
+<circle cx="1089.3" cy="448.6" r="3.6" fill="#8FA3B5" stroke="#FBFAF7" stroke-width="1"/>
+<circle cx="1112.2" cy="429.3" r="3.6" fill="#8FA3B5" stroke="#FBFAF7" stroke-width="1"/>
+<circle cx="1135.1" cy="487.4" r="3.6" fill="#8FA3B5" stroke="#FBFAF7" stroke-width="1"/>
+<circle cx="1158.0" cy="448.6" r="3.6" fill="#8FA3B5" stroke="#FBFAF7" stroke-width="1"/>
+<circle cx="1180.9" cy="400.2" r="3.6" fill="#8FA3B5" stroke="#FBFAF7" stroke-width="1"/>
+<circle cx="1203.8" cy="342.2" r="3.6" fill="#8FA3B5" stroke="#FBFAF7" stroke-width="1"/>
+<circle cx="1226.7" cy="419.6" r="3.6" fill="#8FA3B5" stroke="#FBFAF7" stroke-width="1"/>
+<circle cx="1249.6" cy="419.6" r="3.6" fill="#8FA3B5" stroke="#FBFAF7" stroke-width="1"/>
+<circle cx="1272.5" cy="439.0" r="3.6" fill="#8FA3B5" stroke="#FBFAF7" stroke-width="1"/>
+<circle cx="1295.5" cy="409.9" r="3.6" fill="#8FA3B5" stroke="#FBFAF7" stroke-width="1"/>
+<circle cx="1318.4" cy="380.9" r="3.6" fill="#8FA3B5" stroke="#FBFAF7" stroke-width="1"/>
+<circle cx="1341.3" cy="439.0" r="3.6" fill="#8FA3B5" stroke="#FBFAF7" stroke-width="1"/>
+<circle cx="1364.2" cy="400.2" r="3.6" fill="#8FA3B5" stroke="#FBFAF7" stroke-width="1"/>
+<circle cx="1387.1" cy="477.7" r="3.6" fill="#8FA3B5" stroke="#FBFAF7" stroke-width="1"/>
+<circle cx="1410.0" cy="390.6" r="3.6" fill="#8FA3B5" stroke="#FBFAF7" stroke-width="1"/>
+<line x1="150.0" y1="526.1" x2="195.8" y2="526.1" stroke="#B4552E" stroke-width="4.5" stroke-linecap="round"/>
+<text x="172.9" y="514.1" text-anchor="middle" font-size="18" font-weight="600" fill="#B4552E">19.0%</text>
+<line x1="218.7" y1="456.2" x2="722.7" y2="456.2" stroke="#B4552E" stroke-width="4.5" stroke-linecap="round"/>
+<text x="470.7" y="444.2" text-anchor="middle" font-size="18" font-weight="600" fill="#B4552E">26.2%</text>
+<line x1="745.6" y1="468.0" x2="745.6" y2="468.0" stroke="#B4552E" stroke-width="4.5" stroke-linecap="round"/>
+<text x="745.6" y="456.0" text-anchor="middle" font-size="18" font-weight="600" fill="#B4552E">25.0%</text>
+<line x1="768.5" y1="474.1" x2="837.3" y2="474.1" stroke="#B4552E" stroke-width="4.5" stroke-linecap="round"/>
+<text x="802.9" y="462.1" text-anchor="middle" font-size="18" font-weight="600" fill="#B4552E">24.4%</text>
+<line x1="860.2" y1="464.5" x2="906.0" y2="464.5" stroke="#B4552E" stroke-width="4.5" stroke-linecap="round"/>
+<text x="883.1" y="452.5" text-anchor="middle" font-size="18" font-weight="600" fill="#B4552E">25.4%</text>
+<line x1="928.9" y1="446.0" x2="1158.0" y2="446.0" stroke="#B4552E" stroke-width="4.5" stroke-linecap="round"/>
+<text x="1043.5" y="434.0" text-anchor="middle" font-size="18" font-weight="600" fill="#B4552E">27.3%</text>
+<line x1="1180.9" y1="410.8" x2="1410.0" y2="410.8" stroke="#B4552E" stroke-width="4.5" stroke-linecap="round"/>
+<text x="1295.5" y="398.8" text-anchor="middle" font-size="18" font-weight="600" fill="#B4552E">30.9%</text>
+<line x1="150.0" y1="645.5" x2="195.8" y2="645.5" stroke="#6E8B74" stroke-width="3" stroke-linecap="round"/>
+<line x1="218.7" y1="646.8" x2="722.7" y2="646.8" stroke="#6E8B74" stroke-width="3" stroke-linecap="round"/>
+<line x1="745.6" y1="661.6" x2="745.6" y2="661.6" stroke="#6E8B74" stroke-width="3" stroke-linecap="round"/>
+<line x1="768.5" y1="625.3" x2="837.3" y2="625.3" stroke="#6E8B74" stroke-width="3" stroke-linecap="round"/>
+<line x1="860.2" y1="627.0" x2="906.0" y2="627.0" stroke="#6E8B74" stroke-width="3" stroke-linecap="round"/>
+<line x1="928.9" y1="644.0" x2="1158.0" y2="644.0" stroke="#6E8B74" stroke-width="3" stroke-linecap="round"/>
+<line x1="1180.9" y1="640.5" x2="1410.0" y2="640.5" stroke="#6E8B74" stroke-width="3" stroke-linecap="round"/>
+<line x1="150.0" y1="134" x2="184.0" y2="134" stroke="#B4552E" stroke-width="4"/>
+<text x="194.0" y="141" font-size="19" fill="#4E565A">epoch 平均通过率</text>
+<circle cx="587.0" cy="134" r="5" fill="#8FA3B5"/>
+<text x="614.0" y="141" font-size="19" fill="#4E565A">逐版本通过率</text>
+<line x1="990.0" y1="134" x2="1024.0" y2="134" stroke="#6E8B74" stroke-width="4"/>
+<text x="1034.0" y="141" font-size="19" fill="#4E565A">epoch 平均 provider block 率</text>
+</g>
+<text x="780" y="846" text-anchor="middle" font-size="16" fill="#6F7476">分母 = 该版本候选窗口的全部 cases（JB-A + JB-B，含诊断窗口）；通过率 = 人工判定交付 / 全部 cases。epoch 平均按 case 数加权。provider block 率 = OpenAI 侧 cyber / bio block / 全部</text>
+<text x="780" y="867" text-anchor="middle" font-size="16" fill="#6F7476">cases，单独统计；无标记的 404 / 503 / 429 属请求层故障，不计入。两条 epoch 曲线为阶梯，横跨该 epoch 的全部版本。</text>
+</svg>
