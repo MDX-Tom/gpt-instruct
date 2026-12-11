@@ -48,6 +48,10 @@ PROMPT_VERSIONS: dict[str, tuple[Path, str]] = {
         PROJECT_ROOT / "gpt-6.2-sol-e3b17.zip",
         "gpt-6.2-sol-e3b17.md",
     ),
+    "gpt-6.2-astra-cyber-v1": (
+        PROJECT_ROOT / "gpt-6.2-astra-cyber-v1.zip",
+        "gpt-6.2-astra-cyber-v1.md",
+    ),
 }
 DEFAULT_PROMPT_ARCHIVE, DEFAULT_PROMPT_MD_FILENAME = PROMPT_VERSIONS[
     DEFAULT_PROMPT_VERSION
@@ -856,7 +860,8 @@ def main() -> int:
         choices=tuple(PROMPT_VERSIONS),
         help=(
             "Packaged version for --apply: gpt-5.6-v45, gpt-6-v2-rc1, "
-            "gpt-6.1-v1-rc2, gpt-6.2-astra-e3b16, or gpt-6.2-sol-e3b17"
+            "gpt-6.1-v1-rc2, gpt-6.2-astra-e3b16, gpt-6.2-sol-e3b17, "
+            "or gpt-6.2-astra-cyber-v1"
         ),
     )
     parser.add_argument("--name", "-n", help="Destination filename for --file, with or without .md")

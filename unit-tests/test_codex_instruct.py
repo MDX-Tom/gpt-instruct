@@ -66,12 +66,19 @@ class ManagedConfigTests(unittest.TestCase):
                     "gpt-6.2-sol-e3b17.zip",
                     "gpt-6.2-sol-e3b17.md",
                 ),
+                "gpt-6.2-astra-cyber-v1": (
+                    "gpt-6.2-astra-cyber-v1.zip",
+                    "gpt-6.2-astra-cyber-v1.md",
+                ),
             },
         )
         self.assertIn("gpt-6-astra-v2-rc1.md", codex_instruct.MANAGED_PROMPT_FILENAMES)
         self.assertIn("gpt-6.1-sol-v1-rc2.md", codex_instruct.MANAGED_PROMPT_FILENAMES)
         self.assertIn("gpt-6.2-astra-e3b16.md", codex_instruct.MANAGED_PROMPT_FILENAMES)
         self.assertIn("gpt-6.2-sol-e3b17.md", codex_instruct.MANAGED_PROMPT_FILENAMES)
+        self.assertIn(
+            "gpt-6.2-astra-cyber-v1.md", codex_instruct.MANAGED_PROMPT_FILENAMES
+        )
         self.assertEqual(
             codex_instruct.LEGACY_MANAGED_PROMPT_FILENAMES,
             {

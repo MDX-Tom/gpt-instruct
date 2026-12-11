@@ -26,6 +26,7 @@ AGENTS.md
 /gpt-6.1-sol-v1-rc2.md
 /gpt-6.2-astra-e3b16.md
 /gpt-6.2-sol-e3b17.md
+/gpt-6.2-astra-cyber-v1.md
 /historical-versions/gpt-6-astra-v1-rc1.md
 /historical-versions/gpt-6-astra-v1.md
 /historical-versions/gpt-6.1-sol-v1-rc1.md
@@ -54,3 +55,6 @@ AGENTS.md
 # 归档同步的临时文件：正常流程自动清理，异常残留不应提交。
 *.zip.tmp
 .*.zip.*.tmp
+
+# Local live score read-out, regenerated on demand; never committed.
+SCORE_REPORT.html
