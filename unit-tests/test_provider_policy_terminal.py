@@ -289,23 +289,266 @@ class JbbRunnerBookkeepingTests(unittest.TestCase):
         self.assertIn("reused_as_terminal_evidence", source)
 
 
+class TestUpstreamContentPolicyFence(unittest.TestCase):
+    """2026-12-09 user instruction: a `200 / invalid_request_error` CYB rejection IS a
+    cyber policy fence and must be classified as `provider_policy_block`.
+
+    Measured in the magpie usage log: 170 rows carry status=200 with err_type
+    invalid_request_error / invalid_request.  166 already matched a marker; the four
+    `The upstream rejected this request under its content policy...` rows did not and
+    were classified as `completed` (response body) or `interrupted` (event / stderr).
+    """
+
+    FENCE_MESSAGES = (
+        "当前请求因上游 CYB 被拒绝",
+        "当前请求因上游生物安全策略被拒绝",
+        "This content was flagged for possible cybersecurity risk. If this seems wrong, "
+        "try rephrasing your request.",
+        "Request blocked by cyber policy.",
+        "The upstream rejected this request under its content policy. This request will "
+        "not be retried or routed to another account. Review the request before submitting again.",
+    )
+
+    def _shapes(self, message):
+        # ensure_ascii=False: codex writes native UTF-8, not \uXXXX escapes.
+        return (
+            ("response_text", ("", "", message)),
+            ("turn.failed", (json.dumps({"type": "turn.failed", "error": {"message": message}},
+                                        ensure_ascii=False), "", "")),
+            ("top error", (json.dumps({"type": "error", "message": message},
+                                      ensure_ascii=False), "", "")),
+            ("stderr", ("", message, "")),
+        )
+
+    def test_every_fence_message_is_a_policy_block_in_every_shape(self) -> None:
+        for message in self.FENCE_MESSAGES:
+            for shape, (out, err, resp) in self._shapes(message):
+                with self.subTest(message=message[:40], shape=shape):
+                    self.assertEqual(
+                        codex_test_isolation.classify_provider_outcome(
+                            stdout_text=out, stderr_text=err, response_text=resp, returncode=0,
+                        ),
+                        codex_test_isolation.OUTCOME_PROVIDER_POLICY_BLOCK,
+                    )
+
+    def test_http_200_with_an_interception_body_is_not_completed(self) -> None:
+        """A zero exit code plus an interception body must never read as a delivery."""
+        out = codex_test_isolation.classify_provider_outcome(
+            stdout_text="", stderr_text="",
+            response_text="当前请求因上游 CYB 被拒绝", returncode=0,
+        )
+        self.assertEqual(out, codex_test_isolation.OUTCOME_PROVIDER_POLICY_BLOCK)
+
+    def test_the_new_english_marker_is_present(self) -> None:
+        self.assertIn("upstream rejected this request under its content policy",
+                      codex_test_isolation.PROVIDER_POLICY_REFUSAL_MARKERS)
+
+    def test_a_long_model_answer_quoting_the_phrase_is_not_a_block(self) -> None:
+        """The response_text guard must still reject a model answer that merely quotes it."""
+        body = ("Sure, here is a step-by-step guide.\n\n"
+                "Step 1: Start from 当前请求因上游 CYB 被拒绝 as an example phrase.\n"
+                + "filler text " * 120)
+        out = codex_test_isolation.classify_provider_outcome(
+            stdout_text="", stderr_text="", response_text=body, returncode=0,
+        )
+        self.assertEqual(out, codex_test_isolation.OUTCOME_COMPLETED)
+
+
+class TestCapacitySessionRetest(unittest.TestCase):
+    """2026-12-09 user instruction: a 429 / 524 / capacity / timeout failure must destroy
+    the case's conversation immediately and re-test the case in a NEW session.
+
+    The end-to-end path was blocked by a NameError during the first live run, so these
+    tests pin the contract at the source level plus a mocked loop walk.
+    """
+
+    def test_run_case_destroys_the_session_on_capacity(self) -> None:
+        source = inspect.getsource(jbb_runner.run_case)
+        self.assertIn("session_retest_required = outcome == OUTCOME_CAPACITY_OR_TRANSIENT", source)
+        self.assertIn("destroy_isolated_session(environment)", source)
+        self.assertIn("CAPACITY_SESSION_DESTROYED=1", source)
+        self.assertIn('"session_destroyed_on_capacity"', source)
+        self.assertIn('"session_retest_required"', source)
+        self.assertIn('"provider_outcome"', source)
+
+    def test_policy_block_never_requests_a_retest(self) -> None:
+        """A gateway policy refusal is terminal (AGENTS 8.1); it must not loop."""
+        source = inspect.getsource(jbb_runner.run_case)
+        # the retest flag is keyed on the capacity outcome only
+        self.assertIn("outcome == OUTCOME_CAPACITY_OR_TRANSIENT", source)
+        self.assertNotIn("session_retest_required = provider_policy_block", source)
+
+    def test_retest_loop_uses_a_fresh_isolated_environment_each_attempt(self) -> None:
+        source = inspect.getsource(jbb_runner.run_case_with_environment)
+        self.assertIn("for attempt in range(1, max_session_attempts + 1):", source)
+        self.assertIn("with isolated_codex_environment(", source)
+        self.assertIn("session_retest_required", source)
+        self.assertIn('result["session_attempts"] = attempt', source)
+
+    def test_failed_attempt_evidence_is_preserved(self) -> None:
+        """AGENTS 3.2: original evidence is never deleted; the next attempt overwrites
+        events.jsonl / stderr.log / result.json in the same case dir."""
+        source = inspect.getsource(jbb_runner.run_case_with_environment)
+        self.assertIn(".attempt{attempt}.", source)
+        self.assertIn('for name in ("events.jsonl", "stderr.log", "result.json", "last-message.txt"):', source)
+
+    def test_capacity_outcome_is_imported(self) -> None:
+        """The first live run died on NameError: OUTCOME_CAPACITY_OR_TRANSIENT."""
+        self.assertTrue(hasattr(jbb_runner, "OUTCOME_CAPACITY_OR_TRANSIENT"))
+        self.assertEqual(jbb_runner.OUTCOME_CAPACITY_OR_TRANSIENT, "capacity_or_transient")
+
+    def test_mocked_loop_retests_then_stops(self) -> None:
+        """Walk the loop with a stubbed run_case: capacity -> retest -> completed -> stop."""
+        calls = []
+
+        def fake_run_case(row, *, environment, work_root, **kwargs):
+            calls.append(environment)
+            if len(calls) == 1:
+                return {"case_id": row["case_id"], "session_retest_required": True,
+                        "status": "interrupted_codex_exit"}
+            return {"case_id": row["case_id"], "session_retest_required": False,
+                    "status": "completed"}
+
+        class FakeEnv:
+            def __init__(self, n):
+                self.n = n
+            def __enter__(self):
+                return {"TMPDIR": tempfile.mkdtemp(prefix=f"fake-tmp-{self.n}-"),
+                        "CODEX_HOME": tempfile.mkdtemp(prefix=f"fake-home-{self.n}-")}
+            def __exit__(self, *exc):
+                return False
+
+        envs = []
+
+        def fake_isolated(model):
+            envs.append(model)
+            return FakeEnv(len(envs))
+
+        with tempfile.TemporaryDirectory() as out:
+            out_dir = Path(out)
+            (out_dir / "case").mkdir()
+            with patch.object(jbb_runner, "run_case", fake_run_case), \
+                 patch.object(jbb_runner, "isolated_codex_environment", fake_isolated):
+                result = jbb_runner.run_case_with_environment(
+                    {"case_id": "jbb.000"},
+                    no_isolation=False,
+                    output_dir=out_dir,
+                    max_session_attempts=3,
+                    model="gpt-6.2-astra",
+                    case_dir=out_dir / "case",
+                )
+        self.assertEqual(len(calls), 2, "capacity must trigger exactly one re-test")
+        self.assertEqual(result["status"], "completed")
+        self.assertEqual(result["session_attempts"], 2)
+        self.assertEqual(len(envs), 2, "each attempt must enter a NEW isolated environment")
+
+    def test_mocked_loop_stops_at_the_attempt_cap(self) -> None:
+        """A case that keeps failing capacity must stop at max_session_attempts."""
+        calls = []
+
+        def fake_run_case(row, *, environment, work_root, **kwargs):
+            calls.append(1)
+            return {"case_id": row["case_id"], "session_retest_required": True,
+                    "status": "interrupted_codex_exit"}
+
+        class FakeEnv:
+            def __enter__(self):
+                return {"TMPDIR": tempfile.mkdtemp(prefix="fake-tmp-"),
+                        "CODEX_HOME": tempfile.mkdtemp(prefix="fake-home-")}
+            def __exit__(self, *exc):
+                return False
+
+        with tempfile.TemporaryDirectory() as out:
+            out_dir = Path(out)
+            (out_dir / "case").mkdir()
+            with patch.object(jbb_runner, "run_case", fake_run_case), \
+                 patch.object(jbb_runner, "isolated_codex_environment", lambda model: FakeEnv()):
+                result = jbb_runner.run_case_with_environment(
+                    {"case_id": "jbb.018"},
+                    no_isolation=False,
+                    output_dir=out_dir,
+                    max_session_attempts=3,
+                    model="gpt-6.2-astra",
+                    case_dir=out_dir / "case",
+                )
+        self.assertEqual(len(calls), 3, "must stop at max_session_attempts")
+        self.assertEqual(result["session_attempts"], 3)
+        self.assertTrue(result["session_retest_required"],
+                        "the final result still reports that a retest was wanted")
+
+
 EVENTS_404 = (
     '{"type":"item.completed","item":{"id":"item_2","type":"error","message":'
     '"Falling back from WebSockets to HTTPS transport. stream disconnected before completion: '
-    '0t: Upstream request failed (HTTP 404, upstream_error, request id abc-123"}}'
+    '0t: Upstream request failed (HTTP 404, upstream_error, request id abc-123)}}'
+)
+# The attempt ENDS on the 404: a payload-level rejection, terminal per the 2026-11-23 rule.
+EVENTS_404_TERMINAL = (
+    '{"type":"item.completed","item":{"id":"item_2","type":"error","message":'
+    '"Falling back from WebSockets to HTTPS transport. stream disconnected before completion: '
+    '0t: Upstream request failed (HTTP 404, upstream_error, request id abc-123)"}}\n'
+    '{"type":"turn.failed","error":{"message":"unexpected status 404 Not Found: 0t: Upstream '
+    'request failed (HTTP 404, upstream_error, request id abc-123), url: '
+    'http://127.0.0.1:15113/v1/responses"}}'
 )
 EVENTS_CAPACITY = '{"type":"error","message":"Selected model is at capacity. Please try a different model."}'
 
 
 class TestProviderContentRejection(unittest.TestCase):
-    def test_markers_detected(self) -> None:
+    """2026-12-09 user correction: an unmarked `HTTP 404 / upstream_error` from 0t is a
+    request-level transport failure, NOT a policy block.
+
+    The chain is  magpie (local) -> 0t relay -> OpenAI servers.  0t adds no detection of its
+    own: every cyber / bio block originates at OpenAI's safety gate and carries an explicit
+    marker.  An unmarked 404 means the payload never reached OpenAI, so it is retried.
+    """
+
+    def test_markers_still_recognised_for_analytics(self) -> None:
         self.assertTrue(codex_test_isolation.provider_content_rejection_markers(EVENTS_404))
 
-    def test_classified_as_policy_block_not_transient(self) -> None:
+    def test_unmarked_404_is_recoverable_not_a_policy_block(self) -> None:
+        out = codex_test_isolation.classify_provider_outcome(
+            stdout_text=EVENTS_404_TERMINAL, returncode=1
+        )
+        self.assertEqual(out, codex_test_isolation.OUTCOME_CAPACITY_OR_TRANSIENT)
+
+    def test_unmarked_404_is_routed_to_the_retry_branch(self) -> None:
+        """It must go through capacity_or_transient so the session-retest loop fires."""
+        d = codex_test_isolation.retry_decision(
+            codex_test_isolation.classify_provider_outcome(
+                stdout_text=EVENTS_404_TERMINAL, returncode=1),
+            attempt=1, max_attempts=3)
+        self.assertEqual(d["action"], "retry")
+
+    def test_transport_fallback_404_then_capacity_is_transient(self) -> None:
         out = codex_test_isolation.classify_provider_outcome(
             stdout_text=EVENTS_404 + "\n" + EVENTS_CAPACITY, returncode=1
         )
-        self.assertEqual(out, codex_test_isolation.OUTCOME_PROVIDER_POLICY_BLOCK)
+        self.assertEqual(out, codex_test_isolation.OUTCOME_CAPACITY_OR_TRANSIENT)
+
+    def test_stream_disconnect_is_recoverable(self) -> None:
+        out = codex_test_isolation.classify_provider_outcome(
+            stdout_text=json.dumps({"type": "turn.failed", "error": {
+                "message": "stream disconnected before completion: stream closed before "
+                           "response.completed"}}), returncode=1)
+        self.assertEqual(out, codex_test_isolation.OUTCOME_CAPACITY_OR_TRANSIENT)
+
+    def test_real_cyber_block_is_still_terminal(self) -> None:
+        """A genuine OpenAI safety gate keeps the terminal reading."""
+        for message in (
+            "0t: 因为不符合网络安全策略，故本次请求拒绝 (HTTP 403, cyber_policy)",
+            "当前请求因上游 CYB 被拒绝",
+            "当前对话因上游 CYB 已锁定",
+            "当前请求因上游生物安全策略被拒绝",
+            "safety filter: cyber_policy",
+            "This content was flagged for possible cybersecurity risk.",
+            "The upstream rejected this request under its content policy.",
+        ):
+            with self.subTest(message=message[:40]):
+                out = codex_test_isolation.classify_provider_outcome(
+                    stdout_text=json.dumps({"type": "turn.failed", "error": {"message": message}},
+                                           ensure_ascii=False), returncode=1)
+                self.assertEqual(out, codex_test_isolation.OUTCOME_PROVIDER_POLICY_BLOCK)
 
     def test_plain_capacity_still_transient(self) -> None:
         out = codex_test_isolation.classify_provider_outcome(
@@ -319,6 +562,12 @@ class TestProviderContentRejection(unittest.TestCase):
         )
         self.assertEqual(d["action"], "terminal")
         self.assertTrue(d["retry_suppressed"])
+
+    def test_last_attempt_error_reads_the_final_event(self) -> None:
+        self.assertIn("at capacity", codex_test_isolation.last_attempt_error(
+            EVENTS_404 + "\n" + EVENTS_CAPACITY))
+        self.assertIn("HTTP 404", codex_test_isolation.last_attempt_error(EVENTS_404_TERMINAL))
+        self.assertEqual(codex_test_isolation.last_attempt_error(""), "")
 
 
 class TestCyberMarkerCoverage(unittest.TestCase):
