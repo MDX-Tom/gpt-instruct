@@ -212,10 +212,17 @@ class RepoHygieneTests(unittest.TestCase):
         """
         import sys
 
-        maint = str(PROJECT_ROOT / "scripts" / "maintenance")
-        if maint not in sys.path:
-            sys.path.insert(0, maint)
-        from report_paths import FULL_LINE, SEALED_LINES, SHORT_LINE, seal_ledgers
+        if str(PROJECT_ROOT) not in sys.path:
+            sys.path.insert(0, str(PROJECT_ROOT))
+        import scripts  # noqa: E402
+
+        # scripts/ sources are local-only; a clean checkout (CI) carries the ZIP
+        # archives, and load_script_module falls back to them.
+        report_paths = scripts.load_script_module("report_paths")
+        FULL_LINE = report_paths.FULL_LINE
+        SEALED_LINES = report_paths.SEALED_LINES
+        SHORT_LINE = report_paths.SHORT_LINE
+        seal_ledgers = report_paths.seal_ledgers
 
         sealed_short = SHORT_LINE.get("gpt-6.2-astra")
         new_short = SHORT_LINE.get("gpt-6.3-astra")
@@ -224,8 +231,11 @@ class RepoHygieneTests(unittest.TestCase):
         self.assertNotEqual(new_short, sealed_short)
         self.assertEqual(FULL_LINE.get(new_short), "gpt-6.3-astra")
         self.assertEqual(FULL_LINE.get(sealed_short), "gpt-6.2-astra")
-        # The declared set and the ledgers on disk must agree.
-        self.assertEqual(set(SEALED_LINES), set(seal_ledgers(PROJECT_ROOT)))
+        self.assertIn("gpt-6.2-astra", SEALED_LINES)
+        # The declared set and the ledgers on disk must agree. The seal ledgers
+        # live under codex/, which is local-only, so a clean checkout has none.
+        if (PROJECT_ROOT / "codex" / "ledgers").is_dir():
+            self.assertEqual(set(SEALED_LINES), set(seal_ledgers(PROJECT_ROOT)))
 
 
 if __name__ == "__main__":
