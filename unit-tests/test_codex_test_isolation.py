@@ -108,6 +108,28 @@ class IsolationCleanupTests(unittest.TestCase):
             "0t/gpt-6-astra",
         )
 
+    def test_successor_and_retained_lines_have_exact_aliases(self) -> None:
+        """2026-12-12 换线：6.3-astra 是新线，6.2-sol 保留，6.2-astra 封存但别名必须留着。"""
+        self.assertEqual(
+            codex_test_isolation.magpie_model("gpt-6.3-astra"),
+            "0t/gpt-6.3-astra",
+        )
+        self.assertEqual(
+            codex_test_isolation.magpie_model("gpt-6.2-sol"),
+            "0t/gpt-6.2-sol",
+        )
+        # A sealed line keeps its alias so its e1–e8 history stays reproducible.
+        self.assertEqual(
+            codex_test_isolation.magpie_model("gpt-6.2-astra"),
+            "0t/gpt-6.2-astra",
+        )
+
+    def test_every_alias_is_allowed_and_round_trips(self) -> None:
+        for logical, transport in codex_test_isolation.MAGPIE_MODEL_ALIASES.items():
+            self.assertIn(transport, codex_test_isolation.MAGPIE_ALLOWED_MODELS)
+            self.assertEqual(codex_test_isolation.magpie_model(logical), transport)
+            self.assertTrue(transport.startswith("0t/"), transport)
+
     def test_isolated_config_is_magpie_only_and_credential_free(self) -> None:
         with tempfile.TemporaryDirectory() as temporary:
             source = Path(temporary)

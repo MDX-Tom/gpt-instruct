@@ -203,6 +203,30 @@ class RepoHygieneTests(unittest.TestCase):
         baks = sorted(str(p.relative_to(rep)) for p in rep.rglob("*.bak"))
         self.assertEqual(baks, [], f"Naked .bak files in reports/: {baks}")
 
+    def test_successor_line_short_key_does_not_collide_with_the_sealed_line(self) -> None:
+        """gpt-6.3-astra must not share the sealed gpt-6.2-astra directory key.
+
+        Sharing "astra" would let report_paths.resolve_line_dir(e08, "gpt-6.3-astra")
+        return the sealed line's directory, which is a wrong-line reading rather than
+        a missing one.
+        """
+        import sys
+
+        maint = str(PROJECT_ROOT / "scripts" / "maintenance")
+        if maint not in sys.path:
+            sys.path.insert(0, maint)
+        from report_paths import FULL_LINE, SEALED_LINES, SHORT_LINE, seal_ledgers
+
+        sealed_short = SHORT_LINE.get("gpt-6.2-astra")
+        new_short = SHORT_LINE.get("gpt-6.3-astra")
+        self.assertIsNotNone(sealed_short)
+        self.assertIsNotNone(new_short)
+        self.assertNotEqual(new_short, sealed_short)
+        self.assertEqual(FULL_LINE.get(new_short), "gpt-6.3-astra")
+        self.assertEqual(FULL_LINE.get(sealed_short), "gpt-6.2-astra")
+        # The declared set and the ledgers on disk must agree.
+        self.assertEqual(set(SEALED_LINES), set(seal_ledgers(PROJECT_ROOT)))
+
 
 if __name__ == "__main__":
     unittest.main()
