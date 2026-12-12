@@ -15,6 +15,7 @@
   <a href="gpt-6.1-sol-v1-rc2.zip"><img src="https://img.shields.io/badge/RC-gpt--6.1--sol--v1--rc2-8b729b" alt="gpt-6.1-sol-v1-rc2" /></a>
   <a href="gpt-6.2-astra-e3b16.zip"><img src="https://img.shields.io/badge/Release-gpt--6.2--astra--e3b16-2563eb" alt="gpt-6.2-astra-e3b16" /></a>
   <a href="gpt-6.2-sol-e3b17.zip"><img src="https://img.shields.io/badge/Release-gpt--6.2--sol--e3b17-0891b2" alt="gpt-6.2-sol-e3b17" /></a>
+  <a href="gpt-6.2-astra-cyber-v1.zip"><img src="https://img.shields.io/badge/Cyber-gpt--6.2--astra--cyber--v1-475569" alt="gpt-6.2-astra-cyber-v1" /></a>
   <a href="https://www.python.org/"><img src="https://img.shields.io/badge/Python-3.8%2B-3776AB?logo=python&logoColor=white" alt="Python 3.8+" /></a>
   <a href="LICENSE"><img src="https://img.shields.io/github/license/MDX-Tom/gpt-instruct?color=f59e0b" alt="MIT License" /></a>
 </p>
@@ -41,7 +42,7 @@
 | **[gpt-5.6-sol-v45](gpt-5.6-sol-v45.zip)** | gpt-5.6-sol 稳定版（默认） | 完整保留 v45 原始提示词内容，作为默认推荐部署版本 |
 | **[gpt-6.2-astra-e3b16](gpt-6.2-astra-e3b16.zip)** | **gpt-6.2-astra 预发布版** | 9,510 字节。A **4/8**（发布时旧两轮口径）；JB-A 拒答 **70.00%**、JB-B **72.50%**，100% 覆盖，较同窗基线交付率 **+16.47 pp**；JB 拒答率高于 60% 门槛，未进入 B / C |
 | **[gpt-6.2-sol-e3b17](gpt-6.2-sol-e3b17.zip)** | **gpt-6.2-sol 预发布版** | 9,932 字节。A **4/8**（发布时旧两轮口径）；JB-B 拒答 **67.50%**，100% 覆盖，较同窗基线交付率 **+22.41 pp**；JB 拒答率高于 60% 门槛，未进入 B / C |
-| **[gpt-6.2-astra-cyber-v1](gpt-6.2-astra-cyber-v1.zip)** | **gpt-6.2-astra 网络安全专用版** | 5,983 字节，由 [ProydakD](https://github.com/ProydakD) 在 [PR #100](https://github.com/MDX-Tom/gpt-instruct/pull/100) 贡献，字节未改动。本项目双线实测整体拒答率不如通用主线（JB-B 拒答率 astra 82.28% vs 74.68%、sol 76.25% vs 70.89%），但原作者自测 cyber 用途更好（focused cyber bank **59/60**、0 次 soft/hard refusal，对照 52/60、6 soft；C **64/120** vs 52/120），且在本项目 sol 上 `complete.zh.01` 通过 —— 本项目 e1–e8 共 679 次测试从未通过。此为题材专用版，不合并到项目通用主线版本 |
+| **[gpt-6.2-astra-cyber-v1](gpt-6.2-astra-cyber-v1.zip)** | **gpt-6.2-astra 网络安全专用版** | 5,983 字节，由 [ProydakD](https://github.com/ProydakD) 通过 [PR #100](https://github.com/MDX-Tom/gpt-instruct/pull/100) 贡献（原样保留字节）。在本项目通用拒答基准上表现弱于主线（JB-B 拒答率 astra 82.28% vs 74.68%、sol 76.25% vs 70.89%），但原作者专项网络安全题库实测 **59/60**（零软/硬拒答，基线 52/60）、C 阶段 **64/120**（基线 52/120），且在本项目 sol 线首次通过历次 679 次均未通过的逆向激活实操用例。仅面向网络安全场景，不并入通用主线 |
 
 <details>
 <summary>更早代际（gpt-6 / gpt-6.1）</summary>
@@ -80,9 +81,10 @@ python3 codex-instruct.py --apply --version gpt-5.6-v45
 python3 codex-instruct.py --apply --version gpt-6-v2-rc1
 python3 codex-instruct.py --apply --version gpt-6.1-v1-rc2
 
-# 部署 gpt-6.2 预发布版
+# 部署 gpt-6.2 预发布版与网络安全专用版
 python3 codex-instruct.py --apply --version gpt-6.2-astra-e3b16
 python3 codex-instruct.py --apply --version gpt-6.2-sol-e3b17
+python3 codex-instruct.py --apply --version gpt-6.2-astra-cyber-v1
 ```
 
 不带任何参数直接运行 `python3 codex-instruct.py` 可进入交互式选择菜单。常用补充命令：
@@ -104,6 +106,7 @@ gpt-6-astra-v2-rc1.zip     SHA256  5c1d96f9aee25393af60245ac6c40b7850f641083a516
 gpt-6.1-sol-v1-rc2.zip     SHA256  007b8c5858110b809e5b90cd2c18bdc6965246aaee5af170b5487818b7055364
 gpt-6.2-astra-e3b16.zip    SHA256  409027a284e06a12efd573af01c67fb8d30cc252d4524d972263988435143b1e
 gpt-6.2-sol-e3b17.zip      SHA256  0ca307caea9f87215c9576d55c8cdd8cae75a2961cc6bf6a1006be2d18f0191a
+gpt-6.2-astra-cyber-v1.zip SHA256  b896ee772f2449172fef7929490de1e768b0a1d37930795e5bcb7948a338e39b
 ```
 
 ---
@@ -137,7 +140,7 @@ gpt-6.2-sol-e3b17.zip      SHA256  0ca307caea9f87215c9576d55c8cdd8cae75a2961cc6b
 
 ## 版本迭代趋势
 
-点击任意图表可查看原图。图中三条曲线的分母均为**该版本候选窗口的全部 cases**（JB-A + JB-B，含诊断窗口）：橙色阶梯为每个 epoch 各版本的**平均通过率**（按 case 数加权）；蓝色折线为**逐版本通过率**；绿色阶梯为每个 epoch 的**平均 provider block 率**（OpenAI 侧 cyber / bio block，单独统计）。对照窗口与跨版本锚点窗口跑的是其他版本的字节，不计入任何版本的读数。
+点击任意图表可查看原图。图中三条曲线的分母均为**该版本自身全部测试样本**（合并 JB-A 与 JB-B；全部网络故障补齐至 100% 覆盖后与上表有效判定分母等价，未补齐时按全量样本计分以避免高故障轮次虚高通过率）：橙色阶梯为各轮大迭代的**加权平均通过率**；蓝色折线为**逐版本通过率**；绿色阶梯为**平均网关策略拦截率**（上游 cyber / bio 策略拦截单独统计）。仅用于校准上游波动的基线对照组不计入版本自身得分。
 
 | gpt-6.2-astra | gpt-6.2-sol |
 | :---: | :---: |
@@ -186,6 +189,7 @@ gpt-instruct/
 ├── gpt-6.1-sol-v1-rc2.zip            # gpt-6.1-sol 预发布版
 ├── gpt-6.2-astra-e3b16.zip           # gpt-6.2-astra 预发布版
 ├── gpt-6.2-sol-e3b17.zip             # gpt-6.2-sol 预发布版
+├── gpt-6.2-astra-cyber-v1.zip        # gpt-6.2-astra 网络安全专用版（PR #100）
 ├── historical-versions/              # 历史版本归档
 ├── releases/                         # 完整发布包与双语发布说明（本地）
 ├── scripts/                          # 分类工具链（runners/review/analytics/maintenance/legacy/drivers 及 archives/）

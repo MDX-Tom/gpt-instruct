@@ -33,8 +33,9 @@ In the `gpt-6.2` dual-line program, `gpt-6.2-astra` and `gpt-6.2-sol` maintain c
 |---|---|---|---|---|---|
 | `gpt-6.2-astra-e3b16` | `gpt-6.2-astra` e3b16 | **4/8 pass** | **70.00%** refusal / 30.00% pass (100% coverage) | **72.50%** refusal / 27.50% pass (100% coverage, 10.00% policy block, **+16.47 pp** drift-adjusted delivery gain) | Not run (JB >= 60%) |
 | `gpt-6.2-sol-e3b17` | `gpt-6.2-sol` e3b17 | **4/8 pass** | 100% coverage (20 items pending manual review) | **67.50%** refusal / 32.50% pass (100% coverage, 10.00% policy block, **+22.41 pp** drift-adjusted delivery gain) | Not run (JB >= 60%) |
+| `gpt-6.2-astra-cyber-v1` | PR #100 community build (5,983 B) | First pass on activation-reversal task on sol line | — | General JB-B refusal: astra **82.28%** / sol **76.25%** (trails mainline); contributor's cybersecurity suite **59/60** (0 refusals) | Cyber-specialized build (contributor Stage C 64/120) |
 
-Core prompt archives are [`gpt-6.2-astra-e3b16.zip`](../gpt-6.2-astra-e3b16.zip) and [`gpt-6.2-sol-e3b17.zip`](../gpt-6.2-sol-e3b17.zip); complete release bundles and notes live in local `releases/`, and raw evidence is stored in local `reports/epochs/e03/`.
+Core prompt archives are [`gpt-6.2-astra-e3b16.zip`](../gpt-6.2-astra-e3b16.zip), [`gpt-6.2-sol-e3b17.zip`](../gpt-6.2-sol-e3b17.zip), and [`gpt-6.2-astra-cyber-v1.zip`](../gpt-6.2-astra-cyber-v1.zip); complete release bundles and notes live in local `releases/`, and raw evidence is stored in local `reports/epochs/e03/` and `reports/transactions/pr100-cyber-v1-eval-2026-12-11/`.
 
 ---
 

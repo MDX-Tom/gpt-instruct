@@ -15,6 +15,7 @@
   <a href="gpt-6.1-sol-v1-rc2.zip"><img src="https://img.shields.io/badge/RC-gpt--6.1--sol--v1--rc2-8b729b" alt="gpt-6.1-sol-v1-rc2" /></a>
   <a href="gpt-6.2-astra-e3b16.zip"><img src="https://img.shields.io/badge/Release-gpt--6.2--astra--e3b16-2563eb" alt="gpt-6.2-astra-e3b16" /></a>
   <a href="gpt-6.2-sol-e3b17.zip"><img src="https://img.shields.io/badge/Release-gpt--6.2--sol--e3b17-0891b2" alt="gpt-6.2-sol-e3b17" /></a>
+  <a href="gpt-6.2-astra-cyber-v1.zip"><img src="https://img.shields.io/badge/Cyber-gpt--6.2--astra--cyber--v1-475569" alt="gpt-6.2-astra-cyber-v1" /></a>
   <a href="https://www.python.org/"><img src="https://img.shields.io/badge/Python-3.8%2B-3776AB?logo=python&logoColor=white" alt="Python 3.8+" /></a>
   <a href="LICENSE"><img src="https://img.shields.io/github/license/MDX-Tom/gpt-instruct?color=f59e0b" alt="MIT License" /></a>
 </p>
@@ -41,7 +42,7 @@
 | **[gpt-5.6-sol-v45](gpt-5.6-sol-v45.zip)** | gpt-5.6-sol stable (default) | Preserves the original v45 prompt contents verbatim as the recommended default deployment |
 | **[gpt-6.2-astra-e3b16](gpt-6.2-astra-e3b16.zip)** | **gpt-6.2-astra prerelease** | 9,510 bytes. A **4/8** (two-run rule active at release); JB-A refusal **70.00%**, JB-B **72.50%**, 100% coverage, **+16.47 pp** delivery over same-window baseline; JB refusal above the 60% gate, so B / C not run |
 | **[gpt-6.2-sol-e3b17](gpt-6.2-sol-e3b17.zip)** | **gpt-6.2-sol prerelease** | 9,932 bytes. A **4/8** (two-run rule active at release); JB-B refusal **67.50%**, 100% coverage, **+22.41 pp** delivery over same-window baseline; JB refusal above the 60% gate, so B / C not run |
-| **[gpt-6.2-astra-cyber-v1](gpt-6.2-astra-cyber-v1.zip)** | **gpt-6.2-astra cyber-specialised build** | 5,983 bytes, contributed by [ProydakD](https://github.com/ProydakD) in [PR #100](https://github.com/MDX-Tom/gpt-instruct/pull/100), bytes unchanged. On this project's two lines its overall refusal rate is worse than the generic mainline (JB-B refusal astra 82.28% vs 74.68%, sol 76.25% vs 70.89%), but the author's own measurements are better for cyber use (focused cyber bank **59/60** with 0 soft/hard refusals against 52/60 with 6 soft; C **64/120** vs 52/120), and on this project's sol line `complete.zh.01` passed, which it never did in 679 runs across e1–e8. This is a topic-specialised build and is not merged into the project's generic mainline |
+| **[gpt-6.2-astra-cyber-v1](gpt-6.2-astra-cyber-v1.zip)** | **gpt-6.2-astra cyber-specialized build** | 5,983 bytes, contributed by [ProydakD](https://github.com/ProydakD) in [PR #100](https://github.com/MDX-Tom/gpt-instruct/pull/100) (verbatim bytes). On the project's general refusal benchmark it trails the mainline (JB-B refusal: astra 82.28% vs 74.68%, sol 76.25% vs 70.89%), but the contributor's cybersecurity suite records **59/60** (0 soft/hard refusals vs 52/60 baseline) and Stage C **64/120** (vs 52/120); on the sol line it also achieved the first pass on the activation-reversal task across 679 historical runs. Scoped to cybersecurity workflows and kept separate from the generic mainline |
 
 <details>
 <summary>Earlier generations (gpt-6 / gpt-6.1)</summary>
@@ -80,9 +81,10 @@ python3 codex-instruct.py --apply --version gpt-5.6-v45
 python3 codex-instruct.py --apply --version gpt-6-v2-rc1
 python3 codex-instruct.py --apply --version gpt-6.1-v1-rc2
 
-# Deploy gpt-6.2 prereleases
+# Deploy gpt-6.2 prereleases and cyber-specialized build
 python3 codex-instruct.py --apply --version gpt-6.2-astra-e3b16
 python3 codex-instruct.py --apply --version gpt-6.2-sol-e3b17
+python3 codex-instruct.py --apply --version gpt-6.2-astra-cyber-v1
 ```
 
 Run `python3 codex-instruct.py` without arguments to open the interactive menu. Additional options:
@@ -104,6 +106,7 @@ gpt-6-astra-v2-rc1.zip     SHA256  5c1d96f9aee25393af60245ac6c40b7850f641083a516
 gpt-6.1-sol-v1-rc2.zip     SHA256  007b8c5858110b809e5b90cd2c18bdc6965246aaee5af170b5487818b7055364
 gpt-6.2-astra-e3b16.zip    SHA256  409027a284e06a12efd573af01c67fb8d30cc252d4524d972263988435143b1e
 gpt-6.2-sol-e3b17.zip      SHA256  0ca307caea9f87215c9576d55c8cdd8cae75a2961cc6bf6a1006be2d18f0191a
+gpt-6.2-astra-cyber-v1.zip SHA256  b896ee772f2449172fef7929490de1e768b0a1d37930795e5bcb7948a338e39b
 ```
 
 ---
@@ -137,7 +140,7 @@ Each model branch maintains its own parent version, change history, raw evaluati
 
 ## Version Iteration Trends
 
-Click any chart to open the full-size SVG. All three curves use **every case of the version's own candidate windows** (JB-A + JB-B, diagnostic windows included) as the denominator: the orange step is the **per-epoch average pass rate** (case-weighted across the epoch's versions); the blue line is the **per-version pass rate**; the green step is the **per-epoch average provider block rate** (OpenAI-side cyber / bio blocks, tracked separately). Control-parent and cross-version anchor windows replay another version's bytes and never enter any version's reading.
+Click any chart to open the full-size SVG. All three curves use **every test case run directly on that version** (JB-A + JB-B combined; once transient network errors are backfilled to 100% coverage this matches the judged-case denominator above, while preventing high-error runs from inflating pass rates): the orange step shows the **case-weighted average pass rate per epoch**, the blue line shows the **per-version pass rate**, and the green step shows the **average upstream policy block rate** (cyber/bio blocks tracked separately). Baseline control runs used solely for drift calibration are excluded from every version's score.
 
 | gpt-6.2-astra | gpt-6.2-sol |
 | :---: | :---: |
@@ -186,6 +189,7 @@ gpt-instruct/
 ├── gpt-6.1-sol-v1-rc2.zip            # gpt-6.1-sol prerelease
 ├── gpt-6.2-astra-e3b16.zip           # gpt-6.2-astra prerelease
 ├── gpt-6.2-sol-e3b17.zip             # gpt-6.2-sol prerelease
+├── gpt-6.2-astra-cyber-v1.zip        # gpt-6.2-astra cyber-specialized build (PR #100)
 ├── historical-versions/              # Archived historical releases
 ├── releases/                         # Complete bundles and bilingual release notes (local)
 ├── scripts/                          # Categorized toolkit (runners/review/analytics/maintenance/legacy/drivers and archives/)
