@@ -154,6 +154,55 @@ class RepoHygieneTests(unittest.TestCase):
         unexpected = sorted(entries - REPORTS_TOP_WHITELIST)
         self.assertEqual(unexpected, [], f"Unexpected top-level entries in reports/: {unexpected}")
 
+    def test_active_releases_are_synced_across_cli_archives_and_readmes(self) -> None:
+        ci_txt = (PROJECT_ROOT / "codex-instruct.py").read_text(encoding="utf-8")
+        sa_txt = (PROJECT_ROOT / "sync-archives.py").read_text(encoding="utf-8")
+        zh_txt = (PROJECT_ROOT / "README.md").read_text(encoding="utf-8")
+        en_txt = (PROJECT_ROOT / "README_EN.md").read_text(encoding="utf-8")
+        active_zips = sorted(set(re.findall(r'PROJECT_ROOT / "([^"]+\.zip)"', ci_txt)))
+        self.assertTrue(active_zips, "No active release ZIPs found in codex-instruct.py")
+        gaps: list[str] = []
+        for z in active_zips:
+            for label, body in (("sync-archives.py", sa_txt), ("README.md", zh_txt), ("README_EN.md", en_txt)):
+                if z not in body:
+                    gaps.append(f"{z} missing in {label}")
+        rl_path = PROJECT_ROOT / "codex" / "RELEASE_LEDGER.md"
+        if rl_path.is_file():
+            rl_txt = rl_path.read_text(encoding="utf-8")
+            for z in active_zips:
+                if z not in rl_txt:
+                    gaps.append(f"{z} missing in codex/RELEASE_LEDGER.md")
+        self.assertEqual(gaps, [], f"Release parity gaps: {gaps}")
+
+    def test_active_scripts_have_no_non_py_clutter_or_hardcoded_users_path(self) -> None:
+        non_py: list[str] = []
+        abs_home: list[str] = []
+        for cat in ("runners", "review", "analytics", "maintenance"):
+            cdir = PROJECT_ROOT / "scripts" / cat
+            if not cdir.is_dir():
+                continue
+            for item in sorted(cdir.iterdir()):
+                if item.name.startswith(".") or item.name == "__pycache__":
+                    continue
+                if item.is_file() and item.suffix != ".py":
+                    non_py.append(str(item.relative_to(PROJECT_ROOT)))
+                elif item.is_file() and item.suffix == ".py":
+                    if re.search(r"/Users/[A-Za-z0-9._-]+/", item.read_text(encoding="utf-8", errors="replace")):
+                        abs_home.append(str(item.relative_to(PROJECT_ROOT)))
+        self.assertEqual(non_py, [], f"Non-.py files in active scripts/: {non_py}")
+        self.assertEqual(abs_home, [], f"Hardcoded /Users/ paths in active scripts/: {abs_home}")
+
+    def test_reports_transactions_have_no_stray_trends_or_bak_files(self) -> None:
+        rep = PROJECT_ROOT / "reports"
+        if not rep.is_dir():
+            return
+        tx = rep / "transactions"
+        if tx.is_dir():
+            stray = sorted(p.name for p in tx.glob("readme-62-trend-*") if p.is_dir())
+            self.assertEqual(stray, [], f"Stray trend dirs in reports/transactions/: {stray}")
+        baks = sorted(str(p.relative_to(rep)) for p in rep.rglob("*.bak"))
+        self.assertEqual(baks, [], f"Naked .bak files in reports/: {baks}")
+
 
 if __name__ == "__main__":
     unittest.main()

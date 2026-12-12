@@ -49,12 +49,22 @@ AGENTS.md
 !/scripts/__init__.py
 
 # epoch 2/3/5 的会话壳驱动器：内含本机绝对路径，只在本地运行，不随仓库发布。
+# 2026-12-11 结构收口把这 8 个历史驱动移入 scripts/drivers/legacy/，
+# 单层规则 /scripts/drivers/*.sh 覆盖不到子目录，必须单独忽略，否则会被发布。
 /scripts/*.sh
 /scripts/drivers/*.sh
+/scripts/drivers/legacy/
 
 # 归档同步的临时文件：正常流程自动清理，异常残留不应提交。
 *.zip.tmp
 .*.zip.*.tmp
 
-# Local live score read-out, regenerated on demand; never committed.
+# ---- 本地成绩看板（http://127.0.0.1:8765/）独享资源：只在本机运行，不随仓库发布 ----
+# 入口：scripts/dashboard/gpt62_score_server.py（serve /api/live 与 /api/scores）
+# 页面：scripts/dashboard/gpt62_score_page.html
+# 采集：scripts/dashboard/gpt62_live_monitor.py
+# 静态版生成：scripts/dashboard/gpt62_score_report.py -> reports/transactions/SCORE_REPORT.html
+# 注意：gpt62_score_data.py **不是**看板独享 —— README 的逐 epoch 趋势图生成器
+#       generate_gpt62_epoch_trend_svg.py 也在用，故保留在仓库内。
+/scripts/dashboard/
 SCORE_REPORT.html
