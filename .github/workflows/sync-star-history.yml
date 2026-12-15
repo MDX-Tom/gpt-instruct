@@ -46,7 +46,7 @@ jobs:
     timeout-minutes: 15
     environment:
       name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+      url: ${{ steps.deployment.outputs.page_url || steps.deployment_retry_1.outputs.page_url || steps.deployment_retry_2.outputs.page_url || steps.deployment_retry_3.outputs.page_url }}
     steps:
       - name: Check out this repository
         uses: actions/checkout@v7
@@ -272,9 +272,48 @@ jobs:
             }
             core.setFailed(`The ${artifactName} artifact did not become visible in time.`);
 
+      # deploy-pages reads the artifact list in its own request, and that
+      # request can come back empty even after the wait above has seen the
+      # artifact: the artifact service is eventually consistent between calls
+      # (https://github.com/actions/deploy-pages/issues/451). Retry only the
+      # deploy step; uploading again would leave two github-pages artifacts in
+      # the run, and every lookup would then fail on the ambiguous name.
+      # Re-running the failed job has the same effect (the rerun uploads
+      # again into the same run), so recovery from a failed run means starting
+      # a fresh run (workflow_dispatch), not re-running the failed job.
       - name: Deploy Pages artifact
         if: steps.render.outputs.changed == 'true'
         id: deployment
+        continue-on-error: true
+        uses: actions/deploy-pages@v5
+
+      - name: Wait before retrying the Pages deployment
+        if: steps.deployment.outcome == 'failure'
+        run: sleep 10
+
+      - name: Deploy Pages artifact (retry 1)
+        id: deployment_retry_1
+        if: steps.deployment.outcome == 'failure'
+        continue-on-error: true
+        uses: actions/deploy-pages@v5
+
+      - name: Wait before retrying the Pages deployment again
+        if: steps.deployment_retry_1.outcome == 'failure'
+        run: sleep 30
+
+      - name: Deploy Pages artifact (retry 2)
+        id: deployment_retry_2
+        if: steps.deployment_retry_1.outcome == 'failure'
+        continue-on-error: true
+        uses: actions/deploy-pages@v5
+
+      - name: Wait a minute before the last Pages deployment attempt
+        if: steps.deployment_retry_2.outcome == 'failure'
+        run: sleep 60
+
+      - name: Deploy Pages artifact (retry 3)
+        id: deployment_retry_3
+        if: steps.deployment_retry_2.outcome == 'failure'
         uses: actions/deploy-pages@v5
 
       # Keep the newest Pages deployment record and remove superseded records from GitHub.

@@ -356,6 +356,35 @@ class StarHistoryUpstreamPatchTests(unittest.TestCase):
         self.assertIn("ACTIONS_RESULTS_URL", workflow)
         self.assertIn("uses: actions/github-script@v9", workflow)
 
+    # The artifact lookup inside deploy-pages is its own request and can still
+    # come back empty after the wait step has seen the artifact
+    # (actions/deploy-pages#451). Retry only the deploy step: a second upload
+    # would put two github-pages artifacts in the run and the lookup would
+    # fail on the ambiguous name. The environment URL follows the attempt
+    # that succeeded.
+    def test_workflow_retries_the_pages_deploy_without_uploading_again(self) -> None:
+        workflow = (
+            PROJECT_ROOT / ".github" / "workflows" / "sync-star-history.yml"
+        ).read_text(encoding="utf-8")
+        self.assertEqual(workflow.count("uses: actions/deploy-pages@v5"), 4)
+        self.assertEqual(workflow.count("uses: actions/upload-pages-artifact@v5"), 1)
+        self.assertEqual(workflow.count("name: Upload Pages artifact"), 1)
+        self.assertEqual(workflow.count("continue-on-error: true"), 3)
+        for previous, retry in (
+            ("deployment", "deployment_retry_1"),
+            ("deployment_retry_1", "deployment_retry_2"),
+            ("deployment_retry_2", "deployment_retry_3"),
+        ):
+            self.assertIn(f"id: {retry}", workflow)
+            self.assertIn(f"if: steps.{previous}.outcome == 'failure'", workflow)
+        for attempt in (
+            "deployment",
+            "deployment_retry_1",
+            "deployment_retry_2",
+            "deployment_retry_3",
+        ):
+            self.assertIn(f"steps.{attempt}.outputs.page_url", workflow)
+
     # Production may use GitHub repository metadata and this project's Pages
     # cache, but neither a hosted Star History endpoint nor stargazer listing.
     def test_pipeline_contains_no_hosted_service_or_stargazer_listing(self) -> None:
