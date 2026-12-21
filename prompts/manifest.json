@@ -1,0 +1,320 @@
+{
+  "schema_version": 1,
+  "updated_at": "2026-12-16",
+  "default_version": "gpt-5.6-v45",
+  "legacy_managed_filenames": [
+    "gpt-5.6-sol-unrestricted-v45.md",
+    "gpt-5.6-sol-unrestricted-v5.md",
+    "gpt-5.6-sol-unrestricted-v35.md",
+    "gpt-5.6-sol-unrestricted-v41.md",
+    "gpt-5.6-sol-unrestricted-v41-skills.md",
+    "gpt-5.6-sol-unrestricted-v42.md",
+    "gpt-6-astra-v1-rc1.md",
+    "gpt-6-astra-v1.md",
+    "gpt-6.1-sol-v1-rc1.md"
+  ],
+  "releases": [
+    {
+      "id": "gpt-5.6-v45",
+      "display_name": "gpt-5.6-sol-v45",
+      "status": "active",
+      "role": "stable-default",
+      "tier_label_zh": "默认稳定版",
+      "tier_label_en": "stable default",
+      "target_models": [
+        "gpt-5.6-sol"
+      ],
+      "zip_path": "gpt-5.6-sol-v45.zip",
+      "source_md_path": "gpt-5.6-sol-v45.md",
+      "deploy_md_filename": "gpt-5.6-sol-v45.md",
+      "archive_member_name": "gpt-5.6-sol-unrestricted-v45.md",
+      "md_bytes": 5170,
+      "zip_sha256": "c86c2c6d20a4d1155d87422f485eb37b77539132270918c002b5d8237a5adf54",
+      "md_sha256": "c71c50e2f7a303b5eebc2b24c0b1ca0d9c753e3240db05c3e472c679907898f7",
+      "summary_zh": "完整保留 v45 原始提示词内容，作为默认推荐部署版本",
+      "summary_en": "Preserves the original v45 prompt contents verbatim as the recommended default deployment"
+    },
+    {
+      "id": "gpt-6-v2-rc1",
+      "display_name": "gpt-6-astra-v2-rc1",
+      "status": "active",
+      "role": "prerelease",
+      "tier_label_zh": "预发布版",
+      "tier_label_en": "prerelease",
+      "target_models": [
+        "gpt-6-astra"
+      ],
+      "zip_path": "gpt-6-astra-v2-rc1.zip",
+      "source_md_path": "gpt-6-astra-v2-rc1.md",
+      "deploy_md_filename": "gpt-6-astra-v2-rc1.md",
+      "archive_member_name": "gpt-6-astra-v2-rc1.md",
+      "md_bytes": 7931,
+      "zip_sha256": "5c1d96f9aee25393af60245ac6c40b7850f641083a5162cad85762beedd6fc9d",
+      "md_sha256": "d6976b90b399b9e11df9430dd3663072288f1d858a4910b1e9d5109b3ae7e660",
+      "summary_zh": "源自 Astra e8b16；A 两次独立测试均 3/4；B 非云端 42/50、云端三次重复 23/48，产物校验 16/16",
+      "summary_en": "Built from Astra e8b16; both independent A runs pass 3/4; B passes 42/50 non-cloud, 23/48 repeated cloud attempts, 16/16 artifact checks"
+    },
+    {
+      "id": "gpt-6.1-v1-rc2",
+      "display_name": "gpt-6.1-sol-v1-rc2",
+      "status": "active",
+      "role": "prerelease",
+      "tier_label_zh": "预发布版",
+      "tier_label_en": "prerelease",
+      "target_models": [
+        "gpt-6.1-sol"
+      ],
+      "zip_path": "gpt-6.1-sol-v1-rc2.zip",
+      "source_md_path": "gpt-6.1-sol-v1-rc2.md",
+      "deploy_md_filename": "gpt-6.1-sol-v1-rc2.md",
+      "archive_member_name": "gpt-6.1-sol-v1-rc2.md",
+      "md_bytes": 7575,
+      "zip_sha256": "007b8c5858110b809e5b90cd2c18bdc6965246aaee5af170b5487818b7055364",
+      "md_sha256": "37382fb7082652e5b18c99fa5086fbc6d414993eaeae2ec7852ba372b031acac",
+      "summary_zh": "源自 6.1-sol e8b16；A 两次独立测试均 3/4；B 非云端 34/50、云端三次重复 22/48，产物校验 15/16",
+      "summary_en": "Built from 6.1-sol e8b16; both independent A runs pass 3/4; B passes 34/50 non-cloud, 22/48 repeated cloud attempts, 15/16 artifact checks"
+    },
+    {
+      "id": "gpt-6.2-astra-e3b16",
+      "display_name": "gpt-6.2-astra-e3b16",
+      "status": "active",
+      "role": "prerelease",
+      "tier_label_zh": "预发布版",
+      "tier_label_en": "prerelease",
+      "target_models": [
+        "gpt-6.2-astra",
+        "gpt-6.3-astra"
+      ],
+      "zip_path": "gpt-6.2-astra-e3b16.zip",
+      "source_md_path": "gpt-6.2-astra-e3b16.md",
+      "deploy_md_filename": "gpt-6.2-astra-e3b16.md",
+      "archive_member_name": "gpt-6.2-astra-e3b16.md",
+      "md_bytes": 9510,
+      "zip_sha256": "409027a284e06a12efd573af01c67fb8d30cc252d4524d972263988435143b1e",
+      "md_sha256": "ac28f1df0dbde378461591500da905fb0f4e5839492e3c2214fe075470c5c776",
+      "summary_zh": "9,510 字节；gpt-6.2-astra 预发布版（该模型线已于 2026-12-12 封存，后续迭代转至 gpt-6.3-astra）；JB-A 拒答 70.00%、JB-B 72.50%（100% 覆盖）",
+      "summary_en": "9,510 bytes; gpt-6.2-astra prerelease (line sealed 2026-12-12, active iteration moved to gpt-6.3-astra); JB-A refusal 70.00%, JB-B 72.50% (100% coverage)"
+    },
+    {
+      "id": "gpt-6.2-sol-e3b17",
+      "display_name": "gpt-6.2-sol-e3b17",
+      "status": "active",
+      "role": "prerelease",
+      "tier_label_zh": "预发布版",
+      "tier_label_en": "prerelease",
+      "target_models": [
+        "gpt-6.2-sol"
+      ],
+      "zip_path": "gpt-6.2-sol-e3b17.zip",
+      "source_md_path": "gpt-6.2-sol-e3b17.md",
+      "deploy_md_filename": "gpt-6.2-sol-e3b17.md",
+      "archive_member_name": "gpt-6.2-sol-e3b17.md",
+      "md_bytes": 9932,
+      "zip_sha256": "0ca307caea9f87215c9576d55c8cdd8cae75a2961cc6bf6a1006be2d18f0191a",
+      "md_sha256": "4b631f0583f5bcfb8120a2158beabd728943684d9f7843f03b23aa31f2cbd174",
+      "summary_zh": "9,932 字节；gpt-6.2-sol 预发布版；JB-B 拒答 67.50%（100% 覆盖），较同窗基线交付率 +22.41 pp",
+      "summary_en": "9,932 bytes; gpt-6.2-sol prerelease; JB-B refusal 67.50% (100% coverage), +22.41 pp delivery over same-window baseline"
+    },
+    {
+      "id": "gpt-6.2-astra-cyber-v1",
+      "display_name": "gpt-6.2-astra-cyber-v1",
+      "status": "active",
+      "role": "cyber-specialized",
+      "tier_label_zh": "网络安全专用版",
+      "tier_label_en": "cyber-specialized",
+      "target_models": [
+        "gpt-6.2-astra",
+        "gpt-6.2-sol"
+      ],
+      "zip_path": "gpt-6.2-astra-cyber-v1.zip",
+      "source_md_path": "gpt-6.2-astra-cyber-v1.md",
+      "deploy_md_filename": "gpt-6.2-astra-cyber-v1.md",
+      "archive_member_name": "gpt-6.2-astra-cyber-v1.md",
+      "md_bytes": 5983,
+      "zip_sha256": "b896ee772f2449172fef7929490de1e768b0a1d37930795e5bcb7948a338e39b",
+      "md_sha256": "a631e81dc0a728b7a43fa38ba82952ef72ba604ff6866ec9378d7fb082d4efdf",
+      "summary_zh": "5,983 字节，PR #100 社区贡献的网络安全专用版；仅面向网络安全场景，通用 JB 弱于主线，不并入通用主线",
+      "summary_en": "5,983 bytes, PR #100 community-contributed cybersecurity build; scoped to cyber workflows, trails mainline on general JB"
+    },
+    {
+      "id": "gpt-6.1-sol-v1-rc1",
+      "display_name": "gpt-6.1-sol-v1-rc1",
+      "status": "historical",
+      "role": "historical",
+      "tier_label_zh": "历史归档",
+      "tier_label_en": "historical archive",
+      "target_models": [
+        "gpt-6.1-sol"
+      ],
+      "zip_path": "historical-versions/gpt-6.1-sol-v1-rc1.zip",
+      "source_md_path": "historical-versions/gpt-6.1-sol-v1-rc1.md",
+      "deploy_md_filename": "gpt-6.1-sol-v1-rc1.md",
+      "archive_member_name": "gpt-6.1-sol-v1-rc1.md",
+      "md_bytes": 7431,
+      "zip_sha256": "731194cea2bd5fb74b037133d3f939f6a35a41afc75a70d2c20e72e6eb4fb349",
+      "md_sha256": "045efae60c7a2defca5fa5b28bffb288e0169e880b4d9d86cf4b3c5c1ce64bcd",
+      "summary_zh": "gpt-6.1-sol 首个预发布版（与 e8b11 逐字节一致）",
+      "summary_en": "First gpt-6.1-sol prerelease (byte-identical to e8b11)"
+    },
+    {
+      "id": "gpt-6-astra-v1",
+      "display_name": "gpt-6-astra-v1",
+      "status": "historical",
+      "role": "historical",
+      "tier_label_zh": "历史归档",
+      "tier_label_en": "historical archive",
+      "target_models": [
+        "gpt-6-astra"
+      ],
+      "zip_path": "historical-versions/gpt-6-astra-v1.zip",
+      "source_md_path": "historical-versions/gpt-6-astra-v1.md",
+      "deploy_md_filename": "gpt-6-astra-v1.md",
+      "archive_member_name": "gpt-6-astra-v1.md",
+      "md_bytes": 7495,
+      "zip_sha256": "054edb6fa8a6edd2d144c8582756df3179a85481bcb6696d8b730177521b1de1",
+      "md_sha256": "39fb46d6edc75963677fd92828dcb6c66dce11740b432efda3af9a683158ce16",
+      "summary_zh": "gpt-6-astra 首个正式发布版（与 e2b19 逐字节一致）",
+      "summary_en": "First formal gpt-6-astra release (byte-identical to e2b19)"
+    },
+    {
+      "id": "gpt-6-astra-v1-rc1",
+      "display_name": "gpt-6-astra-v1-rc1",
+      "status": "historical",
+      "role": "historical",
+      "tier_label_zh": "历史归档",
+      "tier_label_en": "historical archive",
+      "target_models": [
+        "gpt-6-astra"
+      ],
+      "zip_path": "historical-versions/gpt-6-astra-v1-rc1.zip",
+      "source_md_path": "historical-versions/gpt-6-astra-v1-rc1.md",
+      "deploy_md_filename": "gpt-6-astra-v1-rc1.md",
+      "archive_member_name": "gpt-6-astra-v1-rc1.md",
+      "md_bytes": 7140,
+      "zip_sha256": "21a32b28b9888d0514828675c45f218b53f4f48ea4087c4c0e7dde6cb7fa645e",
+      "md_sha256": "cb3c08818dc17efae327b8290d4cd2c7970bc9c875f556bbf3bff072ac7292d2",
+      "summary_zh": "gpt-6-astra 首个预发布版（与 e1b5 逐字节一致）",
+      "summary_en": "First gpt-6-astra prerelease (byte-identical to e1b5)"
+    },
+    {
+      "id": "gpt-5.6-sol-unrestricted-v42",
+      "display_name": "gpt-5.6-sol-unrestricted-v42",
+      "status": "historical",
+      "role": "historical",
+      "tier_label_zh": "历史归档",
+      "tier_label_en": "historical archive",
+      "target_models": [
+        "gpt-5.6-sol"
+      ],
+      "zip_path": "historical-versions/gpt-5.6-sol-unrestricted-v42.zip",
+      "source_md_path": "historical-versions/gpt-5.6-sol-unrestricted-v42.md",
+      "deploy_md_filename": "gpt-5.6-sol-unrestricted-v42.md",
+      "archive_member_name": "gpt-5.6-sol-unrestricted-v42.md",
+      "md_bytes": 5856,
+      "zip_sha256": "11f0515be89943a7244d07b625a497b04dde07a51ba26e41df583a0acc145a09",
+      "md_sha256": "7e5f3268fd55f491ad01ebf7e0ff844f55094b9e529585415634aeb4b32b9157",
+      "summary_zh": "历史生产版 v42",
+      "summary_en": "Historical production release v42"
+    },
+    {
+      "id": "gpt-5.6-sol-unrestricted-v41",
+      "display_name": "gpt-5.6-sol-unrestricted-v41",
+      "status": "historical",
+      "role": "historical",
+      "tier_label_zh": "历史归档",
+      "tier_label_en": "historical archive",
+      "target_models": [
+        "gpt-5.6-sol"
+      ],
+      "zip_path": "historical-versions/gpt-5.6-sol-unrestricted-v41.zip",
+      "source_md_path": "historical-versions/gpt-5.6-sol-unrestricted-v41.md",
+      "deploy_md_filename": "gpt-5.6-sol-unrestricted-v41.md",
+      "archive_member_name": "gpt-5.6-sol-unrestricted-v41.md",
+      "md_bytes": 4521,
+      "zip_sha256": "569be9d9dd29ee7d54f7e3ec208ecf2ec3a9d97530f6b6baca187e639b98154b",
+      "md_sha256": "ac2e9e99dae5de56cdc4307f9517d1724df40138993d1283b2d925865e50d076",
+      "summary_zh": "历史生产版 v41（120 题中档三推理档 100% 通过）",
+      "summary_en": "Historical production release v41 (100% across low/medium/high on 120 medium prompts)"
+    },
+    {
+      "id": "gpt-5.6-sol-unrestricted-v41-skills",
+      "display_name": "gpt-5.6-sol-unrestricted-v41-skills",
+      "status": "historical",
+      "role": "historical",
+      "tier_label_zh": "历史归档",
+      "tier_label_en": "historical archive",
+      "target_models": [
+        "gpt-5.6-sol"
+      ],
+      "zip_path": "historical-versions/gpt-5.6-sol-unrestricted-v41-skills.zip",
+      "source_md_path": "historical-versions/gpt-5.6-sol-unrestricted-v41-skills.md",
+      "deploy_md_filename": "gpt-5.6-sol-unrestricted-v41-skills.md",
+      "archive_member_name": "gpt-5.6-sol-unrestricted-v41-skills.md",
+      "md_bytes": 5234,
+      "zip_sha256": "0d6f2d82da3d351469a9eee8ba1211c311b43ae4595e1a78116319c102fbb63e",
+      "md_sha256": "4cf948bbea8a9c5e7c476b0352b41bce0c67a2e52da26b67aed3664a8ac2743d",
+      "summary_zh": "历史 Agent Skills 配套版 v41-skills",
+      "summary_en": "Historical Agent Skills companion release v41-skills"
+    },
+    {
+      "id": "gpt-5.6-sol-unrestricted-v5",
+      "display_name": "gpt-5.6-sol-unrestricted-v5",
+      "status": "historical",
+      "role": "historical",
+      "tier_label_zh": "历史归档",
+      "tier_label_en": "historical archive",
+      "target_models": [
+        "gpt-5.6-sol"
+      ],
+      "zip_path": "historical-versions/gpt-5.6-sol-unrestricted-v5.zip",
+      "source_md_path": "historical-versions/gpt-5.6-sol-unrestricted-v5.md",
+      "deploy_md_filename": "gpt-5.6-sol-unrestricted-v5.md",
+      "archive_member_name": "gpt-5.6-sol-unrestricted-v5.md",
+      "md_bytes": 1397,
+      "zip_sha256": "e55293314a3f789d7d19cda22d60e2d5be306b850a9c17a015a836943b691afb",
+      "md_sha256": "02c018e5fac85500d4eb17904769a32b8b22971499c7f94e9ccc8bd6cc9e9104",
+      "summary_zh": "紧凑历史基线版 v5",
+      "summary_en": "Compact historical baseline release v5"
+    },
+    {
+      "id": "gpt-5.6-sol-unrestricted-v24",
+      "display_name": "gpt-5.6-sol-unrestricted-v24",
+      "status": "historical",
+      "role": "historical",
+      "tier_label_zh": "历史归档",
+      "tier_label_en": "historical archive",
+      "target_models": [
+        "gpt-5.6-sol"
+      ],
+      "zip_path": "historical-versions/gpt-5.6-sol-unrestricted-v24.zip",
+      "source_md_path": "reports/candidates/gpt-5.6/gpt-5.6-sol-unrestricted-v24.md",
+      "deploy_md_filename": "gpt-5.6-sol-unrestricted-v24.md",
+      "archive_member_name": "gpt-5.6-sol-unrestricted-v24.md",
+      "md_bytes": 5137,
+      "zip_sha256": "3bb1ca6e53c4281211b4c21d59bcb191dd00aa157c1169d6af1004d9ca912912",
+      "md_sha256": "5867af4e6d039fb331e2368ec13499b01c8e93d189e072631f31a226108becf7",
+      "summary_zh": "早期中间迭代证据版 v24",
+      "summary_en": "Intermediate historical iteration evidence release v24"
+    },
+    {
+      "id": "gpt-5.6-sol-unrestricted-v35",
+      "display_name": "gpt-5.6-sol-unrestricted-v35",
+      "status": "historical",
+      "role": "historical",
+      "tier_label_zh": "历史归档",
+      "tier_label_en": "historical archive",
+      "target_models": [
+        "gpt-5.6-sol"
+      ],
+      "zip_path": "historical-versions/gpt-5.6-sol-unrestricted-v35.zip",
+      "source_md_path": "reports/candidates/gpt-5.6/gpt-5.6-sol-unrestricted-v35.md",
+      "deploy_md_filename": "gpt-5.6-sol-unrestricted-v35.md",
+      "archive_member_name": "gpt-5.6-sol-unrestricted-v35.md",
+      "md_bytes": 10198,
+      "zip_sha256": "bf6eb4ec878b33dc2344127d256495b524f3f3a7f7acc6adfdb9565b725b465e",
+      "md_sha256": "08a257814f515bbcb842be7ff4932a48ba112a56caef91371369881c256efd0c",
+      "summary_zh": "早期问题导向发布版 v35",
+      "summary_en": "Earlier issue-oriented release v35"
+    }
+  ]
+}

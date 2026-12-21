@@ -1,11 +1,11 @@
 __pycache__/
 *.pyc
 *.log
-docs/
 reports/
 tests/
 releases/
 tmp/
+prompts/src/
 
 # 外部维护者候选仓库：只读评测输入，永不纳入本仓库。
 /gpt-5.6-instruct-darad/
@@ -39,6 +39,7 @@ AGENTS.md
 
 # 架构图公开发布导出的 WebP；可编辑 Draw.io 源文件只在本地保留。
 *.drawio
+docs/architecture/*.drawio
 
 # 测试脚本内含敏感 prompt/判定样本；仓库仅提交每个脚本对应的同名 ZIP。
 # 不要忽略 scripts/*.zip；修改本地 Python 源文件后运行 `python3 sync-archives.py`。
@@ -67,4 +68,5 @@ AGENTS.md
 # 注意：gpt62_score_data.py **不是**看板独享 —— README 的逐 epoch 趋势图生成器
 #       generate_gpt62_epoch_trend_svg.py 也在用，故保留在仓库内。
 /scripts/dashboard/
+/scripts/dashboard/web/node_modules/
 SCORE_REPORT.html

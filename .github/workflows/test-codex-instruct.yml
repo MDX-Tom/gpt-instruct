@@ -10,6 +10,11 @@ on:
     paths:
       - "codex-instruct.py"
       - "sync-archives.py"
+      - "prompts/**"
+      - "*.zip"
+      - "scripts/archives/**"
+      - "README*.md"
+      - "docs/**"
       - ".github/scripts/star_history.py"
       - ".github/data/star-history-data.json"
       - "unit-tests/**"
@@ -20,6 +25,11 @@ on:
     paths:
       - "codex-instruct.py"
       - "sync-archives.py"
+      - "prompts/**"
+      - "*.zip"
+      - "scripts/archives/**"
+      - "README*.md"
+      - "docs/**"
       - ".github/scripts/star_history.py"
       - ".github/data/star-history-data.json"
       - "unit-tests/**"
@@ -66,6 +76,10 @@ jobs:
           sync-archives.py
           .github/scripts/star_history.py
           unit-tests/*.py
+
+      # Verify public ZIP archive structure and manifest checksums without plaintext sources.
+      - name: Verify tracked ZIP archives
+        run: python sync-archives.py --verify-archives
 
       # Exercise config ownership, safe reset, snapshot recovery, and file-preservation cases.
       - name: Run unit tests

@@ -227,6 +227,8 @@ class ManagedConfigTests(unittest.TestCase):
         )
 
     def test_interactive_menu_selects_each_packaged_version(self) -> None:
+        menu = codex_instruct.menu_text()
+        self.assertIn("gpt-6.2-astra-cyber-v1", menu)
         with patch("builtins.input", return_value="1"):
             self.assertEqual(
                 codex_instruct.interactive_action(),
@@ -253,6 +255,11 @@ class ManagedConfigTests(unittest.TestCase):
                 "apply:gpt-6.2-sol-e3b17",
             )
         with patch("builtins.input", return_value="6"):
+            self.assertEqual(
+                codex_instruct.interactive_action(),
+                "apply:gpt-6.2-astra-cyber-v1",
+            )
+        with patch("builtins.input", return_value="7"):
             self.assertEqual(
                 codex_instruct.interactive_action(),
                 "reset",
@@ -757,6 +764,130 @@ class RequestedNameTests(unittest.TestCase):
             codex_instruct.inferred_md_filename(source, None),
             "source.md",
         )
+
+
+class ManifestStatusVerifyAndHardeningTests(unittest.TestCase):
+    def make_home(self, config_text: str = 'model = "gpt-6.3-astra"\n') -> tuple[tempfile.TemporaryDirectory[str], Path]:
+        temporary_directory = tempfile.TemporaryDirectory()
+        self.addCleanup(temporary_directory.cleanup)
+        codex_home = Path(temporary_directory.name)
+        (codex_home / "config.toml").write_text(config_text, encoding="utf-8")
+        return temporary_directory, codex_home
+
+    def test_duplicate_top_level_model_instructions_are_all_cleaned(self) -> None:
+        text = (
+            'model = "gpt-6.3-astra"\n'
+            'model_instructions_file = "./old-1.md"\n'
+            'model_instructions_file = "./old-2.md"\n'
+            '[profile.work]\n'
+            'model_instructions_file = "./profile-only.md"\n'
+        )
+        replaced = codex_instruct.replace_top_level_model_instructions(
+            text,
+            'model_instructions_file = "./new.md"',
+        )
+        parsed = tomllib.loads(replaced)
+        self.assertEqual(parsed["model_instructions_file"], "./new.md")
+        self.assertEqual(parsed["profile"]["work"]["model_instructions_file"], "./profile-only.md")
+        self.assertEqual(len(codex_instruct.top_level_model_instructions_lines(replaced)), 1)
+
+        removed = codex_instruct.replace_top_level_model_instructions(text, None)
+        parsed_removed = tomllib.loads(removed)
+        self.assertNotIn("model_instructions_file", parsed_removed)
+        self.assertEqual(parsed_removed["profile"]["work"]["model_instructions_file"], "./profile-only.md")
+
+    def test_deploy_refusing_symlink_leaves_no_orphan_backup(self) -> None:
+        _td, codex_home = self.make_home()
+        source = codex_home / "source.md"
+        source.write_text("deployed content\n", encoding="utf-8")
+        args = SimpleNamespace(codex_dir=str(codex_home), dry_run=False)
+        self.assertEqual(codex_instruct.deploy_prompt(args, source, "custom.md"), 0)
+        baks_before = sorted(p.name for p in codex_home.glob("config.toml.bak_*"))
+
+        dest = codex_home / "custom.md"
+        ext = codex_home / "external.md"
+        ext.write_text("external\n", encoding="utf-8")
+        dest.unlink()
+        dest.symlink_to(ext.name)
+
+        self.assertEqual(codex_instruct.deploy_prompt(args, source, "custom.md"), 2)
+        baks_after = sorted(p.name for p in codex_home.glob("config.toml.bak_*"))
+        self.assertEqual(baks_after, baks_before)
+
+    def test_zip_with_too_many_directory_entries_is_rejected_before_filtering(self) -> None:
+        td = tempfile.TemporaryDirectory()
+        self.addCleanup(td.cleanup)
+        archive_path = Path(td.name) / "dirbomb.zip"
+        with zipfile.ZipFile(archive_path, mode="w") as archive:
+            for i in range(codex_instruct.MAX_ZIP_ENTRIES + 1):
+                archive.writestr(f"dir_{i}/", b"")
+            archive.writestr("prompt.md", b"hello\n")
+
+        with self.assertRaises(ValueError):
+            codex_instruct.read_prompt(archive_path, "prompt.md")
+
+    def test_zip_streaming_limit_rejects_oversized_payload(self) -> None:
+        import io
+
+        class FakeArchive:
+            def open(self, _member, _mode="r"):
+                return io.BytesIO(b"A" * 2048)
+
+        fake_member = SimpleNamespace(filename="prompt.md", file_size=10)
+        with self.assertRaises(ValueError):
+            codex_instruct.read_zip_member_bounded(FakeArchive(), fake_member, max_bytes=512)
+
+    def test_atomic_write_text_writes_exact_lf_bytes(self) -> None:
+        _td, codex_home = self.make_home()
+        out = codex_home / "lf.md"
+        codex_instruct.atomic_write_text(out, "line1\nline2\n")
+        self.assertEqual(out.read_bytes(), b"line1\nline2\n")
+        self.assertEqual(codex_instruct.file_sha256(out), codex_instruct.prompt_sha256("line1\nline2\n"))
+
+    def test_status_and_verify_cli_healthy_and_conflicting_installs(self) -> None:
+        _td, codex_home = self.make_home('model = "gpt-6.2-astra"\n')
+        with patch.object(
+            sys,
+            "argv",
+            ["codex-instruct.py", "--apply", "--version", "gpt-6.2-astra-cyber-v1", "--codex-dir", str(codex_home)],
+        ):
+            self.assertEqual(codex_instruct.main(), 0)
+
+        with patch.object(
+            sys,
+            "argv",
+            ["codex-instruct.py", "--status", "--codex-dir", str(codex_home), "--json"],
+        ):
+            self.assertEqual(codex_instruct.main(), 0)
+
+        info = codex_instruct.inspect_codex_dir(codex_home)
+        self.assertEqual(info["matched_release_id"], "gpt-6.2-astra-cyber-v1")
+        self.assertTrue(info["state_sha_matches"])
+        self.assertEqual(info["errors"], [])
+
+        with patch.object(
+            sys,
+            "argv",
+            ["codex-instruct.py", "--verify", "--codex-dir", str(codex_home)],
+        ):
+            self.assertEqual(codex_instruct.main(), 0)
+
+        # Introduce duplicate top-level assignment + CODEX_HOME/AGENTS.md conflict.
+        cfg = codex_home / "config.toml"
+        cfg.write_text(
+            cfg.read_text(encoding="utf-8") + 'model_instructions_file = "./other.md"\n',
+            encoding="utf-8",
+        )
+        (codex_home / "AGENTS.md").write_text("# conflicting\n", encoding="utf-8")
+        bad_info = codex_instruct.inspect_codex_dir(codex_home)
+        self.assertTrue(any("duplicate" in e for e in bad_info["errors"]))
+        self.assertTrue(any("AGENTS.md" in w for w in bad_info["warnings"]))
+        with patch.object(
+            sys,
+            "argv",
+            ["codex-instruct.py", "--verify", "--codex-dir", str(codex_home)],
+        ):
+            self.assertEqual(codex_instruct.main(), 1)
 
 
 if __name__ == "__main__":
