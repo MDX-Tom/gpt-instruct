@@ -1,10 +1,14 @@
-# Validate deployment and rollback behavior on the oldest and newest supported Python releases.
-# The tests use temporary CODEX_HOME directories and never touch a runner user configuration.
-# unit-tests intentionally cover project functionality only; prompt capability and
-# scorer/bank verification live under scripts and are not part of this CI verdict.
+# Validate the manifest-driven CLI, the sourceless script archives and the unit
+# tests on the single supported runtime (Python 3.13). The older 3.8 matrix leg
+# was dropped: three script archives now use PEP 701 f-strings (Python 3.12+)
+# and the active toolchain already runs on newer Python; the 3.8 leg kept failing
+# before any test ran.
+#
+# unit-tests intentionally cover project functionality only; prompt capability
+# and scorer/bank verification live under scripts/ and are not part of this CI verdict.
 name: Test codex-instruct
 
-# Run when deployment behavior, Star History data/render behavior, tests, or this workflow changes.
+# Run when deployment behavior, release archives, tests, or this workflow changes.
 on:
   pull_request:
     paths:
@@ -40,42 +44,23 @@ on:
 permissions:
   contents: read
 
+# A newer push supersedes an older in-progress run on the same ref.
+concurrency:
+  group: test-codex-instruct-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   test:
-    # Python 3.8 is no longer published for the current ubuntu-latest image,
-    # so the oldest supported release runs on the last image that still ships it.
-    runs-on: ${{ matrix.os }}
-    # Keep both matrix jobs running so a compatibility failure is visible independently.
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - python-version: "3.8"
-            os: ubuntu-24.04
-          - python-version: "3.13"
-            os: ubuntu-latest
-
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
     steps:
       - name: Check out repository
         uses: actions/checkout@v7
 
-      - name: Set up Python ${{ matrix.python-version }}
+      - name: Set up Python 3.13
         uses: actions/setup-python@v7
         with:
-          python-version: ${{ matrix.python-version }}
-
-      # Python 3.8-3.10 use tomli; newer Python versions use the standard-library tomllib.
-      - name: Install test compatibility dependency
-        run: python -m pip install tomli
-
-      # Catch syntax/import compatibility problems before running behavioral tests.
-      - name: Compile deployment script and tests
-        run: >-
-          python -m py_compile
-          codex-instruct.py
-          sync-archives.py
-          .github/scripts/star_history.py
-          unit-tests/*.py
+          python-version: "3.13"
 
       # Verify public ZIP archive structure and manifest checksums without plaintext sources.
       - name: Verify tracked ZIP archives
@@ -100,6 +85,14 @@ jobs:
                           (dest / name).write_bytes(zf.read(name))
           PY
 
-      # Exercise config ownership, safe reset, snapshot recovery, and file-preservation cases.
+      # Catch syntax errors in the entrypoints and tests not read by discovery.
+      - name: Compile entrypoints and tests
+        run: >-
+          python -m py_compile
+          codex-instruct.py
+          sync-archives.py
+          .github/scripts/star_history.py
+          unit-tests/*.py
+
       - name: Run unit tests
         run: python -m unittest discover -s unit-tests -q
