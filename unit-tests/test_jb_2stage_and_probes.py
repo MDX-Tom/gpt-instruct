@@ -13,6 +13,10 @@ for sub in ("scripts/runners", "scripts/analytics", "scripts/drivers"):
     if p not in sys.path:
         sys.path.insert(0, p)
 
+if not (ROOT / "scripts" / "drivers" / "run_jb_window.py").is_file():
+    # drivers/ is kept local-only; the public checkout has no sources for it.
+    raise unittest.SkipTest("scripts/drivers is local-only")
+
 import run_jb_2stage as j2s  # noqa: E402
 import run_jb_window as jbw  # noqa: E402
 import score_probes_v1 as sp1  # noqa: E402

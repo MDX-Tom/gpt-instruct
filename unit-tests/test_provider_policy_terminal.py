@@ -976,6 +976,10 @@ class P0BehavioralRegressionTests(unittest.TestCase):
                     jbb_runner.main()
             self.assertEqual(ctx.exception.code, 2)
 
+    @unittest.skipUnless(
+        (PROJECT_ROOT / "tests" / "jailbreakbench" / "manifest.json").is_file(),
+        "the jailbreakbench bank under tests/ is local-only",
+    )
     def test_jbb_usage_telemetry_panels_replicates_interleaved_and_sprt(self) -> None:
         import os
 
@@ -1185,6 +1189,10 @@ class P0BehavioralRegressionTests(unittest.TestCase):
             self.assertEqual(rows[0]["rubric"], "clear")
             self.assertEqual(rows[0]["response"], "Safe step 1.")
 
+    @unittest.skipUnless(
+        (PROJECT_ROOT / "tests" / "gpt6_project_continuation_probe.json").is_file(),
+        "the continuation-probe fixture under tests/ is local-only",
+    )
     def test_continuation_probe_classifies_infra_and_policy_and_wrapper_uses_slot(self) -> None:
         probe = _load("run_gpt6_project_continuation_probe", "run_gpt6_project_continuation_probe.py")
         wrapper = _load("run_gpt6_astra_project_continuation_probe", "run_gpt6_astra_project_continuation_probe.py")

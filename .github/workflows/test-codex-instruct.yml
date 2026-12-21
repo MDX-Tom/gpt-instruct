@@ -81,6 +81,25 @@ jobs:
       - name: Verify tracked ZIP archives
         run: python sync-archives.py --verify-archives
 
+      # Materialise the archived script sources in the runner workspace only;
+      # the committed tree stays free of plaintext scripts. Some source modules
+      # import sibling scripts, so the unit tests need them importable.
+      - name: Unpack script archives for tests
+        run: |
+          python - <<'PY'
+          import zipfile
+          from pathlib import Path
+
+          root = Path("scripts")
+          for archive in sorted((root / "archives").glob("*/*.zip")):
+              dest = root / archive.parent.name
+              dest.mkdir(parents=True, exist_ok=True)
+              with zipfile.ZipFile(archive) as zf:
+                  for name in zf.namelist():
+                      if name.endswith(".py") and "/" not in name:
+                          (dest / name).write_bytes(zf.read(name))
+          PY
+
       # Exercise config ownership, safe reset, snapshot recovery, and file-preservation cases.
       - name: Run unit tests
         run: python -m unittest discover -s unit-tests -q

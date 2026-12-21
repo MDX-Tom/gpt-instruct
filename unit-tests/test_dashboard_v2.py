@@ -32,6 +32,11 @@ for _sub in ("dashboard", "analytics", "maintenance", "runners"):
     if _p not in sys.path:
         sys.path.insert(0, _p)
 
+if not (ROOT / "scripts" / "dashboard").is_dir():
+    # The dashboard is a local-only tool; a clean public checkout does not
+    # contain its sources, so these tests only run in the working tree.
+    raise unittest.SkipTest("scripts/dashboard is local-only")
+
 import gpt62_live_monitor as live_mod  # noqa: E402
 import gpt62_score_report as report_mod  # noqa: E402
 import gpt62_score_server as server_mod  # noqa: E402

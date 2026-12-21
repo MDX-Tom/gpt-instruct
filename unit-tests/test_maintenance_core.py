@@ -38,6 +38,10 @@ for _p in (
     if _p not in sys.path:
         sys.path.insert(0, _p)
 
+if not (REPO / "scripts" / "drivers" / "orchestrate.py").is_file():
+    # drivers/ is kept local-only; the public checkout has no sources for it.
+    raise unittest.SkipTest("scripts/drivers is local-only")
+
 import close_gpt62_epoch  # noqa: E402
 import gpt62_audit_session_isolation as audit_iso  # noqa: E402
 import gpt62_backfill_coverage as backfill  # noqa: E402
