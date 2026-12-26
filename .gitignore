@@ -1,6 +1,9 @@
 __pycache__/
 *.pyc
 *.log
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
 reports/
 tests/
 releases/
@@ -53,6 +56,7 @@ docs/architecture/*.drawio
 # 2026-12-11 结构收口把这 8 个历史驱动移入 scripts/drivers/legacy/，
 # 单层规则 /scripts/drivers/*.sh 覆盖不到子目录，必须单独忽略，否则会被发布。
 /scripts/*.sh
+/scripts/*/*.sh
 /scripts/drivers/*.sh
 /scripts/drivers/legacy/
 
