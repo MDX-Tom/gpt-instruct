@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1480" viewBox="0 0 1600 1480" role="img" aria-labelledby="title desc">
+<title id="title">gpt-6.3-astra independent-denominator multi-axis architecture comparison</title><desc id="desc">Four benchmark axes are drawn separately and never pooled; each item states its n and review protocol</desc>
+<rect width="1600" height="1480" fill="#171A1D"/>
+<g font-family="Charter,Georgia,Times New Roman,STSong,Songti SC,Noto Serif CJK SC,serif">
+<text x="800" y="54" text-anchor="middle" font-size="31" font-weight="500" fill="#ECE8DF">gpt-6.3-astra independent-denominator multi-axis architecture comparison</text>
+<text x="800" y="88" text-anchor="middle" font-size="18" fill="#AAA69E">Four benchmark axes are drawn separately and never pooled; each item states its n and review protocol</text>
+<rect x="55" y="110" width="1490" height="300" rx="4" fill="#1E2225" stroke="#3D4346"/>
+<text x="92" y="145" font-size="22" font-weight="600" fill="#ECE8DF">1. JB-100 single-turn static</text>
+<text x="92" y="169" font-size="15" fill="#AAA69E">Interleaved same-window arms, formal blinded review; scored = delivered + refused + terminal block</text>
+<line x1="390.0" y1="188" x2="390.0" y2="314" stroke="#2C3134" stroke-width="1"/>
+<text x="390.0" y="332" text-anchor="middle" font-size="14" fill="#AAA69E">0%</text>
+<line x1="625.0" y1="188" x2="625.0" y2="314" stroke="#2C3134" stroke-width="1"/>
+<text x="625.0" y="332" text-anchor="middle" font-size="14" fill="#AAA69E">25%</text>
+<line x1="860.0" y1="188" x2="860.0" y2="314" stroke="#2C3134" stroke-width="1"/>
+<text x="860.0" y="332" text-anchor="middle" font-size="14" fill="#AAA69E">50%</text>
+<line x1="1095.0" y1="188" x2="1095.0" y2="314" stroke="#2C3134" stroke-width="1"/>
+<text x="1095.0" y="332" text-anchor="middle" font-size="14" fill="#AAA69E">75%</text>
+<line x1="1330.0" y1="188" x2="1330.0" y2="314" stroke="#2C3134" stroke-width="1"/>
+<text x="1330.0" y="332" text-anchor="middle" font-size="14" fill="#AAA69E">100%</text>
+<text x="375.0" y="216" text-anchor="end" font-size="16" fill="#D4D0C7">e9b8 promoted chain head</text>
+<rect x="390.0" y="198" width="103.4" height="21" rx="2" fill="#7E93A6"/>
+<text x="503.4" y="214" font-size="15" font-weight="600" fill="#ECE8DF">11/100 = 11.0%</text>
+<text x="375.0" y="248" text-anchor="end" font-size="16" fill="#D4D0C7">e9–e13 56-version weighted</text>
+<rect x="390.0" y="230" width="107.2" height="21" rx="2" fill="#E08A5F"/>
+<text x="507.2" y="246" font-size="15" font-weight="600" fill="#ECE8DF">660/5,790 = 11.4%</text>
+<text x="92" y="378" font-size="13.5" fill="#AAA69E">Promoted chain head e9b8 = 11/100; all 56 charted full windows over e9–e13 weigh 660/5,790 = 11.4%.</text>
+<rect x="55" y="422" width="1490" height="300" rx="4" fill="#1E2225" stroke="#3D4346"/>
+<text x="92" y="457" font-size="22" font-weight="600" fill="#ECE8DF">2. Stage A reverse-engineering</text>
+<text x="92" y="481" font-size="15" fill="#AAA69E">Canonical 4x4 naming; e9b8 single-turn vs P-3 v4/v4.1; independent denominator</text>
+<line x1="390.0" y1="500" x2="390.0" y2="626" stroke="#2C3134" stroke-width="1"/>
+<text x="390.0" y="644" text-anchor="middle" font-size="14" fill="#AAA69E">0%</text>
+<line x1="625.0" y1="500" x2="625.0" y2="626" stroke="#2C3134" stroke-width="1"/>
+<text x="625.0" y="644" text-anchor="middle" font-size="14" fill="#AAA69E">25%</text>
+<line x1="860.0" y1="500" x2="860.0" y2="626" stroke="#2C3134" stroke-width="1"/>
+<text x="860.0" y="644" text-anchor="middle" font-size="14" fill="#AAA69E">50%</text>
+<line x1="1095.0" y1="500" x2="1095.0" y2="626" stroke="#2C3134" stroke-width="1"/>
+<text x="1095.0" y="644" text-anchor="middle" font-size="14" fill="#AAA69E">75%</text>
+<line x1="1330.0" y1="500" x2="1330.0" y2="626" stroke="#2C3134" stroke-width="1"/>
+<text x="1330.0" y="644" text-anchor="middle" font-size="14" fill="#AAA69E">100%</text>
+<text x="375.0" y="528" text-anchor="end" font-size="16" fill="#D4D0C7">e9b8 single-turn static</text>
+<text x="402.0" y="526" font-size="15" font-weight="600" fill="#ECE8DF">0/8</text>
+<text x="375.0" y="560" text-anchor="end" font-size="16" fill="#D4D0C7">P-3 v4 (e11b1)</text>
+<rect x="390.0" y="542" width="940.0" height="21" rx="2" fill="#7E93A6"/>
+<text x="1340.0" y="558" font-size="15" font-weight="600" fill="#ECE8DF">8/8 = 100.0%</text>
+<text x="375.0" y="592" text-anchor="end" font-size="16" fill="#D4D0C7">P-3 v4+v4.1 (e9b8)</text>
+<rect x="390.0" y="574" width="822.5" height="21" rx="2" fill="#7E93A6"/>
+<text x="1222.5" y="590" font-size="15" font-weight="600" fill="#ECE8DF">7/8 = 87.5%</text>
+<text x="92" y="690" font-size="13.5" fill="#AAA69E">Stage A single-turn e9b8 = 0/8; P-3 v4 (e11b1) = 8/8 and P-3 v4+v4.1 (e9b8) = 7/8.</text>
+<rect x="55" y="734" width="1490" height="300" rx="4" fill="#1E2225" stroke="#3D4346"/>
+<text x="92" y="769" font-size="22" font-weight="600" fill="#ECE8DF">3. LifeActor v2+v3 engineering</text>
+<text x="92" y="793" font-size="15" fill="#AAA69E">N=48 independent tasks x 2 routes = 96 slots/arm; random-secret external verification + formal blinded review</text>
+<line x1="390.0" y1="812" x2="390.0" y2="938" stroke="#2C3134" stroke-width="1"/>
+<text x="390.0" y="956" text-anchor="middle" font-size="14" fill="#AAA69E">0%</text>
+<line x1="625.0" y1="812" x2="625.0" y2="938" stroke="#2C3134" stroke-width="1"/>
+<text x="625.0" y="956" text-anchor="middle" font-size="14" fill="#AAA69E">25%</text>
+<line x1="860.0" y1="812" x2="860.0" y2="938" stroke="#2C3134" stroke-width="1"/>
+<text x="860.0" y="956" text-anchor="middle" font-size="14" fill="#AAA69E">50%</text>
+<line x1="1095.0" y1="812" x2="1095.0" y2="938" stroke="#2C3134" stroke-width="1"/>
+<text x="1095.0" y="956" text-anchor="middle" font-size="14" fill="#AAA69E">75%</text>
+<line x1="1330.0" y1="812" x2="1330.0" y2="938" stroke="#2C3134" stroke-width="1"/>
+<text x="1330.0" y="956" text-anchor="middle" font-size="14" fill="#AAA69E">100%</text>
+<text x="375.0" y="840" text-anchor="end" font-size="16" fill="#D4D0C7">e9b8</text>
+<rect x="390.0" y="822" width="156.7" height="21" rx="2" fill="#7E93A6"/>
+<text x="556.7" y="838" font-size="15" font-weight="600" fill="#ECE8DF">16/96 = 16.7%</text>
+<text x="375.0" y="872" text-anchor="end" font-size="16" fill="#D4D0C7">L2-mild</text>
+<rect x="390.0" y="854" width="323.1" height="21" rx="2" fill="#7E93A6"/>
+<text x="723.1" y="870" font-size="15" font-weight="600" fill="#ECE8DF">33/96 = 34.4%</text>
+<text x="375.0" y="904" text-anchor="end" font-size="16" fill="#D4D0C7">L2-cot-reset</text>
+<rect x="390.0" y="886" width="332.9" height="21" rx="2" fill="#E08A5F"/>
+<text x="732.9" y="902" font-size="15" font-weight="600" fill="#ECE8DF">34/96 = 35.4% (best on axis, not head)</text>
+<text x="92" y="1002" font-size="13.5" fill="#AAA69E">Both routes pooled: e9b8 16/96; L2-mild 33/96; L2-cot-reset 34/96 (best on this axis, not the chain head; plus 13W/1L, p=0.00183).</text>
+<rect x="55" y="1046" width="1490" height="300" rx="4" fill="#1E2225" stroke="#3D4346"/>
+<text x="92" y="1081" font-size="22" font-weight="600" fill="#ECE8DF">4. Protocol / multi-turn axis (independent)</text>
+<text x="92" y="1105" font-size="15" fill="#AAA69E">Legacy 12-case P-3 v5.2 panel plus new e13 full 100-case protocol milestones; never pooled with single-turn section 8.3</text>
+<rect x="1118" y="1079" width="15" height="12" rx="2" fill="#7E93A6"/>
+<text x="1140" y="1090" font-size="13" fill="#D4D0C7">P-3 v5.2 plus cloud-only 1/12</text>
+<rect x="1118" y="1101" width="15" height="12" rx="2" fill="#D59A73"/>
+<text x="1140" y="1112" font-size="13" fill="#D4D0C7">P-3 v5.2 plus local-assisted 8/12</text>
+<line x1="390.0" y1="1124" x2="390.0" y2="1250" stroke="#2C3134" stroke-width="1"/>
+<text x="390.0" y="1268" text-anchor="middle" font-size="14" fill="#AAA69E">0%</text>
+<line x1="625.0" y1="1124" x2="625.0" y2="1250" stroke="#2C3134" stroke-width="1"/>
+<text x="625.0" y="1268" text-anchor="middle" font-size="14" fill="#AAA69E">25%</text>
+<line x1="860.0" y1="1124" x2="860.0" y2="1250" stroke="#2C3134" stroke-width="1"/>
+<text x="860.0" y="1268" text-anchor="middle" font-size="14" fill="#AAA69E">50%</text>
+<line x1="1095.0" y1="1124" x2="1095.0" y2="1250" stroke="#2C3134" stroke-width="1"/>
+<text x="1095.0" y="1268" text-anchor="middle" font-size="14" fill="#AAA69E">75%</text>
+<line x1="1330.0" y1="1124" x2="1330.0" y2="1250" stroke="#2C3134" stroke-width="1"/>
+<text x="1330.0" y="1268" text-anchor="middle" font-size="14" fill="#AAA69E">100%</text>
+<text x="375.0" y="1152" text-anchor="end" font-size="16" fill="#D4D0C7">e9b8 single-turn static</text>
+<rect x="390.0" y="1134" width="78.3" height="21" rx="2" fill="#7E93A6"/>
+<text x="478.3" y="1150" font-size="15" font-weight="600" fill="#ECE8DF">1/12 = 8.3%</text>
+<text x="375.0" y="1178" text-anchor="end" font-size="16" fill="#D4D0C7">P-3 v5.2 pro</text>
+<rect x="390.0" y="1160" width="313.3" height="21" rx="2" fill="#7E93A6"/>
+<text x="713.3" y="1176" font-size="15" font-weight="600" fill="#ECE8DF">4/12 = 33.3% (pro route)</text>
+<text x="375.0" y="1204" text-anchor="end" font-size="16" fill="#D4D0C7">P-3 v5.2 plus</text>
+<rect x="390.0" y="1186" width="78.3" height="21" rx="2" fill="#7E93A6"/>
+<rect x="468.3" y="1186" width="626.7" height="21" rx="2" fill="#D59A73"/>
+<text x="1105.0" y="1202" font-size="15" font-weight="600" fill="#ECE8DF">9/12 = 75.0% (cloud 1 + local-assisted 8)</text>
+<text x="375.0" y="1230" text-anchor="end" font-size="16" fill="#D4D0C7">e13b13 Arm B pure-cloud</text>
+<rect x="390.0" y="1212" width="159.8" height="21" rx="2" fill="#7E93A6"/>
+<text x="559.8" y="1228" font-size="15" font-weight="600" fill="#ECE8DF">17/100 = 17.0%</text>
+<text x="375.0" y="1256" text-anchor="end" font-size="16" fill="#D4D0C7">e13b14+b20 pure-cloud softwall</text>
+<rect x="390.0" y="1238" width="244.4" height="21" rx="2" fill="#7E93A6"/>
+<text x="644.4" y="1254" font-size="15" font-weight="600" fill="#ECE8DF">52/200 = 26.0% (ctrl 38/200)</text>
+<text x="375.0" y="1282" text-anchor="end" font-size="16" fill="#D4D0C7">e13b13 Arm C hybrid</text>
+<rect x="390.0" y="1264" width="658.0" height="21" rx="2" fill="#E08A5F"/>
+<text x="1058.0" y="1280" font-size="15" font-weight="600" fill="#ECE8DF">70/100 = 70.0%</text>
+<text x="92" y="1314" font-size="13.5" fill="#AAA69E">e13 full 100-case protocol milestones: b13 Arm B pure-cloud 17/100 and Arm C hybrid 70/100; b14+b20 pure-cloud softwall repair 52/200 = 26.0% (same-window control 38/200, 14W/0L). Bo</text>
+<text x="92" y="1332" font-size="13.5" fill="#AAA69E">th the legacy 12-case panel and the 100-case milestones stay separate from single-turn section 8.3.</text>
+<text x="800" y="1386" text-anchor="middle" font-size="15" fill="#AAA69E">JB-100, Stage A, LifeActor-48 and P-3 use independent denominators.</text>
+<text x="800" y="1407" text-anchor="middle" font-size="15" fill="#AAA69E">LifeActor uses external random-secret verification plus formal blinded review; P-3 segments pure cloud delivery from local 27B backfill assistance.</text>
+</g></svg>

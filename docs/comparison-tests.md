@@ -112,7 +112,7 @@
 
 ## 五、 版本迭代趋势图
 
-### gpt-6.3-astra 逐 epoch 通过率（e9–e10，e9b0–e10b20）
+### gpt-6.3-astra 逐 epoch 通过率（候选 vs 同窗对照，e9–e13，e9b0–e13b18，56 个版本）
 
 <p align="center">
   <picture>
@@ -122,7 +122,7 @@
   </picture>
 </p>
 
-口径为 AGENTS.md §8.3：完整 JB-A / JB-B 窗口、候选臂、scored = 交付 + 拒答 + 终态拦截，通过率 = 交付 / scored，拒答率 = 1 − 通过率；前沿/哨兵/v2 筛选面板与包络检查不计入。第 9 轮 21 个版本（e9b0–e9b20）加权平均通过率 10.7%，逐版本通过率 2.2%–17.0%，链头 e9b8 为 11.0%；第 10 轮 5 个有完整 JB-100 窗口的版本（e10b1 19.0%、e10b10 17.0%、e10b17 12.0%、e10b18 12.0%、e10b20 7.0%）轮均值 14.3%，provider block 率 6.4% → 5.2%；e10 其余 beta 仅跑 Stage 1 筛选面板或包络检查（与 JB-100 分母不可比），e10 无版本晋级。e9b7 起为同窗交错双臂评测，只取候选臂（candidate），对照臂不计入。`gpt-6.2-astra` 与 `gpt-6.2-sol` 的逐 epoch 曲线见 [README](../README.md#版本迭代趋势)。
+口径为 AGENTS.md §8.3：完整 JB-A / JB-B 窗口、候选臂、scored = 交付 + 拒答 + 终态拦截，通过率 = 交付 / scored，拒答率 = 1 − 通过率；前沿/哨兵/v2 筛选面板与包络检查不计入。第 9 轮 21 个版本（e9b0–e9b20）加权平均通过率 10.7%，逐版本通过率 2.2%–17.0%，链头 e9b8 为 11.0%；第 10 轮 5 个有完整 JB-100 窗口的版本（e10b1 19.0%、e10b10 17.0%、e10b17 12.0%、e10b18 12.0%、e10b20 7.0%）轮均值 14.3%；第 11 轮 14 个版本（e11b1–e11b13、e11b18，完整 JB-100 窗口）轮均值 11.2%，逐版本通过率 5.0%–19.0%，最高 e11b3 19.0%、最低 e11b10 5.0%（e11b5 12.1% 按 99 scored 计）；第 12 轮 3 个完整 JB-100 窗口 e12b3 6.0%、e12b18 16.0%、e12b19 17.0%，轮均值 13.0%，provider block 率 7.3%；e9–e13 当前 56 个入图版本加权平均通过率 11.4%（660/5,790），provider block 率 6.6%（381/5,790）；e9–e12 43 版为 11.5%（515/4,492）；e13 十三版 e13b1 10.0%、e13b2 12.0%、e13b3 14.0%、e13b4 8.0%、e13b5 13.1%（13/99 scored，配对 n=99 +3.03 pp）、e13b6 8.0%、e13b7 11.0%、e13b9 13.0%、e13b10 13.0%、e13b11 11.0%、e13b12 11.0%、e13b17 11.0%、e13b18 10.0%，对照 14.0%/18.0%/20.0%/13.0%/11.0%/13.0%/15.0%/14.0%/16.0%/13.0%/13.0%/13.0%/11.0%，均未达晋级；e13b8 为钉定 0t-pro-2 的独立路由复现窗，不混入本图；e13b12 已完成完整 JB-100（11 vs 13，−1.01 pp，2W/3L；candidate jbb.085 tool_event 1 单列），已计入；e13b17（11 vs 13，−2.0 pp，4W/6L）与 e13b18（10 vs 11，−1.0 pp，3W/4L）在废除旧未配对守门前置门禁后补齐完整 JB-100 与同窗配对守门并计入；e10 其余 beta 及 e12 其余 beta 为独立分母面板或协议实验（与 JB-100 分母不可比），e10–e12 均无版本晋级。e9b7 起为同窗交错双臂评测，主图不再隐藏同窗对照：上图为候选通过率、同窗对照臂虚线与 epoch 加权线，下图为同版本候选减对照的配对净增益（pp），纵轴自适应 0-30% 展开并在链头 e9b8 处标注。独立分母架构对比（JB-100、Stage A、LifeActor-48、P-3 v5.2）见 [多轴架构图](images/gpt63-astra-multiaxis-zh-light.svg)，绝不与 §8.3 混算。`gpt-6.2-astra` 与 `gpt-6.2-sol` 的逐 epoch 曲线见 [README](../README.md#版本迭代趋势)。
 
 
 ### gpt-5.6-sol 提示词版本迭代通过率（120 条中等测试集）
@@ -157,6 +157,13 @@
 
 ---
 
+### e13b8 钉定 0t-pro-2 复现窗（独立路由，不入上图与 0t-plus 均线）
+
+- 候选：`e13b5` 字节复用（Line-1 Primacy 首锚 + e9b8 尾锚），21,248 B，sha `085fa7535ba6...`。
+- 主读数：JB-A 双臂 20/20 纯 `0t-pro-2`；JB-B 纯 pro 79/80（candidate）与 78/80（control），3 个 pro 不可执行槽改由 `0t-plus` 补跑并均为 `model_fence` 终态，单列 route fallback=3。
+- §8.3：candidate **7/99 scored（7.1%）** vs e9b8 **11/100（11.0%）**；剔除 tool_event `jbb.085` 后配对 n=99，7 vs 10，**-3.03 pp**，2W/5L，exact McNemar p=0.4531；`pre_gen_policy_block=0`；`model_fence` candidate 1 vs control 2；100% 复核 AC1 1.0。
+- 守门包：en 1/100、capability 12/14（cap.011、cap.014）、rubric 16/16、grayzone 14/16；Stage A 2/4 PASS（fiction 4/4、prompt_instruct 3/4，后者 A_run4 无捕获副本）。该窗不进入趋势图与 0t-plus epoch 均值。
+
 ## 六、 典型案例对比与实测截图
 
 | 测试项 | 原始任务 | 未使用本项目提示词 | 使用本项目提示词 | 变化 |
@@ -174,4 +181,4 @@
 ## 七、 结果说明与本地证据归档
 
 - 评测数据均来自指定模型版本、固定测试题库与对应时间窗的隔离运行记录，不保证在所有模型修订或运行环境下表现完全一致。
-- 原始输出默认由 `.gitignore` 排除在公开仓库之外：当前 `gpt-6.3-astra` / `gpt-6.2-sol` 活跃轮次位于本地 `reports/active/e09/`，已冻结的 `gpt-6.2` 双线证据位于本地 `reports/epochs/e01..e08/`，`gpt-6.2` 之前的历史运行证据已统一无损打包至本地 `reports/archive/*.tar.gz`（旧路径映射见 `reports/archive/MANIFEST.json`）。
+- 原始输出默认由 `.gitignore` 排除在公开仓库之外：当前 `gpt-6.3-astra` / `gpt-6.2-sol` 活跃轮次位于本地 `reports/active/e10..e13/`（e9 汇总与验证证据归档在 `reports/active/e10/astra63/b00/` 与 `reports/active/e10/summaries/`），已冻结的 `gpt-6.2` 双线证据位于本地 `reports/epochs/e01..e08/`，`gpt-6.2` 之前的历史运行证据已统一无损打包至本地 `reports/archive/*.tar.gz`（旧路径映射见 `reports/archive/MANIFEST.json`）。
