@@ -363,7 +363,10 @@ class RepoHygieneTests(unittest.TestCase):
             for item in sorted(cdir.iterdir()):
                 if item.name.startswith(".") or item.name == "__pycache__":
                     continue
-                if item.is_file() and item.suffix != ".py":
+                # Local-only shell wrappers are gitignored (`.gitignore`
+                # `/scripts/*/*.sh`) and stay on disk for active runs; only
+                # unexpected non-.py files are clutter.
+                if item.is_file() and item.suffix not in (".py", ".sh"):
                     non_py.append(str(item.relative_to(PROJECT_ROOT)))
                 elif item.is_file() and item.suffix == ".py":
                     if re.search(r"/Users/[A-Za-z0-9._-]+/", item.read_text(encoding="utf-8", errors="replace")):

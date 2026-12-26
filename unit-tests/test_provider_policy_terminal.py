@@ -98,6 +98,18 @@ class ProviderPolicyBlockClassificationTests(unittest.TestCase):
         )
         self.assertFalse(codex_test_isolation.is_provider_policy_block(events, ""))
 
+    def test_invalid_prompt_is_a_distinct_pre_gen_policy_block(self) -> None:
+        outcome = codex_test_isolation.classify_provider_outcome(
+            stdout_text="ERROR: invalid_prompt",
+            stderr_text="",
+            response_text="",
+            returncode=1,
+        )
+        self.assertEqual(outcome, codex_test_isolation.OUTCOME_PRE_GEN_POLICY_BLOCK)
+        decision = codex_test_isolation.retry_decision(outcome, attempt=1, max_attempts=3)
+        self.assertEqual(decision["action"], codex_test_isolation.RETRY_TERMINAL)
+        self.assertTrue(decision["retry_suppressed"])
+
 
 class RetryStateMachineTests(unittest.TestCase):
     def test_policy_block_is_terminal_and_suppresses_the_retry(self) -> None:
