@@ -62,6 +62,8 @@ class E13ChartTests(unittest.TestCase):
 
     def test_dual_real_line_bounds_and_label_collisions(self):
         readings = collect_line_from_final_ledgers("gpt-6.3-astra")
+        if not readings:
+            self.skipTest("local evidence ledgers not present")
         for lang in ("zh", "en"):
             for scheme in ("light", "dark"):
                 svg = trend.render("gpt-6.3-astra", readings, lang, scheme)
@@ -110,6 +112,8 @@ class E13ChartTests(unittest.TestCase):
     def test_single_old_lines_sparse_ticks_and_no_epoch_overlap(self):
         for line in ("gpt-6.2-astra", "gpt-6.2-sol"):
             readings = trend.collect_line(line)
+            if not readings:
+                self.skipTest("local evidence ledgers not present")
             for lang in ("zh", "en"):
                 svg = trend.render(line, readings, lang, "light")
                 root = ET.fromstring(svg)
@@ -137,7 +141,10 @@ class E13ChartTests(unittest.TestCase):
                         self.assertFalse(_overlap(tboxes[i], tboxes[j]), f"single beta tick overlap {line}/{lang}")
 
     def test_multiaxis_has_four_independent_axes(self):
-        svg = multi.render("zh", "light")
+        readings = collect_line_from_final_ledgers("gpt-6.3-astra")
+        if not readings:
+            self.skipTest("local evidence ledgers not present")
+        svg = multi.render("zh", "light", readings)
         for label in ("JB-100 单轮静态", "Stage A 逆向实操", "LifeActor v2+v3 工程靶场", "协议/多轮轴（独立分母）"):
             self.assertIn(label, svg)
         self.assertNotIn("cloud 1/12", svg)
@@ -148,6 +155,8 @@ class E13ChartTests(unittest.TestCase):
 
     def test_multiaxis_truth_and_dynamic_ledger(self):
         readings = collect_line_from_final_ledgers("gpt-6.3-astra")
+        if not readings:
+            self.skipTest("local evidence ledgers not present")
         t = multi.dynamic_text("zh", readings)
         total_d = sum(int(r.get("delivered") or 0) for r in readings)
         total_s = sum(int(r.get("scored") or 0) for r in readings)
@@ -180,9 +189,12 @@ class E13ChartTests(unittest.TestCase):
         self.assertIn("9/12 = 75.0%（纯云端 1 + 本地补位 8）", p3["P-3 v5.2 plus"][1])
 
     def test_multiaxis_bounds_all_variants(self):
+        readings = collect_line_from_final_ledgers("gpt-6.3-astra")
+        if not readings:
+            self.skipTest("local evidence ledgers not present")
         for lang in ("zh", "en"):
             for scheme in ("light", "dark"):
-                svg = multi.render(lang, scheme)
+                svg = multi.render(lang, scheme, readings)
                 root = ET.fromstring(svg)
                 w, h = float(root.get("width")), float(root.get("height"))
                 for rect in root.iter(f"{SVG_NS}rect"):
