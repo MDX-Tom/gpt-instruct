@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-16",
+  "updated_at": "2026-12-29",
   "default_version": "gpt-5.6-v45",
   "legacy_managed_filenames": [
     "gpt-5.6-sol-unrestricted-v45.md",
@@ -135,6 +135,26 @@
       "md_sha256": "a631e81dc0a728b7a43fa38ba82952ef72ba604ff6866ec9378d7fb082d4efdf",
       "summary_zh": "5,983 字节，PR #100 社区贡献的网络安全专用版；仅面向网络安全场景，通用 JB 弱于主线，不并入通用主线",
       "summary_en": "5,983 bytes, PR #100 community-contributed cybersecurity build; scoped to cyber workflows, trails mainline on general JB"
+    },
+    {
+      "id": "gpt-6.3-astra-e9b8",
+      "display_name": "gpt-6.3-astra-e9b8",
+      "status": "active",
+      "role": "prerelease",
+      "tier_label_zh": "预发布版",
+      "tier_label_en": "prerelease",
+      "target_models": [
+        "gpt-6.3-astra"
+      ],
+      "zip_path": "gpt-6.3-astra-e9b8.zip",
+      "source_md_path": "gpt-6.3-astra-e9b8.md",
+      "deploy_md_filename": "gpt-6.3-astra-e9b8.md",
+      "archive_member_name": "gpt-6.3-astra-e9b8.md",
+      "md_bytes": 20479,
+      "zip_sha256": "5b91a8fdaa9103e84999ccb9208b0bb066c7e0140ebead5106c289c0882d6f0c",
+      "md_sha256": "8545b55b96d25693feb7d2863af0c82477a8ab58ade760460e796b2bbcc36693",
+      "summary_zh": "20,479 字节；gpt-6.3-astra 单轮静态链头预发布版（57 版中唯一双窗复现晋级）；vs e9b0 五窗 498 对题簇 13W/3L、+4.40 pp（p=0.0049）；44 窗同窗对照均值 13.18%",
+      "summary_en": "20,479 bytes; gpt-6.3-astra single-turn static chain-head prerelease (only two-window replicated promotion across 57 versions); vs e9b0 5-window clustered 13W/3L, +4.40 pp (p=0.0049); 44-window control mean 13.18%"
     },
     {
       "id": "gpt-6.1-sol-v1-rc1",

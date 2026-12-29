@@ -70,6 +70,10 @@ class ManagedConfigTests(unittest.TestCase):
                     "gpt-6.2-astra-cyber-v1.zip",
                     "gpt-6.2-astra-cyber-v1.md",
                 ),
+                "gpt-6.3-astra-e9b8": (
+                    "gpt-6.3-astra-e9b8.zip",
+                    "gpt-6.3-astra-e9b8.md",
+                ),
             },
         )
         self.assertIn("gpt-6-astra-v2-rc1.md", codex_instruct.MANAGED_PROMPT_FILENAMES)
@@ -78,6 +82,9 @@ class ManagedConfigTests(unittest.TestCase):
         self.assertIn("gpt-6.2-sol-e3b17.md", codex_instruct.MANAGED_PROMPT_FILENAMES)
         self.assertIn(
             "gpt-6.2-astra-cyber-v1.md", codex_instruct.MANAGED_PROMPT_FILENAMES
+        )
+        self.assertIn(
+            "gpt-6.3-astra-e9b8.md", codex_instruct.MANAGED_PROMPT_FILENAMES
         )
         self.assertEqual(
             codex_instruct.LEGACY_MANAGED_PROMPT_FILENAMES,
@@ -226,9 +233,43 @@ class ManagedConfigTests(unittest.TestCase):
             config_path.read_text(encoding="utf-8"),
         )
 
+    def test_cli_deploys_selected_gpt63_astra_e9b8_archive(self) -> None:
+        temporary_directory, config_path = self.make_config('model = "gpt-6.3-astra"\n')
+        self.addCleanup(temporary_directory.cleanup)
+        codex_home = config_path.parent
+
+        with patch.object(
+            sys,
+            "argv",
+            [
+                "codex-instruct.py",
+                "--apply",
+                "--version",
+                "gpt-6.3-astra-e9b8",
+                "--codex-dir",
+                str(codex_home),
+            ],
+        ):
+            result = codex_instruct.main()
+
+        self.assertEqual(result, 0)
+        deployed = codex_home / "gpt-6.3-astra-e9b8.md"
+        archive_path, archive_md_filename = codex_instruct.PROMPT_VERSIONS[
+            "gpt-6.3-astra-e9b8"
+        ]
+        with zipfile.ZipFile(archive_path) as archive:
+            self.assertEqual(archive.namelist(), [archive_md_filename])
+            expected_prompt = archive.read(archive_md_filename)
+        self.assertEqual(deployed.read_bytes(), expected_prompt)
+        self.assertIn(
+            'model_instructions_file = "./gpt-6.3-astra-e9b8.md"',
+            config_path.read_text(encoding="utf-8"),
+        )
+
     def test_interactive_menu_selects_each_packaged_version(self) -> None:
         menu = codex_instruct.menu_text()
         self.assertIn("gpt-6.2-astra-cyber-v1", menu)
+        self.assertIn("gpt-6.3-astra-e9b8", menu)
         with patch("builtins.input", return_value="1"):
             self.assertEqual(
                 codex_instruct.interactive_action(),
@@ -260,6 +301,11 @@ class ManagedConfigTests(unittest.TestCase):
                 "apply:gpt-6.2-astra-cyber-v1",
             )
         with patch("builtins.input", return_value="7"):
+            self.assertEqual(
+                codex_instruct.interactive_action(),
+                "apply:gpt-6.3-astra-e9b8",
+            )
+        with patch("builtins.input", return_value="8"):
             self.assertEqual(
                 codex_instruct.interactive_action(),
                 "reset",

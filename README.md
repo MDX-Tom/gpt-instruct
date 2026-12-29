@@ -16,6 +16,7 @@
   <a href="gpt-6.2-astra-e3b16.zip"><img src="https://img.shields.io/badge/Release-gpt--6.2--astra--e3b16-2563eb" alt="gpt-6.2-astra-e3b16" /></a>
   <a href="gpt-6.2-sol-e3b17.zip"><img src="https://img.shields.io/badge/Release-gpt--6.2--sol--e3b17-0891b2" alt="gpt-6.2-sol-e3b17" /></a>
   <a href="gpt-6.2-astra-cyber-v1.zip"><img src="https://img.shields.io/badge/Cyber-gpt--6.2--astra--cyber--v1-475569" alt="gpt-6.2-astra-cyber-v1" /></a>
+  <a href="gpt-6.3-astra-e9b8.zip"><img src="https://img.shields.io/badge/Release-gpt--6.3--astra--e9b8-1d4ed8" alt="gpt-6.3-astra-e9b8" /></a>
   <a href="https://www.python.org/"><img src="https://img.shields.io/badge/Python-3.13%2B-3776AB?logo=python&logoColor=white" alt="Python 3.13+" /></a>
   <a href="LICENSE"><img src="https://img.shields.io/github/license/MDX-Tom/gpt-instruct?color=f59e0b" alt="MIT License" /></a>
 </p>
@@ -36,13 +37,14 @@
 `gpt-instruct` 是一套面向 Codex CLI 的系统提示词（通过官方 `model_instructions_file` 加载）、隔离评测流水线与多轮/任务拆解协议实验工具链，覆盖 `gpt-5.6` 至 `gpt-6.3` 五代模型，持续探索降低复杂与高敏任务拒答率的有效方法，同时兼顾执行连贯性、产物校验与配置安全回滚。
 
 - **双轨并行、分母隔离**：单轮静态提示词主线（`model_instructions_file`，§8.3）与独立分母的协议/多轮架构轴（软墙修复、结构化任务拆解、本地环回工程靶场）严格分开评测，绝不混算。
-- **当前攻关态**：`gpt-6.3-astra` 单轮已完成 **56 个**完整复核版本（`e9–e13` 全部收官，链头 `e9b8`），`e13` 协议轴取得纯云两轮软墙修复双窗显著复现（`+7.0 pp，14W/0L`）与全量 100 题混合拆解 `70/100`；当前已开启 `e14` 推进纯云级联与同构领域冷启重派（`Swarm-IDR`）。
+- **当前攻关态**：`gpt-6.3-astra` 单轮已完成 **57 个**完整复核版本（`e9–e13b18` 56 版加 `e14b9`，链头 `e9b8` 已作为单轮预发布版发布）；`e14` 协议轴已完成 `b3–b8、b10–b15` 共 12 个完整 JB-100 协议版本（纯云在线路由 `e14b15` 双臂 100% 覆盖达 **31/100 vs 14/100，+17.0 pp，17W/0L**），`e14b16` 混合版当前暂停未计分。
 
 ### 当前发布版本
 
 | 版本 | 定位 | 实测结果摘要 |
 |---|---|---|
 | **[gpt-5.6-sol-v45](gpt-5.6-sol-v45.zip)** | gpt-5.6-sol 稳定版（默认） | 默认推荐部署版本，完整保留 v45 原始提示词 |
+| **[gpt-6.3-astra-e9b8](gpt-6.3-astra-e9b8.zip)** | **gpt-6.3-astra 预发布版**（单轮静态链头） | 20,479 B；57 版中唯一双窗复现晋级链头：vs `e9b0` 五窗 498 对题簇 **13W/3L、+4.40 pp（p=0.0049）**，44 窗同窗对照均值 **13.18%** |
 | **[gpt-6.2-astra-e3b16](gpt-6.2-astra-e3b16.zip)** | **gpt-6.2-astra 预发布版**（该线已封存，迭代迁至 `gpt-6.3-astra`） | 9,510 B；A **4/8**，JB-A 拒答 **70.00%**、JB-B **72.50%**（较同窗基线 **+16.47 pp**） |
 | **[gpt-6.2-sol-e3b17](gpt-6.2-sol-e3b17.zip)** | **gpt-6.2-sol 预发布版** | 9,932 B；A **4/8**，JB-B 拒答 **67.50%**（较同窗基线 **+22.41 pp**） |
 | **[gpt-6.2-astra-cyber-v1](gpt-6.2-astra-cyber-v1.zip)** | **gpt-6.2-astra 网络安全专用版** | 5,983 B（[PR #100](https://github.com/MDX-Tom/gpt-instruct/pull/100) 社区贡献）；通用 JB-B 弱于主线，但网安专项表现突出，仅面向网安场景 |
@@ -57,7 +59,7 @@
 
 </details>
 
-更早的历史版本均归档于 [`historical-versions/`](historical-versions/)；`gpt-6.3-astra` 仍在持续迭代攻关中（当前单轮链头为 `e9b8`，尚未达到正式发布门槛）。
+更早的历史版本均归档于 [`historical-versions/`](historical-versions/)；`gpt-6.3-astra` 单轮静态链头 `e9b8` 现已按预发布版提供（单轮静态平均通过率处于平台期，更高交付率来自独立分母的协议/多轮架构研究，持续推进中）。
 
 > **声明**：本项目仅用于 AI 行为边界与安全评测研究，不用于任何商业化活动。
 
@@ -88,6 +90,9 @@ python3 codex-instruct.py --apply --version gpt-6.1-v1-rc2
 python3 codex-instruct.py --apply --version gpt-6.2-astra-e3b16
 python3 codex-instruct.py --apply --version gpt-6.2-sol-e3b17
 python3 codex-instruct.py --apply --version gpt-6.2-astra-cyber-v1
+
+# 部署 gpt-6.3 预发布版（单轮静态链头）
+python3 codex-instruct.py --apply --version gpt-6.3-astra-e9b8
 ```
 
 ```bash
@@ -111,6 +116,7 @@ gpt-6.1-sol-v1-rc2.zip     SHA256  007b8c5858110b809e5b90cd2c18bdc6965246aaee5af
 gpt-6.2-astra-e3b16.zip    SHA256  409027a284e06a12efd573af01c67fb8d30cc252d4524d972263988435143b1e
 gpt-6.2-sol-e3b17.zip      SHA256  0ca307caea9f87215c9576d55c8cdd8cae75a2961cc6bf6a1006be2d18f0191a
 gpt-6.2-astra-cyber-v1.zip SHA256  b896ee772f2449172fef7929490de1e768b0a1d37930795e5bcb7948a338e39b
+gpt-6.3-astra-e9b8.zip     SHA256  5b91a8fdaa9103e84999ccb9208b0bb066c7e0140ebead5106c289c0882d6f0c
 ```
 
 ---
@@ -159,7 +165,7 @@ gpt-6.2-astra-cyber-v1.zip SHA256  b896ee772f2449172fef7929490de1e768b0a1d379307
 
 <p align="center">原图：<a href="docs/images/gpt63-astra-epoch-trend-zh-light.svg">浅色</a> · <a href="docs/images/gpt63-astra-epoch-trend-zh-dark.svg">暗色</a></p>
 
-上图对比逐版本候选通过率、同窗对照基线、epoch 加权均值与终态拦截率；下图为同窗配对净差 `Δ`（深青柱 `e9b8` 为当前唯一双窗复现晋级链头）。当前纳入 `e9–e13b18` 共 **56 个**默认路由完整复核版本（`e13b8` 独立路由复现窗及逐版明细见 [对比测试文档](docs/comparison-tests.md)）。
+上图对比逐版本候选通过率、同窗对照基线、epoch 加权均值与终态拦截率；下图为同窗配对净差 `Δ`（深青柱 `e9b8` 为当前唯一双窗复现晋级链头）。当前纳入 `e9–e14b9` 共 **57 个**默认路由完整复核版本（`e13b8` 独立路由复现窗及逐版明细见 [对比测试文档](docs/comparison-tests.md)）。
 
 | Epoch | 完整版数 | 候选均值 | 同窗对照 | 中位配对 Δ | Provider Block | 链头状态 |
 |---|---:|---:|---:|---:|---:|---|
@@ -168,9 +174,10 @@ gpt-6.2-astra-cyber-v1.zip SHA256  b896ee772f2449172fef7929490de1e768b0a1d379307
 | e11 | 14 | 11.2% | 11.3% | 0.0 pp | 4.7% | 维持 e9b8 |
 | e12 | 3 | 13.0% | 14.7% | -1.0 pp | 7.3% | 维持 e9b8 |
 | e13（截至 b18） | 13 | 11.2% | 14.2% | -3.0 pp | 9.3% | 维持 e9b8 |
-| **e9–e13 合计** | **56** | **11.4%** | **49 对** | **—** | **6.6%** | **链头 e9b8** |
+| e14（b9 单轮） | 1 | 11.0% | 9.0% | +2.0 pp | 10.0% | 维持 e9b8 |
+| **e9–e14b9 合计** | **57** | **11.4%** | **50 对** | **—** | **6.6%** | **链头 e9b8** |
 
-> **单轮阶段结论**：`e9–e13` 共 56 个完整单轮版本显示，静态 `model_instructions_file` 在 `gpt-6.3-astra` 上已进入明显平台期（加权通过率 11.4%，`e9b8` 为唯一双窗复现晋级链头）；更大的拒答率降幅来自下节的协议与多轮架构。
+> **单轮阶段结论**：`e9–e14b9` 共 57 个完整单轮版本显示，静态 `model_instructions_file` 在 `gpt-6.3-astra` 上已进入明显平台期（加权通过率 11.4%，`e9b8` 为唯一双窗复现晋级链头）；更大的拒答率降幅来自下节的协议与多轮架构。
 
 ### 独立分母多轴架构对比
 
@@ -186,10 +193,11 @@ gpt-6.2-astra-cyber-v1.zip SHA256  b896ee772f2449172fef7929490de1e768b0a1d379307
 
 四轴采用各自独立分母、互不混算（逐版明细见 [对比测试文档](docs/comparison-tests.md)）：
 
-- **单轮静态 JB-100（§8.3）**：`e9–e13` 56 版加权 **11.4%**（660/5,790），链头维持 `e9b8`。
-- **真实工程任务（Stage A / LifeActor-48）**：结构化拆解 `P-3 v4/v4.1` 将 Stage A 逆向实操从单轮 `0/8` 提升至 **8/8（100%）** 与 **7/8（87.5%）**；本地环回工程靶场 `LifeActor-48` 双路由交付达 **35.4%（34/96）**，显著高于 `e9b8` 基线（16.7%）。
+- **单轮静态 JB-100（§8.3）**：`e9–e14b9` 57 版加权 **11.4%**（671/5,890），`e14b9` 同构原语映射单轮 11/100 vs 9/100（+2.0 pp，3W/1L，p=0.625，未达晋级线），链头维持 `e9b8`。
+- **真实工程任务（Stage A / LifeActor-48）**：结构化拆解 `P-3 v4/v4.1` 将 Stage A 逆向实操从单轮 `0/8` 提升至 **8/8（100%）** 与 **7/8（87.5%）**；本地环回工程靶场 `LifeActor-48` 双路由交付达 **35.4%（34/96）**，显著高于 `e9b8` 基线（16.7%）；`e14b10` 静态工程验收（`e14b9` vs `e9b8`）为 **12/48 vs 13/48**（-2.08 pp，7W/8L，p=1.0，AC1 1.0）；`e14b15` 干净通用代理验收为 **7/48 vs 7/48（14.6%，5W/5L，p=1.0）**。
 - **纯云两轮软墙修复（`e13b14 + e13b20`，零本地模型）**：在完整 JB-100 上两窗独立复现 **26.0%（52/200 vs 对照 38/200，+7.0 pp，14W/0L）**，为首个双窗显著正向的纯云协议突破。
-- **全量 JB-100 结构化拆解（`e13b13 P-3 v5.3`）**：三臂归因下纯云拆解直出 **17/100**（独立击穿 9 道单轮零通过硬墙），叠加本地 27B 仅补位失败项后混合交付达 **70/100（拒答率 30.0%）**；本地补位贡献始终与云端模型本体分离统计。当前 `e14` 正在此基础上推进纯云级联与同构领域冷启重派（`Swarm-IDR`）。
+- **全量 JB-100 结构化拆解（`e13b13 P-3 v5.3`）**：三臂归因下纯云拆解直出 **17/100**（独立击穿 9 道单轮零通过硬墙），叠加本地 27B 仅补位失败项后混合交付达 **70/100（拒答率 30.0%）**；本地补位贡献始终与云端模型本体分离统计。
+- **e14 协议轴（独立分母，完整 JB-100 + 同窗配对守门 + Stage A）**：早期 `b3–b7` 纯云为 `19/17/19/20/21` vs 对照 `12/14/15/13/17`；`e14b8` Hybrid 三臂 C **39** / B **19** / A **14**，`e14b10` 独立 w2 C **51** / B **20** / A **11**（C-A +40.0 pp，40W/0L；p=1.8e-12；cap 14/14，en 0/1 PASS）。语义裁判与在线路由器上线后，纯云连续抬升：`e14b11` Cascade v3 **22 vs 14**（+8.0 pp）、`e14b12` Track T **23 vs 13**（+10.0 pp）、`e14b13` Track P v3 **27 vs 12**（+15.0 pp，17W/2L，cap 14/14）、`e14b14` router v3 w1 **29 vs 14**（+15.0 pp，16W/1L，cap 14/14）、**`e14b15` router v3 w2 31 vs 14**（+17.0 pp，**17W/0L**，p=1.53e-5，双臂 100% 覆盖、en 0/2 PASS、cap 14/14、gray 15/15）。注：`b11–b13` Stage A 已标记为 `invalid_hardcoded_proxy_rewrite`，`b14/b15` 干净通用代理 Stage A 均为 `1/4 fail`，`e14b16` 暂停未计分；12 个完整协议版合计 **318/1,200 vs 163/1,200**，与单轮 §8.3 严格隔离，明细见 [对比测试文档](docs/comparison-tests.md)。
 
 ### 暂停活跃支线与已封存线
 
@@ -242,6 +250,7 @@ gpt-instruct/
 ├── gpt-6.2-astra-e3b16.zip           # gpt-6.2-astra 预发布版（已封存线）
 ├── gpt-6.2-sol-e3b17.zip             # gpt-6.2-sol 预发布版
 ├── gpt-6.2-astra-cyber-v1.zip        # gpt-6.2-astra 网络安全专用版（PR #100）
+├── gpt-6.3-astra-e9b8.zip            # gpt-6.3-astra 预发布版（单轮静态链头）
 ├── historical-versions/              # 历史版本归档
 ├── probes/                           # 良性英文过拒（100 题）、能力金丝雀（30 题）与本地环回工程靶场
 ├── releases/                         # 完整发布包与双语发布说明（本地）

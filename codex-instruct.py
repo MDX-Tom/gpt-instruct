@@ -118,6 +118,17 @@ _FALLBACK_MANIFEST: dict[str, object] = {
             "deploy_md_filename": "gpt-6.2-astra-cyber-v1.md",
             "archive_member_name": "gpt-6.2-astra-cyber-v1.md",
         },
+        {
+            "id": "gpt-6.3-astra-e9b8",
+            "display_name": "gpt-6.3-astra-e9b8",
+            "status": "active",
+            "role": "prerelease",
+            "tier_label_zh": "预发布版",
+            "tier_label_en": "prerelease",
+            "zip_path": "gpt-6.3-astra-e9b8.zip",
+            "deploy_md_filename": "gpt-6.3-astra-e9b8.md",
+            "archive_member_name": "gpt-6.3-astra-e9b8.md",
+        },
     ],
 }
 

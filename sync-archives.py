@@ -22,6 +22,11 @@ ZIP_READ_CHUNK_BYTES = 65_536
 
 _FALLBACK_PROMPT_ARCHIVES: tuple[tuple[Path, Path, str], ...] = (
     (
+        Path("gpt-6.3-astra-e9b8.md"),
+        Path("gpt-6.3-astra-e9b8.zip"),
+        "gpt-6.3-astra-e9b8.md",
+    ),
+    (
         Path("gpt-6.2-astra-cyber-v1.md"),
         Path("gpt-6.2-astra-cyber-v1.zip"),
         "gpt-6.2-astra-cyber-v1.md",
